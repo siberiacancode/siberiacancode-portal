@@ -26,8 +26,6 @@ export const blog = defineDocs({
     schema: pageSchema.extend({
       date: z.string(),
       description: z.string(),
-      titleRu: z.string(),
-      descriptionRu: z.string(),
       logo: z.string().default('reactuse')
     })
   }

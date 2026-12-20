@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: DocProps) {
   return pageMetadata({
     title: page.slugs.length ? `${title} · ${SITE_NAME}` : page.data.title,
     description: page.data.description || `${title} documentation and examples.`,
-    lang: 'en',
     path: page.url,
     image: `/og${page.url}.png`
   });

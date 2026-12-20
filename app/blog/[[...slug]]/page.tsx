@@ -28,21 +28,20 @@ async function getPost({ params }: PostProps) {
 }
 export async function generateMetadata(props: PostProps) {
   const post = await getPost(props);
-  if (!post) return blogMetadata('en');
+  if (!post) return blogMetadata();
   const { data, url } = post;
   return pageMetadata({
     title: `${data.title} · ${SITE_NAME}`,
     description: data.description,
     path: url,
-    lang: 'en',
     image: `/og${url}.png`
   });
 }
 
 export default async function PostPage(props: PostProps) {
   const post = await getPost(props);
-  if (!post) return <BlogIndex lang='en' />;
-  const { title, date, dateLabel, description } = postInfo(post, 'en');
+  if (!post) return <BlogIndex />;
+  const { title, date, dateLabel, description } = postInfo(post);
   const toc = post.data.toc;
   const links = toc.map(({ url, title, depth }) => (
     <TOCItem key={url} href={url} style={{ paddingLeft: Math.max(0, depth - 2) * 14 }}>
@@ -55,7 +54,7 @@ export default async function PostPage(props: PostProps) {
       <main id='main'>
         <article className='journal-article'>
           <header>
-            <Link className='byline' href='/en/blog/'>
+            <Link className='byline' href='/blog/'>
               <ArrowLeft />
               All posts
             </Link>
@@ -84,14 +83,14 @@ export default async function PostPage(props: PostProps) {
               <MDX components={{ ...mdx, ...Tabs, CodeBlockTabsTrigger: InstallTab }} />
             </div>
           </div>
-          <Link className='byline' href='/en/blog/'>
+          <Link className='byline' href='/blog/'>
             <ArrowLeft />
             Back to the blog
           </Link>
         </article>
       </main>
       <div className='site'>
-        <Footer lang='en' />
+        <Footer />
       </div>
     </div>
   );

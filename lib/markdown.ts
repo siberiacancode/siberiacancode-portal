@@ -9,7 +9,7 @@ export async function pageMarkdown(page: ReturnType<typeof source.getPages>[numb
   // Cards are React components, so supply their links for the plain-text version.
   if (page.url === '/docs') {
     const packages = PACKAGES.map(
-      (item) => `- [${item.name}](${absoluteUrl(item.href)}) — ${item.summary.en}`
+      (item) => `- [${item.name}](${absoluteUrl(item.href)}) — ${item.summary}`
     ).join('\n');
     body = body.replace('## Agent skills', `${packages}\n\n## Agent skills`);
   }

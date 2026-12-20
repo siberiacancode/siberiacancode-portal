@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import type { postInfo } from '@/lib/blog';
-import type { LocalizedProps } from '@/lib/i18n';
 
-import { blogPath, translate } from '@/lib/i18n';
 import videos from '@/lib/videos.json';
 
 import { Icon, Logo } from './Icon';
@@ -57,27 +55,26 @@ function Cards({ items, compact = false }: { items: Item[]; compact?: boolean })
   );
 }
 
-interface FeedProps extends LocalizedProps {
+interface FeedProps {
   archive?: boolean;
   articles: Article[];
   compact?: boolean;
 }
 
-export function BlogFeed({ articles, lang, compact, archive }: FeedProps) {
-  const t = translate(lang);
+export function BlogFeed({ articles, compact, archive }: FeedProps) {
   const filters = {
-    all: t('Все', 'All'),
-    articles: t('Статьи', 'Articles'),
-    videos: t('Видео', 'Videos')
+    all: 'All',
+    articles: 'Articles',
+    videos: 'Videos'
   };
   const [filter, setFilter] = useState<keyof typeof filters>('all');
   if (!compact && !archive) {
     return (
       <>
         <div className='heading'>
-          <h2>{t('Блог', 'Blog')}</h2>
-          <a className='more' href={blogPath(lang)}>
-            {t('Весь блог', 'View blog')}
+          <h2>Blog</h2>
+          <a className='more' href='/blog/'>
+            View blog
             <Icon name='arrow' />
           </a>
         </div>
@@ -100,7 +97,7 @@ export function BlogFeed({ articles, lang, compact, archive }: FeedProps) {
       {(!archive || hasArticles) && (
         <div className={archive ? 'archive-tools' : 'blog-top row'}>
           {hasArticles ? (
-            <div aria-label={t('Формат', 'Format')} className='blog-filters' role='group'>
+            <div aria-label='Format' className='blog-filters' role='group'>
               {(['all', 'articles', 'videos'] as const).map((key) => (
                 <button
                   key={key}
@@ -113,14 +110,14 @@ export function BlogFeed({ articles, lang, compact, archive }: FeedProps) {
               ))}
             </div>
           ) : (
-            t('Последние видео', 'Latest videos')
+            'Latest videos'
           )}
           {(!archive || channel) && (
             <a
               className='more'
-              href={channel ? 'https://www.youtube.com/@siberiacancode/videos' : blogPath(lang)}
+              href={channel ? 'https://www.youtube.com/@siberiacancode/videos' : '/blog/'}
             >
-              {channel ? 'YouTube' : t('Весь блог', 'View blog')}
+              {channel ? 'YouTube' : 'View blog'}
               <Icon name='arrow' />
             </a>
           )}
@@ -128,7 +125,7 @@ export function BlogFeed({ articles, lang, compact, archive }: FeedProps) {
       )}
       {archive ? (
         <>
-          <section aria-label={t('Избранное', 'Featured')} className='highlights'>
+          <section aria-label='Featured' className='highlights'>
             {items.slice(0, 2).map((item) => (
               <Link
                 key={item.href}
@@ -147,9 +144,7 @@ export function BlogFeed({ articles, lang, compact, archive }: FeedProps) {
             ))}
           </section>
           <section className='archive'>
-            <h2>
-              {hasArticles ? t('Ещё в блоге', 'More from the blog') : t('Ещё видео', 'More videos')}
-            </h2>
+            <h2>{hasArticles ? 'More from the blog' : 'More videos'}</h2>
             {items.slice(2).map((item) => (
               <Link
                 key={item.href}

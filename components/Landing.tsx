@@ -1,9 +1,7 @@
 import Link from 'next/link';
 
-import type { LocalizedProps } from '@/lib/i18n';
-
 import { PACKAGES, PRODUCTS } from '@/lib/catalog';
-import { translate } from '@/lib/i18n';
+import { getReactUseStats } from '@/lib/reactuse';
 
 import { Blog } from './Blog';
 import { Footer } from './Footer';
@@ -12,30 +10,24 @@ import { Landscape } from './Landscape';
 import { Skills } from './Skills';
 import { Usage } from './Usage';
 
-function Hero({ lang }: LocalizedProps) {
-  const t = translate(lang);
+function Hero() {
   return (
     <section className='hero'>
       <div className='intro'>
         <h1>
-          {t('Инструменты', 'Tools for')}
+          Tools for
           <br />
-          {t('для фронтенда', 'the frontend')}
+          the frontend
         </h1>
-        <p>
-          {t(
-            'Открытые библиотеки, скиллы для агентов и приложения от разработчиков из Сибири.',
-            'Open-source libraries, agent skills and apps built by developers from Siberia.'
-          )}
-        </p>
+        <p>Open-source libraries, agent skills and apps built by developers from Siberia.</p>
         <div className='actions'>
           <a className='btn primary' href='#packages'>
-            {t('Смотреть пакеты', 'Browse packages')}
+            Browse packages
             <Icon name='down' />
           </a>
           <Link className='btn' href='/docs/'>
             <Icon name='book' />
-            {t('Документация', 'Documentation')}
+            Documentation
           </Link>
         </div>
       </div>
@@ -44,14 +36,14 @@ function Hero({ lang }: LocalizedProps) {
   );
 }
 
-function Packages({ lang }: LocalizedProps) {
-  const t = translate(lang);
+async function Packages() {
+  const stats = await getReactUseStats(AbortSignal.timeout(5000));
   return (
     <section className='block' id='packages'>
       <div className='heading'>
-        <h2>{t('Пакеты', 'Packages')}</h2>
+        <h2>Packages</h2>
         <a className='more' href='https://github.com/orgs/siberiacancode/repositories'>
-          {t('Все репозитории', 'All repositories')}
+          All repositories
           <Icon name='arrow' />
         </a>
       </div>
@@ -59,10 +51,10 @@ function Packages({ lang }: LocalizedProps) {
         {PACKAGES.map((item) => (
           <Link key={item.id} className='card' href={item.href}>
             <Logo name={item.logo} />
-            {item.id === 'reactuse' && <Usage lang={lang} />}
+            {item.id === 'reactuse' && <Usage initial={stats} />}
             <div>
               <h3>{item.name}</h3>
-              <p>{item.summary[lang]}</p>
+              <p>{item.summary}</p>
             </div>
             <img
               alt=''
@@ -79,12 +71,11 @@ function Packages({ lang }: LocalizedProps) {
   );
 }
 
-function Products({ lang }: LocalizedProps) {
-  const t = translate(lang);
+function Products() {
   return (
     <section className='block' id='products'>
       <div className='heading'>
-        <h2>{t('Продукты', 'Products')}</h2>
+        <h2>Products</h2>
       </div>
       <div className='products'>
         {PRODUCTS.map((item) => (
@@ -93,7 +84,7 @@ function Products({ lang }: LocalizedProps) {
             <Logo name={item.logo} />
             <div>
               <h3>{item.name}</h3>
-              <p>{item.summary[lang]}</p>
+              <p>{item.summary}</p>
             </div>
           </a>
         ))}
@@ -102,20 +93,18 @@ function Products({ lang }: LocalizedProps) {
   );
 }
 
-function Sponsorship({ lang }: LocalizedProps) {
-  const t = translate(lang);
+function Sponsorship() {
   return (
     <section id='sponsors'>
       <div>
-        <h2>{t('Поддержите разработку', 'Support our work')}</h2>
+        <h2>Support our work</h2>
         <p>
-          {t(
-            'Если наши библиотеки экономят вам время, поддержите нас на Boosty. Так мы сможем чаще выпускать обновления и добавлять примеры в документацию.',
-            'If our libraries save you time, support us on Boosty. Your contribution helps us ship updates and add examples to the docs.'
-          )}
+          If our libraries save you time, support us on Boosty. Your contribution helps us ship
+          updates and add examples to the docs.
         </p>
         <a className='btn' href='https://boosty.to/siberiacancode'>
-          {t('Поддержать на Boosty', 'Support us on Boosty')}
+          <Icon name='boosty' />
+          Support us on Boosty
           <Icon name='arrow' />
         </a>
       </div>
@@ -127,22 +116,22 @@ function Sponsorship({ lang }: LocalizedProps) {
   );
 }
 
-export function Landing({ lang }: LocalizedProps) {
+export function Landing() {
   return (
     <div className='site'>
       <div className='frame'>
         <main id='main'>
-          <Hero lang={lang} />
+          <Hero />
           <div aria-hidden='true' className='ribbon' />
-          <Packages lang={lang} />
-          <Skills lang={lang} />
-          <Products lang={lang} />
+          <Packages />
+          <Skills />
+          <Products />
           <section className='block' id='blog'>
-            <Blog lang={lang} />
+            <Blog />
           </section>
-          <Sponsorship lang={lang} />
+          <Sponsorship />
         </main>
-        <Footer lang={lang} />
+        <Footer />
       </div>
     </div>
   );

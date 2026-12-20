@@ -7,8 +7,8 @@ import '@/app/global.css';
 
 export { viewport } from '@/lib/metadata';
 
-export const metadata = siteMetadata('ru');
+export const metadata = siteMetadata();
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <Shell lang='ru'>{children}</Shell>;
+  return <Shell>{children}</Shell>;
 }

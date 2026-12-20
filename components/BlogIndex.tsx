@@ -1,24 +1,19 @@
 import { Rss } from 'lucide-react';
 
-import type { Language, LocalizedProps } from '@/lib/i18n';
-
 import { blogInfo } from '@/lib/blog';
-import { blogPath } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME } from '@/lib/site';
 
 import { Blog } from './Blog';
 import { Footer } from './Footer';
 
-export function blogMetadata(lang: Language) {
-  const path = blogPath(lang);
-  const { title, description } = blogInfo(lang);
+export function blogMetadata() {
+  const { title, description } = blogInfo();
   const metadata = pageMetadata({
     title: `${title} · ${SITE_NAME}`,
     description,
-    path,
-    lang,
-    image: `/og${path.slice(0, -1)}.png`
+    path: '/blog/',
+    image: '/og/blog.png'
   });
   return {
     ...metadata,
@@ -26,8 +21,8 @@ export function blogMetadata(lang: Language) {
   };
 }
 
-export function BlogIndex({ lang }: LocalizedProps) {
-  const { title, description } = blogInfo(lang);
+export function BlogIndex() {
+  const { title, description } = blogInfo();
   return (
     <div className='site journal'>
       <div className='frame'>
@@ -42,9 +37,9 @@ export function BlogIndex({ lang }: LocalizedProps) {
             </div>
             <p>{description}</p>
           </section>
-          <Blog archive lang={lang} />
+          <Blog archive />
         </main>
-        <Footer lang={lang} />
+        <Footer />
       </div>
     </div>
   );

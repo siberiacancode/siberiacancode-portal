@@ -9,10 +9,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-import type { LocalizedProps } from '@/lib/i18n';
-
 import { PACKAGES, PRODUCTS, SKILLS } from '@/lib/catalog';
-import { home, translate } from '@/lib/i18n';
 
 import { Icon, Logo } from './Icon';
 
@@ -74,12 +71,10 @@ function useNavigation() {
   };
 }
 
-interface HeaderProps extends LocalizedProps {
+interface HeaderProps {
   blog: ReactNode;
 }
-export function Header({ lang, blog }: HeaderProps) {
-  const t = translate(lang);
-  const base = home(lang);
+export function Header({ blog }: HeaderProps) {
   const path = usePathname();
   const nav = useNavigation();
   const search = useSearchContext();
@@ -87,40 +82,38 @@ export function Header({ lang, blog }: HeaderProps) {
   const groups = [
     {
       id: 'packages',
-      label: t('Пакеты', 'Packages'),
-      title: t('Все пакеты', 'All packages'),
-      href: `${base}#packages`,
+      label: 'Packages',
+      title: 'All packages',
+      href: '/#packages',
       items: PACKAGES
     },
     {
       id: 'skills',
-      label: t('Скиллы', 'Skills'),
-      title: t('Установка скиллов', 'Install skills'),
+      label: 'Skills',
+      title: 'Install skills',
       href: '/docs/skills/',
       items: SKILLS
     },
     {
       id: 'products',
-      label: t('Продукты', 'Products'),
-      title: t('Все продукты', 'All products'),
-      href: `${base}#products`,
+      label: 'Products',
+      title: 'All products',
+      href: '/#products',
       items: PRODUCTS
     },
-    { id: 'blog', label: t('Блог', 'Blog') }
+    { id: 'blog', label: 'Blog' }
   ];
   const isDocs = path.startsWith('/docs');
-  const isPost = /^\/en\/blog\/[^/]+/.test(path);
-  const langPath = lang === 'ru' ? `/en${path}` : path.replace(/^\/en(\/|$)/, '/');
   const docsLink = (
     <Menu.Item>
       <Menu.Link asChild>
         <Link aria-current={isDocs ? 'location' : undefined} className='docs-link' href='/docs/'>
-          {t('Документация', 'Docs')}
+          Docs
         </Link>
       </Menu.Link>
     </Menu.Item>
   );
-  const searchText = `${t('Поиск', 'Search')} (Ctrl / ⌘ K)`;
+  const searchText = 'Search (Ctrl / ⌘ K)';
   return (
     <div className={isDocs ? 'site topbar docs-bar' : 'site topbar'}>
       <header
@@ -132,15 +125,15 @@ export function Header({ lang, blog }: HeaderProps) {
       >
         {!isDocs && (
           <a className='skip' href='#main'>
-            {t('К содержанию', 'Skip to content')}
+            Skip to content
           </a>
         )}
-        <Link className='brand' href={base}>
+        <Link className='brand' href='/'>
           <Icon name='mount' />
           siberiacancode
         </Link>
         <Menu.Root
-          aria-label={t('Разделы', 'Sections')}
+          aria-label='Sections'
           className={nav.mobile ? 'open' : ''}
           delayDuration={100}
           id='nav'
@@ -155,7 +148,7 @@ export function Header({ lang, blog }: HeaderProps) {
               <Menu.Item key={group.id} value={group.id}>
                 <Menu.Trigger
                   aria-current={
-                    group.id === 'blog' && path.startsWith(`${base}blog/`) ? 'location' : undefined
+                    group.id === 'blog' && path.startsWith('/blog/') ? 'location' : undefined
                   }
                   onPointerLeave={(event) => {
                     if (nav.compact) event.preventDefault();
@@ -183,7 +176,7 @@ export function Header({ lang, blog }: HeaderProps) {
                               {'logo' in item && <Logo name={item.logo} />}
                               <div>
                                 {item.name}
-                                <span>{item.summary[lang]}</span>
+                                <span>{item.summary}</span>
                               </div>
                             </Link>
                           </Menu.Link>
@@ -227,21 +220,8 @@ export function Header({ lang, blog }: HeaderProps) {
               </>
             )}
           </button>
-          {!isDocs && !isPost && (
-            <a
-              aria-label={t('Switch to English', 'Переключить на русский')}
-              className='lang'
-              href={langPath}
-              hrefLang={t('en', 'ru')}
-              onClick={(event) => {
-                event.currentTarget.hash = window.location.hash;
-              }}
-            >
-              {t('EN', 'RU')}
-            </a>
-          )}
           <button
-            aria-label={t('Сменить тему', 'Toggle theme')}
+            aria-label='Toggle theme'
             className='theme'
             onClick={() => theme.setTheme(theme.resolvedTheme === 'dark' ? 'light' : 'dark')}
           >
@@ -254,7 +234,7 @@ export function Header({ lang, blog }: HeaderProps) {
           <button
             aria-controls='nav'
             aria-expanded={nav.mobile}
-            aria-label={t('Меню', 'Menu')}
+            aria-label='Menu'
             className='menu'
             onClick={nav.toggleMenu}
           >

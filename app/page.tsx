@@ -1,5 +1,5 @@
 import { Landing } from '@/components/Landing';
 
 export default function Page() {
-  return <Landing lang='ru' />;
+  return <Landing />;
 }

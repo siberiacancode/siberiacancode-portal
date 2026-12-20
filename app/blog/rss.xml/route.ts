@@ -35,7 +35,7 @@ export function GET() {
     `<?xml version="1.0" encoding="UTF-8"?>
  <rss version="2.0"><channel>
  <title>${SITE_NAME} Blog</title>
- <link>${absoluteUrl('/en/blog/')}</link>
+ <link>${absoluteUrl('/blog/')}</link>
  <description>News and guides from ${SITE_NAME}</description>
  <language>${posts.length ? 'en' : 'ru'}</language>
  ${items.join('\n')}

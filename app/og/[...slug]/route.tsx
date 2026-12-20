@@ -16,8 +16,7 @@ const cards = new Map([
   ...[...source.getPages(), ...posts].map(
     ({ url, data }) => [`${url}.png`, { title: data.title, description: data.description }] as const
   ),
-  ['/blog.png', blogInfo('ru')],
-  ['/en/blog.png', blogInfo('en')]
+  ['/blog.png', blogInfo()]
 ]);
 
 export const generateStaticParams = () =>
@@ -45,7 +44,8 @@ function titleLines(title: string) {
 }
 
 export async function GET(_request: Request, { params }: FileRouteProps) {
-  const card = cards.get(`/${(await params).slug.join('/')}`) ?? notFound();
+  const path = `/${(await params).slug.join('/')}`;
+  const card = cards.get(path) ?? notFound();
   const { title, description } = card;
   const lines = titleLines(title);
   const fontSize = Math.min(
@@ -66,6 +66,18 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
         fontFamily: 'Inter'
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: 54,
+          left: 94,
+          fontSize: 26,
+          letterSpacing: '-0.03em',
+          color: '#bbb'
+        }}
+      >
+        {path.startsWith('/blog') ? 'SiberiaCanCode  /  Blog' : 'SiberiaCanCode  /  Documentation'}
+      </div>
       {lines.map((line, index) => (
         <div
           key={index}

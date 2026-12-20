@@ -8,7 +8,6 @@ export function animateStar(canvas: HTMLCanvasElement) {
   let elapsed = 0;
   let lastFrame = 0;
   let visible = false;
-  let paused = false;
   function createPoints() {
     let seed = 1432;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -95,7 +94,7 @@ export function animateStar(canvas: HTMLCanvasElement) {
   }
   function sync() {
     stop();
-    if (paused || !visible || document.hidden) return;
+    if (!visible || document.hidden) return;
     paint(performance.now());
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -105,16 +104,10 @@ export function animateStar(canvas: HTMLCanvasElement) {
   observer.observe(canvas);
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', sync);
-  return {
-    setPaused(value: boolean) {
-      paused = value;
-      sync();
-    },
-    dispose() {
-      observer.disconnect();
-      reduce.removeEventListener('change', sync);
-      document.removeEventListener('visibilitychange', sync);
-      stop();
-    }
+  return () => {
+    observer.disconnect();
+    reduce.removeEventListener('change', sync);
+    document.removeEventListener('visibilitychange', sync);
+    stop();
   };
 }

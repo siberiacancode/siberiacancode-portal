@@ -13,7 +13,7 @@ export function Icon({ name, className }: IconProps) {
 
 export function Logo({ name }: IconProps) {
   return name === 'pets' ? (
-    <img alt='' className='logo' height='128' loading='lazy' src='/pets.png' width='128' />
+    <img alt='' className='logo' height='128' src='/branding/siberia-pets.png' width='128' />
   ) : (
     <Icon className='logo' name={name} />
   );

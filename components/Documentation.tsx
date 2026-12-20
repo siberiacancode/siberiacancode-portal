@@ -26,7 +26,7 @@ function PackageCards() {
           href={item.href}
           title={item.name}
         >
-          {item.summary.en}
+          {item.summary}
         </defaultMdxComponents.Card>
       ))}
     </defaultMdxComponents.Cards>

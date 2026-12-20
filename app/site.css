@@ -396,10 +396,6 @@
   height: 36px;
   min-height: 36px;
 }
-:where(.site) .lang {
-  font-weight: 550;
-  font-size: 13px;
-}
 :where(.site) .tools button:hover,
 :where(.site) .panel a:hover {
   background: var(--hover);
@@ -856,6 +852,9 @@
   :where(.site) .bento,
   :where(.site) .products {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+  :where(.site) .bento {
     gap: 12px;
   }
   :where(.site) .bento .card:nth-child(n) {
@@ -877,13 +876,11 @@
     grid-template-columns: 1fr;
   }
   :where(.site) #skills .content {
-    display: contents;
-  }
-  :where(.site) #skills .text {
-    padding: 38px var(--pad) 24px;
+    padding: 32px var(--pad);
   }
   :where(.site) #skills h2 {
-    font-size: clamp(27px, 7vw, 40px);
+    font-size: clamp(25px, 7vw, 40px);
+    text-wrap: balance;
   }
   :where(.site) #skills p {
     font-size: 15px;
@@ -891,7 +888,7 @@
   }
 
   :where(.site) .install {
-    margin: 0 var(--pad) 34px;
+    margin-top: 22px;
   }
   :where(.site) .install .row {
     padding: 10px 12px;
@@ -901,12 +898,7 @@
     min-height: 62px;
   }
   :where(.site) .skill-art {
-    border-left: none;
-    border-block: 1px solid var(--line);
-  }
-  :where(.site) .skill-visual {
-    flex: none;
-    height: clamp(220px, 70vw, 315px);
+    display: none;
   }
   :where(.site) .skill-list li {
     font-size: 13px;
@@ -1016,7 +1008,7 @@
 }
 @media (max-width: 1100px) {
   :where(.site) .bento .card:first-child p {
-    max-width: calc(100% - 136px);
+    max-width: calc(100% - 162px);
   }
   :where(.site) .usage {
     right: 18px;
@@ -1100,6 +1092,11 @@
 }
 :where(.site) #sponsors .btn {
   width: fit-content;
+  color: #fff;
+  background: #171717;
+}
+:where(.site) #sponsors .btn:hover {
+  background: #292929;
 }
 :where(.site) .aurora {
   position: absolute;
@@ -1118,31 +1115,6 @@
 }
 .light :where(.site) .aurora img:first-child {
   filter: invert(1);
-}
-:where(.site) .bloom-toggle {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  color: var(--soft);
-}
-:where(.site) .bloom-toggle svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-  stroke: none;
-}
-:where(.site) .bloom-toggle:hover {
-  background: var(--hover);
-  color: var(--ink);
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.site) .bloom-toggle {
-    display: none;
-  }
 }
 @media (max-width: 990px) {
   :where(.site) .panel-blog {
@@ -1216,27 +1188,58 @@
 :where(.site) .products .card:hover .logo {
   transform: translateY(-3px);
 }
-:where(.site) .products img.logo {
-  object-view-box: inset(10%);
-}
 :where(.site) .products img.logo,
 :where(.site) .panelitems img.logo {
-  filter: grayscale(1) brightness(1.65);
-  object-position: center;
   object-fit: contain;
+  object-view-box: inset(10%);
+  filter: grayscale(1) brightness(1.65);
 }
 .light :where(.site) .products img.logo,
 .light :where(.site) .panelitems img.logo {
   filter: grayscale(1) brightness(1.15);
 }
-
 :where(.site) .panelitems img.logo {
   flex: none;
 }
 @media (max-width: 760px) {
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    gap: 14px;
+    min-height: 0;
+    padding: 18px 24px;
+  }
   :where(.site) .products .card {
-    min-height: 200px;
-    gap: 34px;
+    grid-template-columns: 26px 1fr 18px;
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
+  :where(.site) .bento .card:nth-child(n + 3) .wire {
+    width: min(19vw, 76px);
+    right: -9px;
+    bottom: calc(50% - min(9.5vw, 38px));
+    opacity: 0.72;
+  }
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) .logo {
+    width: 26px;
+    height: 26px;
+  }
+  :where(.site) .products .card .out {
+    display: block;
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    width: 18px;
+  }
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) h3 {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) p {
+    display: none;
   }
 }
 :where(.site) .posts {

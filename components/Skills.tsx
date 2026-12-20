@@ -3,52 +3,28 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-import type { LocalizedProps } from '@/lib/i18n';
-
 import { AGENTS, SKILLS } from '@/lib/catalog';
-import { translate } from '@/lib/i18n';
 import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
 
 const COMMAND = 'npx skills add siberiacancode/agent-skills';
 
-function Star({ lang }: LocalizedProps) {
-  const t = translate(lang);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const animation = useRef<ReturnType<typeof animateStar>>(undefined);
-  const [paused, setPaused] = useState(false);
+function Star() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (!canvas.current) return;
-    animation.current = animateStar(canvas.current);
-    return () => animation.current?.dispose();
+    if (canvasRef.current) return animateStar(canvasRef.current);
   }, []);
-  const title = paused
-    ? t('Продолжить анимацию', 'Resume animation')
-    : t('Приостановить анимацию', 'Pause animation');
   return (
     <div className='skill-art'>
       <div className='skill-visual'>
-        <canvas ref={canvas} aria-hidden='true' height='960' id='bloom' width='1120' />
-        <button
-          aria-label={title}
-          className='bloom-toggle'
-          title={title}
-          type='button'
-          onClick={() => {
-            animation.current?.setPaused(!paused);
-            setPaused(!paused);
-          }}
-        >
-          <Icon name={paused ? 'play' : 'pause'} />
-        </button>
+        <canvas ref={canvasRef} aria-hidden='true' height='960' id='bloom' width='1120' />
       </div>
     </div>
   );
 }
 
-function Installation({ lang }: LocalizedProps) {
-  const t = translate(lang);
+function Installation() {
   const [status, setStatus] = useState<'copied' | 'error' | 'idle'>('idle');
   useEffect(() => {
     if (status === 'idle') return;
@@ -66,7 +42,7 @@ function Installation({ lang }: LocalizedProps) {
   return (
     <div className='install'>
       <div className='row'>
-        <ul aria-label={t('Поддерживаемые агенты', 'Supported agents')} className='agents'>
+        <ul aria-label='Supported agents' className='agents'>
           {AGENTS.map(([id, name]) => (
             <li key={id} aria-label={name} title={name}>
               <Icon name={`agent-${id}`} />
@@ -78,51 +54,49 @@ function Installation({ lang }: LocalizedProps) {
           <Icon name='arrow' />
         </a>
       </div>
-      <button aria-label={t('Скопировать команду', 'Copy command')} className='copy' onClick={copy}>
+      <button aria-label='Copy command' className='copy' onClick={copy}>
         <code>{COMMAND}</code>
         <Icon name={status === 'copied' ? 'check' : 'clone'} />
       </button>
       <span className={status === 'error' ? 'block p-3' : 'sr-only'} role='status'>
         {status === 'copied'
-          ? t('Скопировано', 'Copied')
+          ? 'Copied'
           : status === 'error'
-            ? t('Выделите и скопируйте команду вручную.', 'Select and copy the command manually.')
+            ? 'Select and copy the command manually.'
             : ''}
       </span>
     </div>
   );
 }
 
-export function Skills({ lang }: LocalizedProps) {
-  const t = translate(lang);
+export function Skills() {
   return (
     <section id='skills'>
       <div className='skill-panel'>
         <div className='content'>
           <div className='text'>
             <h2>
-              {t('Скиллы для агентов.', 'Agent skills.')}
-              <span>{t('Ваш стек под рукой.', 'Your AI knows your stack.')}</span>
+              Agent skills.
+              <span>Your AI knows your stack.</span>
             </h2>
             <p>
-              <Link href='/docs/skills/'>{t('Инструкции для агента', 'Project instructions')}</Link>
-              {t(
-                ' помогают выбрать готовый хук из React Use, уточнить задачу и проверить интерфейс.',
+              <Link href='/docs/skills/'>Project instructions</Link>
+              {
                 ' help your agent choose a React Use hook, clarify requirements and review your interface.'
-              )}
+              }
             </p>
             <ol className='skill-list'>
               {SKILLS.map((skill, i) => (
                 <li key={skill.name}>
                   <span>0{i + 1}</span>
-                  {skill.summary[lang]}
+                  {skill.summary}
                 </li>
               ))}
             </ol>
           </div>
-          <Installation lang={lang} />
+          <Installation />
         </div>
-        <Star lang={lang} />
+        <Star />
       </div>
     </section>
   );

@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 
-import type { Language } from './i18n';
-
-import { blogPath, home, translate } from './i18n';
 import { absoluteUrl, directoryUrl, SITE_NAME, SITE_URL } from './site';
 
 export const viewport: Viewport = {
@@ -13,47 +10,40 @@ export const viewport: Viewport = {
   ]
 };
 
-export const LANDING_LANGUAGES = { ru: '/', en: '/en/', 'x-default': '/' };
-
-export const BLOG_LANGUAGES = {
-  ru: blogPath('ru'),
-  en: blogPath('en'),
-  'x-default': blogPath('ru')
-};
-
 interface Preview {
   description: string;
   image: string;
-  lang: Language;
   path: string;
   title: string;
 }
 
-export function pageMetadata({ title, description, lang, path, image }: Preview): Metadata {
+export function pageMetadata({ title, description, path, image }: Preview): Metadata {
   const url = absoluteUrl(directoryUrl(path));
-  const languages =
-    path === home(lang) ? LANDING_LANGUAGES : path === blogPath(lang) ? BLOG_LANGUAGES : undefined;
-  const card = { url: absoluteUrl(image), width: 1200, height: 630, alt: title };
+  const card = {
+    type: image.endsWith('.jpg') ? 'image/jpeg' : 'image/png',
+    url: absoluteUrl(image),
+    width: 1200,
+    height: 630,
+    alt: title
+  };
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url, languages },
+    alternates: { canonical: url },
     openGraph: {
-      type: languages ? 'website' : 'article',
+      type: path === '/' || path === '/blog/' ? 'website' : 'article',
       url,
       siteName: SITE_NAME,
       title,
       description,
-      locale: lang === 'ru' ? 'ru_RU' : 'en_US',
-      alternateLocale: languages ? (lang === 'ru' ? 'en_US' : 'ru_RU') : undefined,
+      locale: 'en_US',
       images: [card]
     },
     twitter: { card: 'summary_large_image', title, description, images: [card] }
   };
 }
 
-export function siteMetadata(lang: Language): Metadata {
-  const t = translate(lang);
+export function siteMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
     applicationName: SITE_NAME,
@@ -68,14 +58,10 @@ export function siteMetadata(lang: Language): Metadata {
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
     },
     ...pageMetadata({
-      title: `${SITE_NAME} — ${t('Инструменты для фронтенда', 'Tools for the frontend')}`,
-      description: t(
-        'Открытые библиотеки, скиллы для агентов и приложения от разработчиков из Сибири.',
-        'Open-source libraries, agent skills and apps built by developers from Siberia.'
-      ),
-      lang,
-      path: home(lang),
-      image: `/social/${lang}.jpg`
+      title: `${SITE_NAME} — Tools for the frontend`,
+      description: 'Open-source libraries, agent skills and apps built by developers from Siberia.',
+      path: '/',
+      image: '/og.jpg'
     })
   };
 }
