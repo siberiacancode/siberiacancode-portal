@@ -1,0 +1,25 @@
+---
+title: Request wrapper
+description: Wrap a request in a typed function and keep per-request options available.
+---
+
+## Typed parameters
+
+Define the query parameters once. Pass any other request options separately so the caller can still set headers or cancel the request.
+
+```typescript
+import fetches, { type FetchesRequestOptions } from '@siberiacancode/fetches';
+
+interface GetUsersParams {
+  limit: number;
+  page: number;
+}
+
+type User = { id: number; name: string };
+
+const getUsers = (params: GetUsersParams, config?: FetchesRequestOptions) =>
+  fetches.get<User[]>('/users', {
+    ...config,
+    query: { ...config?.query, ...params }
+  });
+```

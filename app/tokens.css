@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/inter-latin.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/inter-cyrillic.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --line: #282828;
+  --muted: #a2a2a2;
+  --pad: clamp(26px, 4.1vw, 64px);
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ink: #fafafa;
+  --surface: #101010;
+  --hover: #1b1b1b;
+  --stroke: #343434;
+  --soft: #cdcdcd;
+  --bar: 74px;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #fff;
+  --line: #dedede;
+  --muted: #525252;
+  --ink: #111;
+  --surface: #f9f9f9;
+  --hover: #eee;
+  --stroke: #d2d2d2;
+  --soft: #303030;
+}
+html {
+  scroll-padding-top: var(--bar);
+}
+@media (max-width: 990px) {
+  :root {
+    --bar: 64px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --pad: 22px;
+  }
+}
+@media (max-width: 385px) {
+  :root {
+    --pad: 16px;
+  }
+}

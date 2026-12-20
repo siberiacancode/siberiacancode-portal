@@ -1,0 +1,36 @@
+---
+title: Webcam
+description: React components and hooks for webcam previews and snapshots.
+---
+
+## Installation
+
+```package-install
+npm install @webcam/react
+```
+
+## First example
+
+Open the page over HTTPS or on localhost and allow camera access.
+
+```tsx
+'use client';
+
+import { Webcam } from '@webcam/react';
+
+export function Preview() {
+  return <Webcam mirrored />;
+}
+```
+
+## Next steps
+
+- [Take a snapshot](/docs/webcam/snapshots/)
+- [Configure the Webcam component](/docs/webcam/component/)
+- [Use React hooks](/docs/webcam/hooks/)
+- [Work with media utilities](/docs/webcam/utilities/)
+
+## Links
+
+- [Project documentation](https://react-webcam-ultimate.vercel.app/en/react)
+- [Source code](https://github.com/siberiacancode/webcam)

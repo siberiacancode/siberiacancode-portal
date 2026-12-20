@@ -1,0 +1,27 @@
+glob_matcher: doublestar
+
+assert_lefthook_installed: true
+
+commit-msg:
+  jobs:
+    - name: commit-msg
+      run: bash node_modules/@siberiacancode/lefthook/dist/hooks/commit-msg.sh {1}
+
+pre-commit:
+  jobs:
+    - name: linter
+      glob: '**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: pnpm exec eslint --fix {staged_files} && pnpm exec oxfmt --write {staged_files}
+      stage_fixed: true
+    - name: format
+      glob: '**/*.{json,jsonc,md,yml,yaml,css,scss,html}'
+      exclude: pnpm-lock.yaml
+      run: pnpm exec oxfmt --write {staged_files}
+      stage_fixed: true
+    - name: unit-test
+      run: pnpm unit-test --run
+
+pre-push:
+  jobs:
+    - name: type
+      run: pnpm type

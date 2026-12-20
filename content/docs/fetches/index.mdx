@@ -1,0 +1,21 @@
+---
+title: Fetches
+description: A lightweight and flexible HTTP client for making API requests.
+---
+
+## Installation
+
+```package-install
+npm install @siberiacancode/fetches
+```
+
+## Usage
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+type User = { id: number; name: string };
+const response = await fetches.get<User[]>('/users');
+```
+
+The parsed result is in `response.data`. Use `response.status` and `response.headers` for HTTP metadata.

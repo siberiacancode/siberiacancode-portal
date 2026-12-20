@@ -1,0 +1,40 @@
+---
+title: Webcam component
+description: Render a preview from a camera or an existing MediaStream.
+---
+
+## Props
+
+`Webcam` accepts video element props, including `muted`, `playsInline` and `onLoadedMetadata`. You can supply a ref to access the video element.
+
+| Prop                   | Type                               | Purpose                                           |
+| ---------------------- | ---------------------------------- | ------------------------------------------------- |
+| `stream`               | `MediaStream`                      | Display an existing stream.                       |
+| `mirrored`             | `boolean`                          | Flip the preview horizontally.                    |
+| `frontCamera`          | `boolean`                          | Request the front camera.                         |
+| `mainCamera`           | `boolean` or camera label patterns | Select the main device by its label.              |
+| `cameraResolutionType` | `HD`, `FHD`, `QHD`, `UHD`          | Choose a resolution preset.                       |
+| `cameraResolutionMode` | `ideal`, `exact`, `min`, `max`     | Specify how the preset constrains the track.      |
+| `videoConstraints`     | `MediaTrackConstraints`            | Set additional video constraints.                 |
+| `audioConstraints`     | `MediaTrackConstraints`            | Configure the audio track.                        |
+| `requestTimeLimit`     | `number`                           | Set a time limit in milliseconds for the request. |
+
+## Events
+
+- `onRequest()` runs when the component requests a stream.
+- `onStart(stream)` receives the active stream.
+- `onStop(stream?)` reports a stopped stream.
+- `onError(error)` receives an error if the request fails.
+
+```tsx
+<Webcam
+  frontCamera
+  cameraResolutionType='HD'
+  cameraResolutionMode='ideal'
+  onError={(error) => console.error(error.message)}
+/>
+```
+
+## Children
+
+Pass a React node or a function that receives `element`, `getCanvas` and `getSnapshot`. See [Snapshots](/docs/webcam/snapshots/) for a complete example.

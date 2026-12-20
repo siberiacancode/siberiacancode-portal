@@ -1,0 +1,16 @@
+---
+title: Context
+description: Pass request metadata between interceptors without sending it to the server.
+---
+
+## Attach metadata
+
+The library supports a context system that allows you to pass data through the entire request lifecycle.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.get('/users', { context: { source: 'users' } });
+
+console.log('response', response.options.context?.source); // 'users'
+```

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "---Getting started---",
+    "index",
+    "---Guides---",
+    "custom-instance",
+    "request-wrapper",
+    "response-parse",
+    "base-url",
+    "context",
+    "validate-status",
+    "global-error-handling"
+  ]
+}

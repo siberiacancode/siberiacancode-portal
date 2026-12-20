@@ -1,0 +1,32 @@
+---
+title: CLI
+description: Generate an API client from the command line and choose a configuration file.
+---
+
+## generate
+
+```bash
+npx apicraft generate
+```
+
+- `--input, -i` - Path to input OpenAPI specification file (YAML or JSON)
+- `--output, -o` - Path to output folder for generated files
+- `--config, -c` - Path to a specific config file
+- `--watch, -w` - Keep generating on local changes
+
+## Watch mode
+
+```bash
+npx apicraft generate --watch
+npx apicraft -w -c ./apicraft.config.ts
+npx apicraft -w -i ./openapi.yaml -o ./generated/api
+```
+
+ApiCraft runs once, then watches the config, its bundled local imports, local input files
+and external files referenced by `$ref`. It discovers `apicraft.config` files in the working
+directory with the extensions `.js`, `.ts`, `.mjs`, `.mts`, `.cjs` and `.cts`.
+After a config or validation error, edit the file to retry. Press Ctrl+C to stop.
+
+Only local files trigger regeneration. Remote sources are fetched again on the next local
+change. For dynamic input, return a file path from your function to watch that file.
+Files read manually inside the function do not become watch targets.

@@ -1,0 +1,24 @@
+---
+title: Validate status
+description: Control which HTTP status codes count as successful responses.
+---
+
+## Success criteria
+
+By default, only HTTP status codes in the range 2xx are considered successful. Set `validateStatus` when creating the instance (or with `setValidateStatus`): if it returns `true`, the response is treated as success and no error is thrown.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+// Treat 2xx and 3xx as success
+const api = fetches.create({
+  baseURL: '/api',
+  validateStatus: (status) => status >= 200 && status < 400
+});
+
+// Accept 404 as success when a missing item is a valid result
+const optionalApi = fetches.create({
+  baseURL: '/api',
+  validateStatus: (status) => (status >= 200 && status < 300) || status === 404
+});
+```

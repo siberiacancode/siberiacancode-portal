@@ -1,0 +1,47 @@
+---
+title: Media utilities
+description: Work with cameras and video frames outside React components.
+---
+
+## Discover devices
+
+`canGetUserMedia()` checks browser support. `getDevices()` resolves to an array of media devices.
+
+```ts
+import { canGetUserMedia, getDevices } from '@webcam/react';
+
+if (canGetUserMedia()) {
+  const devices = await getDevices();
+  const cameras = devices.filter((device) => device.kind === 'videoinput');
+}
+```
+
+## Manage streams
+
+- `getMediaStreamConstraints({ constraints, options })` builds browser constraints using camera settings.
+- `getMediaStream(params?, timeLimitMs?)` requests a stream.
+- `applyMediaStreamConstraints(stream, constraints)` updates existing tracks.
+- `stopMediaStream(streamOrTrack)` releases a stream or a single track.
+
+```ts
+import { getMediaStream, stopMediaStream } from '@webcam/react';
+
+const stream = await getMediaStream({ constraints: { video: true, audio: false } });
+video.srcObject = stream;
+
+// When the preview closes
+stopMediaStream(stream);
+video.srcObject = null;
+```
+
+## Capture a frame
+
+`getVideoFrameCanvas(video, options)` returns a canvas. `getWebcamSnapshot(video, options)` returns an image data URL. Both can return `undefined` if no frame is available.
+
+| Option                  | Applies to | Values                                  |
+| ----------------------- | ---------- | --------------------------------------- |
+| `width`, `height`       | Both       | Output dimensions in pixels             |
+| `mirrored`              | Both       | Boolean                                 |
+| `imageSmoothingEnabled` | Both       | Boolean                                 |
+| `format`                | Snapshot   | `image/webp`, `image/png`, `image/jpeg` |
+| `quality`               | Snapshot   | Number from 0 to 1                      |

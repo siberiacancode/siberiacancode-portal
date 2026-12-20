@@ -1,0 +1,34 @@
+---
+title: Response parse
+description: Choose how Fetches reads response bodies and override the default parser.
+---
+
+## Choose a parser
+
+By default Fetches selects a parser using the `Content-Type` header. You can override it with `json`, `text`, `blob`, `arrayBuffer`, `formData` or `raw`.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.get('/users', { parse: 'json' });
+```
+
+## Custom parse functions
+
+A custom parser receives the response body stream. Wrap the stream in a `Response` to use the browser’s built-in parsing methods.
+
+```typescript
+const response = await fetches.get('/users', {
+  parse: async (body) => {
+    if (body instanceof ReadableStream) return new Response(body).json();
+  }
+});
+```
+
+## Raw response
+
+To get the raw response body without any parsing, use the `'raw'` parse mode. This is useful when you need to handle the response manually or when working with binary data.
+
+```typescript
+const response = await fetches.get('/binary-file', { parse: 'raw' });
+```

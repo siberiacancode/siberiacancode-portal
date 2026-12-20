@@ -1,0 +1,27 @@
+---
+title: Custom instance
+description: Create a reusable HTTP client with shared headers, defaults and interceptors.
+---
+
+## Create a client
+
+Create one instance for requests that share a base URL and headers. A request interceptor can adjust the configuration before each call.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: 'https://api.example.com',
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
+
+api.interceptors.request.use(
+  (config) => {
+    config.headers = { ...config.headers, Accept: 'application/json' };
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+```

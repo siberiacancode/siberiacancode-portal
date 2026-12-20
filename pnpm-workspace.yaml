@@ -1,0 +1,12 @@
+minimumReleaseAgeExcludePrune: true
+
+trustPolicy: no-downgrade
+
+shellEmulator: true
+
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  sharp: true

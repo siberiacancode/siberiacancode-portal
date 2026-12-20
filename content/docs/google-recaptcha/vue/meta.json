@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "index",
+    "---Versions---",
+    "versions/v3",
+    "versions/v2-checkbox",
+    "versions/v2-invisible",
+    "versions/enterprise",
+    "---Integrations---",
+    "integrations/nuxt",
+    "integrations/vite",
+    "---Guides---",
+    "guides/explicit",
+    "guides/fallback",
+    "guides/theme",
+    "guides/hide-badge",
+    "---References---",
+    "references/GoogleReCaptchaProvider",
+    "references/GoogleReCaptchaCheckbox",
+    "references/GoogleReCaptchaBadge",
+    "references/GoogleReCaptchaV3",
+    "references/useGoogleReCaptcha",
+    "references/useGoogleReCaptchaProvider",
+    "references/generateGoogleReCaptchaScriptSrc",
+    "references/generateGoogleReCaptchaHiddenBadgeStyles"
+  ]
+}

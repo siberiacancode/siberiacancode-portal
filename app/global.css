@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/lib/default-colors.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-twoslash/twoslash.css';
+@import './tokens.css';
+@import './site.css';
+@import './docs.css';
+@import './blog.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --font-sans: Inter, Arial, sans-serif;
+}
+
+:root,
+:root.dark {
+  --color-fd-background: var(--bg);
+  --color-fd-foreground: var(--ink);
+  --color-fd-muted: var(--surface);
+  --color-fd-muted-foreground: var(--muted);
+  --color-fd-card: var(--surface);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-popover: var(--surface);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-primary: var(--ink);
+  --color-fd-primary-foreground: var(--bg);
+  --color-fd-secondary: var(--hover);
+  --color-fd-secondary-foreground: var(--soft);
+  --color-fd-accent: var(--hover);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-border: var(--line);
+  --color-fd-ring: var(--muted);
+  --color-fd-overlay: rgb(0 0 0 / 55%);
+}
+
+:root {
+  --fd-banner-height: var(--bar);
+  --fd-layout-width: 80rem;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+}

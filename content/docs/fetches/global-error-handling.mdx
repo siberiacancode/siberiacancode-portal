@@ -1,0 +1,24 @@
+---
+title: Global error handling
+description: Handle failed requests in one place with response interceptors.
+---
+
+## Response interceptors
+
+You can handle errors globally by setting the response interceptors.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: '/api'
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error(error);
+    return Promise.reject(error);
+  }
+);
+```

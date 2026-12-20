@@ -1,0 +1,46 @@
+---
+title: React hooks
+description: Control a video element and its stream from your own interface.
+---
+
+## useWebcam
+
+Call `useWebcam(options)` and attach the returned ref to a video element. If you already have a target, use `useWebcam(target, options)` instead.
+
+```tsx
+'use client';
+
+import { useWebcam } from '@webcam/react';
+
+export function CameraControls() {
+  const camera = useWebcam({ frontCamera: true });
+
+  return (
+    <>
+      <video ref={camera.ref} autoPlay muted playsInline />
+      <button onClick={() => camera.start()}>Start</button>
+      <button onClick={() => camera.stop()}>Stop</button>
+    </>
+  );
+}
+```
+
+The options include the [component's camera settings and events](/docs/webcam/component/), along with an optional existing stream.
+
+- `stream` holds the current `MediaStream` when available.
+- `start(constraints?)` requests a stream and resolves to the stream or `undefined`.
+- `apply(constraints)` updates the track constraints and resolves to a boolean.
+- `stop()` stops the stream.
+
+## useAnimationFrame
+
+Use `useAnimationFrame(callback, active?)` to run a callback with a frame timestamp. The hook returns `request` and `cancel` controls.
+
+```tsx
+import { useAnimationFrame } from '@webcam/react';
+
+function FrameTimer({ active }: { active: boolean }) {
+  useAnimationFrame((time) => console.log(time), active);
+  return null;
+}
+```

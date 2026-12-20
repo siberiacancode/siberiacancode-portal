@@ -1,0 +1,42 @@
+---
+title: Client Instances
+description: Choose the HTTP client that Apicraft uses for generated requests.
+---
+
+Apicraft supports three HTTP client instances:
+
+## Fetches
+
+Uses `@siberiacancode/fetches` for making requests:
+
+```json
+{
+  "input": "api.yaml",
+  "output": "generated/api",
+  "instance": "fetches"
+}
+```
+
+## Axios
+
+Uses `axios` for making requests:
+
+```json
+{
+  "input": "api.yaml",
+  "output": "generated/api",
+  "instance": "axios"
+}
+```
+
+## Ofetch
+
+Uses `ofetch` for making requests:
+
+```json
+{
+  "input": "api.yaml",
+  "output": "generated/api",
+  "instance": "ofetch"
+}
+```

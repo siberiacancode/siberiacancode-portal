@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="agent-claude-code" viewBox="0 0 128 128">
+          <path
+            d="m25.144 85.096l25.159-14.118l.421-1.23l-.421-.68h-1.23l-4.21-.26l-14.377-.388l-12.466-.518l-12.078-.648l-3.044-.648l-2.85-3.755l.292-1.879l2.558-1.716l3.659.324l8.095.55l12.143.842l8.807.519l13.05 1.36h2.072l.292-.842l-.713-.518l-.55-.519l-12.564-8.516l-13.6-9.002l-7.123-5.18l-3.853-2.623l-1.943-2.461l-.842-5.375l3.497-3.853l4.695.323l1.198.324l4.76 3.659l10.168 7.869l13.276 9.779l1.943 1.619l.777-.55l.097-.39l-.875-1.457l-7.22-13.049l-7.707-13.276l-3.432-5.504l-.907-3.304c-.323-1.36-.55-2.492-.55-3.885L33.53.712L35.73 0l5.311.713l2.235 1.942l3.302 7.545l5.343 11.884l8.29 16.158l2.428 4.792l1.295 4.436l.486 1.36h.842v-.777l.68-9.099l1.263-11.172l1.23-14.377l.421-4.047L70.864 4.5l3.983-2.623l3.109 1.49l2.558 3.658l-.356 2.364l-1.522 9.876l-2.979 15.478l-1.943 10.362h1.133l1.296-1.295l5.245-6.962l8.808-11.01l3.886-4.37l4.533-4.825l2.914-2.3h5.505l4.047 6.023l-1.813 6.218l-5.666 7.188l-4.696 6.087l-6.735 9.067l-4.21 7.253l.39.583l1.003-.097l15.219-3.238l8.224-1.49l9.811-1.683l4.437 2.072l.485 2.105l-1.748 4.306l-10.491 2.59l-12.305 2.461l-18.328 4.34l-.226.162l.259.323l8.257.778l3.53.194h8.645l16.093 1.198l4.21 2.784l2.525 3.4l-.421 2.59l-6.476 3.304l-8.743-2.073l-20.4-4.857l-6.993-1.749h-.972v.583l5.829 5.7l10.685 9.649l13.373 12.434l.68 3.076l-1.716 2.429l-1.813-.26l-11.754-8.84l-4.534-3.982l-10.264-8.646h-.68v.907l2.364 3.465l12.499 18.78l.647 5.764l-.906 1.878l-3.238 1.133l-3.562-.647l-7.318-10.265l-7.545-11.56l-6.087-10.361l-.745.421l-3.595 38.694l-1.683 1.975l-3.886 1.49l-3.238-2.46l-1.716-3.984l1.716-7.868l2.072-10.265l1.684-8.16l1.522-10.135l.906-3.368l-.064-.226l-.745.097l-7.642 10.492l-11.624 15.704l-9.197 9.843l-2.201.875l-3.82-1.976l.355-3.53l2.137-3.14l12.726-16.19l7.674-10.038l4.954-5.796l-.033-.842h-.29L22.066 98.987l-6.023.777l-2.59-2.429l.324-3.982l1.23-1.296l10.168-6.994Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="agent-cursor" viewBox="0 0 128 128">
+          <path d="M64 0 118.4 32v64L64 128 9.6 96V32Z" fill="#bcbcbc" />
+          <path d="M64 0v32H9.6Z" fill="#757575" />
+          <path d="M64 0v32h54.4ZM9.6 32v64L64 64Z" fill="#616161" />
+          <path d="M118.4 32v64L64 64Z" fill="#424242" />
+          <path d="M9.6 32h108.8L64 128V64Z" fill="#ececec" />
+        </symbol>
+        <symbol id="agent-codex" viewBox="0 0 320 320">
+          <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="18">
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(0 160 160)" />
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(60 160 160)" />
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(120 160 160)" />
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(180 160 160)" />
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(240 160 160)" />
+            <path d="M202 40A71 71 0 0 0 73 81V160L160 210" transform="rotate(300 160 160)" />
+          </g>
+        </symbol>
+        <symbol id="agent-gemini-cli" viewBox="0 0 296 298">
+          <path
+            d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184 184 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184 184 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A184 184 0 0 0 133.291 26.28z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="agent-github-copilot" viewBox="0 0 128 128">
+          <path
+            d="M15 57C19-4 109-4 113 57Q119 56 127 69V89C97 125 31 125 1 89V69Q9 56 15 57Z"
+            fill="currentColor"
+          />
+          <path
+            d="M22 64Q64 26 106 64V96Q64 118 22 96Z"
+            fill="var(--bg)"
+            stroke="var(--bg)"
+            stroke-width="2"
+          />
+          <path
+            d="M51 77v10M78 77v10"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="10"
+          />
+          <path d="M56 41h16" stroke="currentColor" stroke-width="6" />
+          <g>
+            <path d="M19 44Q19 22 43 20Q63 18 62 40Q61 63 38 63Q18 63 19 44Z" fill="currentColor" />
+            <path
+              d="M25 43Q25 26 43 25Q58 23 56 40Q55 56 38 56Q24 56 25 43Z"
+              fill="var(--bg)"
+              stroke="var(--bg)"
+              stroke-width="1.5"
+            />
+          </g>
+          <g transform="translate(128 0) scale(-1 1)">
+            <path d="M19 44Q19 22 43 20Q63 18 62 40Q61 63 38 63Q18 63 19 44Z" fill="currentColor" />
+            <path
+              d="M25 43Q25 26 43 25Q58 23 56 40Q55 56 38 56Q24 56 25 43Z"
+              fill="var(--bg)"
+              stroke="var(--bg)"
+              stroke-width="1.5"
+            />
+          </g>
+        </symbol>
+        <symbol id="plus" viewBox="0 0 16 16"><path d="M1 8h14M8 1v14" /></symbol>
+        <symbol id="check" viewBox="0 0 16 16"><path d="m1 8 5 5 9-10" /></symbol>
+        <symbol id="mount" viewBox="0 0 36 40">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.4"
+            d="M18 2 33.6 11V29L18 38 2.4 29V11ZM18 10V30M9.34 15 26.66 25M9.34 25 26.66 15"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path d="M2 4q6-1.6 10 1.5Q16 2.4 22 4v15q-6-1.6-10 1.5Q8 17.4 2 19zM12 5.5v15" />
+        </symbol>
+        <symbol id="lens" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 6 6" />
+        </symbol>
+        <symbol id="git" viewBox="0 0 24 24">
+          <path
+            d="M12 .5a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"
+          />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+        <symbol id="clone" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM3 16V3h13" /></symbol>
+        <symbol id="chevron" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" /></symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.3" />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4M17.6 17.6 20 20M4 20l2.4-2.4M17.6 6.4 20 4"
+          />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M20.9 14A9 9 0 0 1 10 3a9 9 0 1 0 10.9 11Z" />
+        </symbol>
+        <symbol id="hamburger" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></symbol>
+        <symbol id="jb" viewBox="0 0 34 21.6">
+          <path
+            fill="currentColor"
+            stroke="none"
+            fill-rule="evenodd"
+            d="M8.6 5.6H13V18.8H10.2V21.6H2.8V18.8H0V14.4H4.4V17.2H8.6ZM17.6 0H22V5.6H31.2V8.4H34V18.8H31.2V21.6H20.4V18.8H17.6ZM22 10V17.2H29.6V10Z"
+          />
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            stroke-linejoin="round"
+            d="M12 2 15.1 8.5 22.4 9.5 17 14.6 18.4 22 12 18.4 5.6 22 7 14.6 1.6 9.5 8.9 8.5Z"
+          />
+        </symbol>
+        <symbol id="downloads" viewBox="0 0 24 24">
+          <path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z" /></symbol>
+        <symbol id="mock" viewBox="0 0 130 130">
+          <defs>
+            <mask id="mock-cut">
+              <rect stroke="none" x="0" y="0" width="130" height="130" fill="#fff"></rect>
+              <rect stroke="none" x="0" y="0" width="120" height="120" rx="32" fill="#000"></rect>
+            </mask>
+          <symbol id="reactuse" viewBox="0 0 240 195"><path d="M7.5 82.4351V186.435H34.5V115.435H68.5L102.5 162.435C134 205.935 232.5 189.435 232.5 128.935V11.9351L205.5 24.9351V118.935C205.5 162.435 146.5 170.935 119.5 138.435L84.5 82.4351H7.5Z" fill="currentColor"/><path d="M7.5 11.9351V37.9351H95.5C121.5 37.9351 128 70.4351 116.5 85.4351L130.5 106.935C159.5 76.4351 151 11.9351 95.5 11.9351H7.5Z" fill="currentColor"/><path d="M7.5 82.4351V186.435H34.5V115.435H68.5L102.5 162.435C134 205.935 232.5 189.435 232.5 128.935V11.9351L205.5 24.9351V118.935C205.5 162.435 146.5 170.935 119.5 138.435L84.5 82.4351H7.5Z" stroke="currentColor" stroke-width="15"/><path d="M7.5 11.9351V37.9351H95.5C121.5 37.9351 128 70.4351 116.5 85.4351L130.5 106.935C159.5 76.4351 151 11.9351 95.5 11.9351H7.5Z" stroke="currentColor" stroke-width="15"/></symbol>
+<symbol id="fetches" viewBox="0 0 36 36"><path d="M3 12h28l-8-8M33 24H5l8 8" style="stroke-width:3"/></symbol>
+<symbol id="apicraft" viewBox="0 0 36 36"><path d="M18 2 33 11v15L18 34 3 26V11zM3 11l15 9 15-9M18 20v14M11 15l14-9" style="stroke-width:2.4"/></symbol>
+<symbol id="google-recaptcha" viewBox="0 0 36 36"><path d="M18 2 32 7v9q0 12-14 18Q4 28 4 16V7zM11 17l5 5 9-10" style="stroke-width:2.5"/></symbol>
+<symbol id="webcam" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="5" fill="currentColor"/></symbol>
+</defs>
+          <rect
+            stroke="none"
+            x="10"
+            y="10"
+            width="120"
+            height="120"
+            rx="32"
+            fill="#919191"
+            mask="url(#mock-cut)"
+          ></rect>
+          <rect
+            x="3"
+            y="3"
+            width="114"
+            height="114"
+            rx="29"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+          ></rect>
+          <rect
+            stroke="none"
+            x="42"
+            y="42"
+            width="36"
+            height="36"
+            rx="9"
+            fill="currentColor"
+          ></rect>
+        </symbol>
+      <symbol id="reactuse" viewBox="0 0 240 195"><path d="M7.5 82.4351V186.435H34.5V115.435H68.5L102.5 162.435C134 205.935 232.5 189.435 232.5 128.935V11.9351L205.5 24.9351V118.935C205.5 162.435 146.5 170.935 119.5 138.435L84.5 82.4351H7.5Z" fill="currentColor"/><path d="M7.5 11.9351V37.9351H95.5C121.5 37.9351 128 70.4351 116.5 85.4351L130.5 106.935C159.5 76.4351 151 11.9351 95.5 11.9351H7.5Z" fill="currentColor"/><path d="M7.5 82.4351V186.435H34.5V115.435H68.5L102.5 162.435C134 205.935 232.5 189.435 232.5 128.935V11.9351L205.5 24.9351V118.935C205.5 162.435 146.5 170.935 119.5 138.435L84.5 82.4351H7.5Z" stroke="currentColor" stroke-width="15"/><path d="M7.5 11.9351V37.9351H95.5C121.5 37.9351 128 70.4351 116.5 85.4351L130.5 106.935C159.5 76.4351 151 11.9351 95.5 11.9351H7.5Z" stroke="currentColor" stroke-width="15"/></symbol>
+<symbol id="fetches" viewBox="0 0 36 36"><path d="M3 12h28l-8-8M33 24H5l8 8" style="stroke-width:3"/></symbol>
+<symbol id="apicraft" viewBox="0 0 36 36"><path d="M18 2 33 11v15L18 34 3 26V11zM3 11l15 9 15-9M18 20v14M11 15l14-9" style="stroke-width:2.4"/></symbol>
+<symbol id="google-recaptcha" viewBox="0 0 36 36"><path d="M18 2 32 7v9q0 12-14 18Q4 28 4 16V7zM11 17l5 5 9-10" style="stroke-width:2.5"/></symbol>
+<symbol id="webcam" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="5" fill="currentColor"/></symbol>
+</defs>
+    </svg>

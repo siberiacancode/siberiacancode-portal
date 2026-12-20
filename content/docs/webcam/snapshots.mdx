@@ -1,0 +1,38 @@
+---
+title: Snapshots
+description: Capture a frame from the preview and show it alongside the live video.
+---
+
+## Take a photo
+
+Pass a render function to `Webcam`. It receives the current video element and two helpers. Call `getSnapshot` from the button handler so the user controls when a photo is taken.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { Webcam } from '@webcam/react';
+
+export function Camera() {
+  const [photo, setPhoto] = useState<string>();
+
+  return (
+    <>
+      <Webcam mirrored>
+        {({ getSnapshot }) => (
+          <button onClick={() => setPhoto(getSnapshot({ format: 'image/jpeg', quality: 0.8 }))}>
+            Take photo
+          </button>
+        )}
+      </Webcam>
+      {photo && <img src={photo} alt='Last snapshot' />}
+    </>
+  );
+}
+```
+
+## Work with the canvas
+
+Use `getCanvas({ width: 640, height: 480 })` for direct access to the pixels. Both helpers can return `undefined` before the video has a frame. Check the result before drawing on it or saving the image.
+
+See [frame capture options](/docs/webcam/utilities/#capture-a-frame) for supported formats and dimensions.
