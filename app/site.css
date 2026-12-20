@@ -647,32 +647,30 @@
   display: flex;
   align-items: center;
 }
-:where(.site) .agents li {
+:where(.site) .agents li,
+:where(.site) .agents::after {
   display: grid;
   place-items: center;
+  flex: none;
   width: 27px;
   height: 27px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+:where(.site) .agents li {
   background: #fafafa;
   border: 1px solid #d5d5d5;
   color: #111;
-  box-shadow: 0 0 0 1.5px var(--surface);
-  border-radius: 50%;
 }
-:where(.site) .agents li + li {
+:where(.site) .agents li + li,
+:where(.site) .agents::after {
   margin-left: -5px;
 }
 :where(.site) .agents::after {
   content: '+';
-  display: grid;
-  place-items: center;
-  margin-left: -5px;
   background: #333;
   color: #fff;
-  border-radius: 50%;
-  width: 26px;
-  height: 26px;
-  font: 16px var(--mono);
-  box-shadow: 0 0 0 1.5px var(--surface);
+  font: 16px/1 var(--mono);
 }
 :where(.site) .agents svg {
   width: 18px;
@@ -1060,9 +1058,6 @@
 :where(.site) .panel-blog .post-cover .logo {
   max-width: 48px;
 }
-:where(.site) .panel-blog .post-cover img.logo {
-  max-width: 68px;
-}
 :where(.site) .panel-blog .post-info {
   padding: 14px 0 2px;
   gap: 8px;
@@ -1158,9 +1153,6 @@
   :where(.site) .panel-blog .post-cover .logo {
     width: 30%;
   }
-  :where(.site) .panel-blog .post-cover img.logo {
-    width: 42%;
-  }
 
   :where(.site) #sponsors {
     padding-block: 42px clamp(200px, 54vw, 310px);
@@ -1187,19 +1179,6 @@
 }
 :where(.site) .products .card:hover .logo {
   transform: translateY(-3px);
-}
-:where(.site) .products img.logo,
-:where(.site) .panelitems img.logo {
-  object-fit: contain;
-  object-view-box: inset(10%);
-  filter: grayscale(1) brightness(1.65);
-}
-.light :where(.site) .products img.logo,
-.light :where(.site) .panelitems img.logo {
-  filter: grayscale(1) brightness(1.15);
-}
-:where(.site) .panelitems img.logo {
-  flex: none;
 }
 @media (max-width: 760px) {
   :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) {
@@ -1266,16 +1245,8 @@
   filter: drop-shadow(0 2px 6px #0002);
   transition: transform 0.3s ease;
 }
-:where(.site) .post-cover img.logo {
-  width: 25%;
-  max-width: 104px;
-  filter: grayscale(1) brightness(1.7);
-}
 :where(.site) .post:hover .logo {
   transform: scale(1.05);
-}
-.light :where(.site) .post-cover img.logo {
-  filter: invert(1) grayscale(1) brightness(1.05);
 }
 :where(.site) .post-cover {
   flex: none;

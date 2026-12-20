@@ -4,11 +4,13 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 
 import { Blog } from './Blog';
 import { Header } from './Header';
+import { IconSprite } from './IconSprite';
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <html suppressHydrationWarning lang='en'>
       <body>
+        <IconSprite />
         <RootProvider
           search={{
             preload: false,
