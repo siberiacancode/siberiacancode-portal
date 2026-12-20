@@ -15,10 +15,16 @@ export function blogInfo(lang: Language) {
   const t = translate(lang);
   return {
     title: t('Блог', 'Blog'),
-    description: t(
-      'Статьи и видео о фронтенде, React и разработке инструментов SiberiaCanCode.',
-      'Articles and videos about frontend development, React and the tools we build at SiberiaCanCode.'
-    )
+    description:
+      posts.length === 0
+        ? t(
+            'Видео о фронтенде, React и разработке инструментов SiberiaCanCode.',
+            'Videos about frontend development, React and the tools we build at SiberiaCanCode.'
+          )
+        : t(
+            'Статьи и видео о фронтенде, React и разработке инструментов SiberiaCanCode.',
+            'Articles and videos about frontend development, React and the tools we build at SiberiaCanCode.'
+          )
   };
 }
 

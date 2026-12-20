@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { BlogIndex, blogMetadata } from '@/components/BlogIndex';
 import { Footer } from '@/components/Footer';
 import { InstallTab } from '@/components/InstallTab';
 import { blogSource, postInfo, posts } from '@/lib/blog';
@@ -12,16 +13,23 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME } from '@/lib/site';
 
 interface PostProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug?: string[] }>;
 }
 export const dynamicParams = false;
-export const generateStaticParams = () => posts.map((post) => ({ slug: post.slugs[0] }));
+export const generateStaticParams = () => [
+  { slug: [] },
+  ...posts.map((post) => ({ slug: post.slugs }))
+];
 
 async function getPost({ params }: PostProps) {
-  return blogSource.getPage([(await params).slug]) ?? notFound();
+  const { slug } = await params;
+  if (!slug?.length) return null;
+  return blogSource.getPage(slug) ?? notFound();
 }
 export async function generateMetadata(props: PostProps) {
-  const { data, url } = await getPost(props);
+  const post = await getPost(props);
+  if (!post) return blogMetadata('en');
+  const { data, url } = post;
   return pageMetadata({
     title: `${data.title} · ${SITE_NAME}`,
     description: data.description,
@@ -33,6 +41,7 @@ export async function generateMetadata(props: PostProps) {
 
 export default async function PostPage(props: PostProps) {
   const post = await getPost(props);
+  if (!post) return <BlogIndex lang='en' />;
   const { title, date, dateLabel, description } = postInfo(post, 'en');
   const toc = post.data.toc;
   const links = toc.map(({ url, title, depth }) => (
