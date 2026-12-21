@@ -22,19 +22,17 @@ const cards = new Map([
 export const generateStaticParams = () =>
   Array.from(cards.keys(), (path) => ({ slug: path.slice(1).split('/') }));
 
-async function readFont(script: string, weight: 400 | 500) {
-  const data = await readFile(
-    join(process.cwd(), 'public/fonts', `inter-${script}-${weight}-normal.woff`)
-  );
-  return { name: 'Inter', data, weight };
+async function readFont(weight: 400 | 600) {
+  const file = weight === 600 ? 'geist-semibold.otf' : 'geist-regular.otf';
+  const data = await readFile(join(process.cwd(), 'app/og/fonts', file));
+  return { name: 'Geist', data, weight };
 }
-const fonts = Promise.all(
-  ['latin', 'cyrillic'].flatMap((script) => [readFont(script, 400), readFont(script, 500)])
-);
+
+const fonts = Promise.all([readFont(400), readFont(600)]);
 
 // Keep short titles on one line and break API names at a word boundary.
 function titleLines(title: string) {
-  if (title.length <= 23) return [title];
+  if (title.length <= 21) return [title];
   const boundary = title.includes(' ') ? / /g : /(?<=[a-z])(?=[A-Z])/g;
   const cuts = Array.from(title.matchAll(boundary), (match) => match.index);
   if (!cuts.length) return [title];
@@ -49,8 +47,8 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
   const { title, description } = card;
   const lines = titleLines(title);
   const fontSize = Math.min(
-    lines.length === 1 ? 74 : 64,
-    Math.floor(1740 / Math.max(...lines.map((line) => line.length)))
+    title.length > 28 ? 64 : 80,
+    Math.floor(1560 / Math.max(...lines.map((line) => line.length)))
   );
   return new ImageResponse(
     <div
@@ -60,32 +58,20 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
         justifyContent: 'center',
         width: '100%',
         height: '100%',
-        padding: '0 94px 26px',
+        padding: '0 96px',
         background: '#000',
         color: '#fff',
-        fontFamily: 'Inter'
+        fontFamily: 'Geist'
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          top: 54,
-          left: 94,
-          fontSize: 26,
-          letterSpacing: '-0.03em',
-          color: '#bbb'
-        }}
-      >
-        {path.startsWith('/blog') ? 'SiberiaCanCode  /  Blog' : 'SiberiaCanCode  /  Documentation'}
-      </div>
       {lines.map((line, index) => (
         <div
           key={index}
           style={{
-            fontWeight: 500,
-            letterSpacing: '-0.048em',
+            fontWeight: 600,
+            letterSpacing: '-0.04em',
             fontSize,
-            lineHeight: 1.07,
+            lineHeight: 1,
             whiteSpace: 'nowrap'
           }}
         >
@@ -95,12 +81,13 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
       {description && (
         <div
           style={{
-            marginTop: 30,
-            width: 880,
-            fontSize: 32,
+            marginTop: 32,
+            maxWidth: 820,
+            textWrap: 'balance',
+            fontSize: description.length > 90 ? 30 : 38,
             letterSpacing: '-0.025em',
-            lineHeight: 1.35,
-            color: '#aaa'
+            lineHeight: 1.25,
+            color: '#a8a29e'
           }}
         >
           {description}
@@ -108,7 +95,7 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
       )}
       <svg
         height='49'
-        style={{ position: 'absolute', bottom: 44, right: 54 }}
+        style={{ position: 'absolute', bottom: 68, right: 80 }}
         viewBox='0 0 36 40'
         width='44'
       >

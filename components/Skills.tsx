@@ -3,10 +3,16 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-import { AGENTS, SKILLS } from '@/lib/catalog';
+import { AGENTS } from '@/lib/catalog';
 import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
+
+const SKILL_CATEGORIES = [
+  'Human-in-the-loop workflows',
+  'Libraries and frameworks',
+  'Engineering best practices'
+];
 
 const COMMAND = 'npx skills add siberiacancode/agent-skills';
 
@@ -80,16 +86,14 @@ export function Skills() {
               <span>Your AI knows your stack.</span>
             </h2>
             <p>
-              <Link href='/docs/skills/'>Project instructions</Link>
-              {
-                ' help your agent choose a React Use hook, clarify requirements and review your interface.'
-              }
+              <Link href='/docs/skills/'>Project instructions</Link> help your agent follow your
+              team’s conventions and know when to ask for your input.
             </p>
             <ol className='skill-list'>
-              {SKILLS.map((skill, i) => (
-                <li key={skill.name}>
+              {SKILL_CATEGORIES.map((category, i) => (
+                <li key={category}>
                   <span>0{i + 1}</span>
-                  {skill.summary}
+                  {category}
                 </li>
               ))}
             </ol>
