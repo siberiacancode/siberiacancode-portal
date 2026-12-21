@@ -9,7 +9,7 @@ export const PACKAGES = [
   {
     id: 'mock-config',
     href: 'https://siberiacancode.github.io/mock-config/docs/introduction/what-is-mock-config-server',
-    name: 'Mock Config Server',
+    name: 'Mock Config',
     logo: 'mock',
     summary: 'Mock REST, GraphQL and WebSocket APIs with one config.'
   },

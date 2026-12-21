@@ -30,7 +30,7 @@ export function Footer() {
           <h2>Packages</h2>
           {PACKAGES.map((item) => (
             <Link key={item.id} href={item.href}>
-              {item.id === 'mock-config' ? 'mock-config-server' : item.id}
+              {item.id}
             </Link>
           ))}
         </div>
