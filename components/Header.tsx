@@ -170,17 +170,20 @@ export function Header({ blog }: HeaderProps) {
                         </Link>
                       </Menu.Link>
                       <div className='panelitems'>
-                        {group.items.map((item) => (
-                          <Menu.Link asChild key={item.name}>
-                            <Link href={item.href}>
-                              {'logo' in item && <Logo name={item.logo} />}
-                              <div>
-                                {item.name}
-                                <span>{item.summary}</span>
-                              </div>
-                            </Link>
-                          </Menu.Link>
-                        ))}
+                        {group.items.map((item) => {
+                          const ItemLink = item.href.startsWith('https://') ? 'a' : Link;
+                          return (
+                            <Menu.Link asChild key={item.name}>
+                              <ItemLink href={item.href}>
+                                {'logo' in item && <Logo name={item.logo} />}
+                                <div>
+                                  {item.name}
+                                  <span>{item.summary}</span>
+                                </div>
+                              </ItemLink>
+                            </Menu.Link>
+                          );
+                        })}
                       </div>
                     </>
                   ) : (

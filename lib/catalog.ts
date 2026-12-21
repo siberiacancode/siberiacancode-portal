@@ -52,7 +52,7 @@ export const PRODUCTS = [
   },
   {
     name: 'Siberia Pets',
-    href: 'https://github.com/siberiacancode/siberia-pets',
+    href: 'https://siberiacancode.dev/pets/',
     summary: 'Pixel pets that live in your editor sidebar or join your OBS stream.',
     logo: 'pets'
   }
