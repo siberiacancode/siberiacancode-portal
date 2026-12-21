@@ -7,6 +7,7 @@ import process from 'node:process';
 import type { FileRouteProps } from '@/lib/doc-files';
 
 import { blogInfo, posts } from '@/lib/blog';
+import { HOME_PREVIEW, SITE_NAME } from '@/lib/site';
 import { source } from '@/lib/source';
 
 export const dynamic = 'force-static';
@@ -16,7 +17,8 @@ const cards = new Map([
   ...[...source.getPages(), ...posts].map(
     ({ url, data }) => [`${url}.png`, { title: data.title, description: data.description }] as const
   ),
-  ['/blog.png', blogInfo()]
+  ['/blog.png', blogInfo()],
+  ['/home.png', HOME_PREVIEW]
 ]);
 
 export const generateStaticParams = () =>
@@ -29,6 +31,83 @@ async function readFont(weight: 400 | 600) {
 }
 
 const fonts = Promise.all([readFont(400), readFont(600)]);
+
+function Mark({ width, height }: { width: number; height: number }) {
+  return (
+    <svg height={height} viewBox='0 0 36 40' width={width}>
+      <path
+        d='M18 2 33.6 11V29L18 38 2.4 29V11ZM18 10V30M9.34 15 26.66 25M9.34 25 26.66 15'
+        fill='none'
+        stroke='#fff'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='2.4'
+      />
+    </svg>
+  );
+}
+
+async function homeImage() {
+  const background = await readFile(join(process.cwd(), 'app/og/mountains.jpg'), 'base64');
+  return new ImageResponse(
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingLeft: 68,
+        fontFamily: 'Geist',
+        color: '#fff',
+        backgroundColor: '#090909',
+        backgroundImage: `url(data:image/jpeg;base64,${background})`,
+        backgroundSize: 'cover'
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          position: 'absolute',
+          top: 54,
+          left: 66,
+          gap: 14,
+          fontSize: 26,
+          fontWeight: 600,
+          letterSpacing: '-0.045em'
+        }}
+      >
+        <Mark height={29} width={26} />
+        {SITE_NAME.toLowerCase()}
+      </div>
+      <div
+        style={{
+          width: 460,
+          fontSize: 90,
+          fontWeight: 600,
+          letterSpacing: '-0.055em',
+          lineHeight: 1
+        }}
+      >
+        {HOME_PREVIEW.title}
+      </div>
+      <div
+        style={{
+          width: 440,
+          marginTop: 30,
+          fontSize: 28,
+          lineHeight: 1.28,
+          letterSpacing: '-0.02em',
+          color: '#ddd'
+        }}
+      >
+        {HOME_PREVIEW.description}
+      </div>
+    </div>,
+    { width: 1200, height: 630, fonts: await fonts }
+  );
+}
 
 // Keep short titles on one line and break API names at a word boundary.
 function titleLines(title: string) {
@@ -44,6 +123,7 @@ function titleLines(title: string) {
 export async function GET(_request: Request, { params }: FileRouteProps) {
   const path = `/${(await params).slug.join('/')}`;
   const card = cards.get(path) ?? notFound();
+  if (path === '/home.png') return homeImage();
   const { title, description } = card;
   const lines = titleLines(title);
   const fontSize = Math.min(
@@ -93,21 +173,9 @@ export async function GET(_request: Request, { params }: FileRouteProps) {
           {description}
         </div>
       )}
-      <svg
-        height='49'
-        style={{ position: 'absolute', bottom: 68, right: 80 }}
-        viewBox='0 0 36 40'
-        width='44'
-      >
-        <path
-          d='M18 2 33.6 11V29L18 38 2.4 29V11ZM18 10V30M9.34 15 26.66 25M9.34 25 26.66 15'
-          fill='none'
-          stroke='#fff'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          strokeWidth='2.4'
-        />
-      </svg>
+      <div style={{ position: 'absolute', bottom: 68, right: 80, display: 'flex' }}>
+        <Mark height={49} width={44} />
+      </div>
     </div>,
     { width: 1200, height: 630, fonts: await fonts }
   );

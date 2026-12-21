@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
-import { absoluteUrl, directoryUrl, SITE_NAME, SITE_URL } from './site';
+import { absoluteUrl, directoryUrl, HOME_PREVIEW, SITE_NAME, SITE_URL } from './site';
 
 export const viewport: Viewport = {
   colorScheme: 'dark light',
@@ -58,10 +58,10 @@ export function siteMetadata(): Metadata {
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
     },
     ...pageMetadata({
-      title: `${SITE_NAME} — Tools for the frontend`,
+      title: `${SITE_NAME} — ${HOME_PREVIEW.title}`,
       description: 'Open-source libraries, agent skills and apps built by developers from Siberia.',
       path: '/',
-      image: '/og.jpg'
+      image: '/og/home.png'
     })
   };
 }
