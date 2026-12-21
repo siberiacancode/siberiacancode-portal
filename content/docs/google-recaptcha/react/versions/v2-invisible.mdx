@@ -1,6 +1,6 @@
 ---
 title: v2 Invisible
-description: The Google reCAPTCHA v2 invisible is a reCAPTCHA version that runs in the background without requiring user interaction. It is used to verify that the user is a human and not a bot.
+description: Start verification from a button and receive the token in a callback. Google may show a challenge.
 ---
 
 import { ReactDemo } from '@/components/recaptcha/ReactDemo';
@@ -9,43 +9,52 @@ import { ReactDemo } from '@/components/recaptcha/ReactDemo';
 
 <ReactDemo type='v2-invisible' />
 
-## Provider Setup
-
-All reCAPTCHA functionality requires wrapping your application with the `GoogleReCaptchaProvider`. This provider manages the reCAPTCHA script loading and provides context to child components.
-
-```tsx twoslash
-import React from 'react';
-import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
-
-export const App = () => (
-  // [!code word:"v2-invisible"]
-  <GoogleReCaptchaProvider type='v2-invisible' siteKey='your_site_key'>
-    ...
-  </GoogleReCaptchaProvider>
-);
-```
-
 ## Usage
 
-[Google ReCaptcha v2 invisible](https://developers.google.com/recaptcha/docs/display) does not require users to solve any puzzles or enter any codes. Instead, it runs in the background and analyzes user behavior on the web page to determine if they are genuine users or potential bots.
+Call `googleReCaptcha.executeV2Invisible()` to start verification. Its return type is `Promise<void>`. Google may show a challenge before delivering the token to the widget’s callback.
+
+Set `explicit.container` to the ID of an element inside the provider. In this example, `onToken` receives the token through `explicit.callback`. Send the token to your server for verification from that handler.
 
 ```tsx twoslash
 import React from 'react';
-import { useGoogleReCaptcha } from '@google-recaptcha/react';
+import { GoogleReCaptchaProvider, useGoogleReCaptcha } from '@google-recaptcha/react';
 
-const App = () => {
+function VerifyButton() {
   const googleReCaptcha = useGoogleReCaptcha();
 
   const onVerify = async () => {
-    if (!googleReCaptcha.executeV2Invisible) {
-      console.log('Execute recaptcha not available');
-      return;
-    }
+    if (!googleReCaptcha.instance || !googleReCaptcha.executeV2Invisible) return;
 
-    // [!code word:executeV2Invisible]
-    const token = await googleReCaptcha.executeV2Invisible();
+    try {
+      await googleReCaptcha.executeV2Invisible();
+    } catch (error) {
+      console.error('Verification failed', error);
+    }
   };
 
-  return <button onClick={onVerify}>verify</button>;
-};
+  return (
+    <button
+      type='button'
+      disabled={googleReCaptcha.isLoading || !googleReCaptcha.instance}
+      onClick={onVerify}
+    >
+      Verify
+    </button>
+  );
+}
+
+export function App({ onToken }: { onToken: (token: string) => void }) {
+  return (
+    <GoogleReCaptchaProvider
+      type='v2-invisible'
+      siteKey='your_site_key'
+      explicit={{ container: 'recaptcha', callback: onToken }}
+    >
+      <div id='recaptcha' />
+      <VerifyButton />
+    </GoogleReCaptchaProvider>
+  );
+}
 ```
+
+If you use [GoogleReCaptchaBadge](/docs/google-recaptcha/react/references/GoogleReCaptchaBadge/) instead of a container, pass the token handler to its `onChange` prop.

@@ -56,28 +56,7 @@ const App = () => {
 
 ### V2 invisible
 
-[Google ReCaptcha v2 invisible](https://developers.google.com/recaptcha/docs/display) does not require users to solve any puzzles or enter any codes. Instead, it runs in the background and analyzes user behavior on the web page to determine if they are genuine users or potential bots.
-
-```tsx
-import { useGoogleReCaptcha } from '@google-recaptcha/react';
-
-const App = () => {
-  const googleReCaptcha = useGoogleReCaptcha();
-
-  const onVerify = async () => {
-    if (!googleReCaptcha.executeV2Invisible) {
-      console.log('Execute recaptcha not available');
-      return;
-    }
-
-    // [!code word:executeV2Invisible]
-    const token = await googleReCaptcha.executeV2Invisible();
-    ...
-  };
-
-  return <button onClick={onVerify}>verify</button>;
-};
-```
+Call `googleReCaptcha.executeV2Invisible()` to start verification. Receive the token through `explicit.callback` on the provider or `onChange` on `GoogleReCaptchaBadge`. See the [complete v2 Invisible example](/docs/google-recaptcha/react/versions/v2-invisible/).
 
 ### V2 checkbox
 

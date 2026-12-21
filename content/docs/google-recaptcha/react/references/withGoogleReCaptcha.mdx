@@ -16,7 +16,7 @@ const WithGoogleReCaptchaComponent = withGoogleReCaptcha(Component);
 | `language`           | `string`                               | The language code used for reCAPTCHA.                                                                    |
 | `siteKey`            | `string`                               | The site key used for reCAPTCHA.                                                                         |
 | `executeV3`          | `(action?: string) => Promise<string>` | Executes reCAPTCHA v3 verification. Returns a promise that resolves to the verification token.           |
-| `executeV2Invisible` | `() => Promise<string>`                | Executes reCAPTCHA v2 invisible verification. Returns a promise that resolves to the verification token. |
+| `executeV2Invisible` | `(widgetId?: number \| string) => Promise<void>` | Starts verification. Receive the token through `explicit.callback` or `GoogleReCaptchaBadge`’s `onChange`. |
 | `reset`              | `() => void`                           | Resets the reCAPTCHA widget.                                                                             |
 | `getResponse`        | `() => string`                         | Gets the current reCAPTCHA response token.                                                               |
 | `render`             | `() => void`                           | Renders the reCAPTCHA widget.                                                                            |
