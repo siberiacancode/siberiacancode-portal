@@ -12,6 +12,7 @@ import {
   MessageSquareText
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import { absoluteUrl, directoryUrl } from '@/lib/site';
 
@@ -36,11 +37,13 @@ interface DocActionsProps {
 }
 
 export function DocActions({ title, path, markdown, previous, next }: DocActionsProps) {
+  const intl = useIntl();
   const [open, setOpen] = useState(false);
+  const copyFailed = intl.formatMessage({ id: 'docs.failed' });
   const [feedback, setFeedback] = useState('');
   const file = `/markdown${path}.md`;
   const link = absoluteUrl(directoryUrl(path));
-  const prompt = `Read the SiberiaCanCode documentation for “${title}” at ${absoluteUrl(file)}. Summarize the key points and show a small example based on this page. Be ready for follow-up questions. If you cannot access the page, ask me to paste the Markdown.`;
+  const prompt = intl.formatMessage({ id: 'docs.prompt' }, { title, url: absoluteUrl(file) });
   useEffect(() => {
     if (!feedback) return;
     const timer = setTimeout(setFeedback, 2000, '');
@@ -52,42 +55,42 @@ export function DocActions({ title, path, markdown, previous, next }: DocActions
       await navigator.clipboard.writeText(text);
       setFeedback(message);
     } catch {
-      setFeedback('Copy failed');
+      setFeedback(copyFailed);
     }
   }
   return (
     <div className='doc-actions'>
       <div className='action-group'>
         <button
-          title='Copy page as Markdown'
+          title={intl.formatMessage({ id: 'docs.copyMarkdown' })}
           type='button'
-          onClick={() => copy(markdown, 'Copied')}
+          onClick={() => copy(markdown, intl.formatMessage({ id: 'action.copied' }))}
         >
-          {feedback && feedback !== 'Copy failed' ? <Check /> : <Copy />}
-          <span aria-live='polite'>{feedback || 'Copy page'}</span>
+          {feedback && feedback !== copyFailed ? <Check /> : <Copy />}
+          <span aria-live='polite'>{feedback || intl.formatMessage({ id: 'docs.copyPage' })}</span>
         </button>
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger aria-label='More page actions'>
+          <PopoverTrigger aria-label={intl.formatMessage({ id: 'docs.moreActions' })}>
             <ChevronDown />
           </PopoverTrigger>
           <PopoverContent
             align='end'
-            aria-label='Page actions'
+            aria-label={intl.formatMessage({ id: 'docs.actions' })}
             className='page-actions-menu'
             collisionPadding={10}
             sideOffset={7}
           >
-            <button onClick={() => copy(link, 'Link copied')}>
+            <button onClick={() => copy(link, intl.formatMessage({ id: 'docs.linkCopied' }))}>
               <Link2 />
-              Copy link
+              {intl.formatMessage({ id: 'docs.copyLink' })}
             </button>
-            <button onClick={() => copy(prompt, 'Prompt copied')}>
+            <button onClick={() => copy(prompt, intl.formatMessage({ id: 'docs.promptCopied' }))}>
               <MessageSquareText />
-              Copy prompt
+              {intl.formatMessage({ id: 'docs.copyPrompt' })}
             </button>
             <a href={file} rel='noopener noreferrer' target='_blank' onClick={() => setOpen(false)}>
               <FileText />
-              View as Markdown
+              {intl.formatMessage({ id: 'docs.viewMarkdown' })}
               <ArrowUpRight />
             </a>
             <hr />
@@ -100,7 +103,7 @@ export function DocActions({ title, path, markdown, previous, next }: DocActions
                 onClick={() => setOpen(false)}
               >
                 <Icon aria-hidden='true' />
-                Open in {name}
+                {intl.formatMessage({ id: 'docs.openIn' }, { name })}
                 <ArrowUpRight />
               </a>
             ))}
@@ -110,12 +113,15 @@ export function DocActions({ title, path, markdown, previous, next }: DocActions
       {(previous || next) && (
         <div className='action-group'>
           {previous && (
-            <a aria-label='Previous page' href={directoryUrl(previous)}>
+            <a
+              aria-label={intl.formatMessage({ id: 'docs.previous' })}
+              href={directoryUrl(previous)}
+            >
               <ChevronLeft />
             </a>
           )}
           {next && (
-            <a aria-label='Next page' href={directoryUrl(next)}>
+            <a aria-label={intl.formatMessage({ id: 'docs.next' })} href={directoryUrl(next)}>
               <ChevronRight />
             </a>
           )}

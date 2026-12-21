@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { PACKAGES, PRODUCTS } from '@/lib/catalog';
+import { intl } from '@/lib/intl';
 import { getReactUseStats } from '@/lib/reactuse';
 
 import { Blog } from './Blog';
@@ -14,20 +15,16 @@ function Hero() {
   return (
     <section className='hero'>
       <div className='intro'>
-        <h1>
-          Tools for
-          <br />
-          the frontend
-        </h1>
-        <p>Open-source libraries, agent skills and apps built by developers from Siberia.</p>
+        <h1>{intl.formatMessage({ id: 'home.title' }, { br: <br /> })}</h1>
+        <p>{intl.formatMessage({ id: 'home.description' })}</p>
         <div className='actions'>
           <a className='btn primary' href='#packages'>
-            Browse packages
+            {intl.formatMessage({ id: 'home.browse' })}
             <Icon name='down' />
           </a>
           <Link className='btn' href='/docs/'>
             <Icon name='book' />
-            Documentation
+            {intl.formatMessage({ id: 'nav.documentation' })}
           </Link>
         </div>
       </div>
@@ -41,9 +38,9 @@ async function Packages() {
   return (
     <section className='block' id='packages'>
       <div className='heading'>
-        <h2>Packages</h2>
+        <h2>{intl.formatMessage({ id: 'nav.packages' })}</h2>
         <a className='more' href='https://github.com/orgs/siberiacancode/repositories'>
-          All repositories
+          {intl.formatMessage({ id: 'home.repositories' })}
           <Icon name='arrow' />
         </a>
       </div>
@@ -54,7 +51,7 @@ async function Packages() {
             {item.id === 'reactuse' && <Usage initial={stats} />}
             <div>
               <h3>{item.name}</h3>
-              <p>{item.summary}</p>
+              <p>{intl.formatMessage({ id: item.summaryId })}</p>
             </div>
             <img
               alt=''
@@ -75,7 +72,7 @@ function Products() {
   return (
     <section className='block' id='products'>
       <div className='heading'>
-        <h2>Products</h2>
+        <h2>{intl.formatMessage({ id: 'nav.products' })}</h2>
       </div>
       <div className='products'>
         {PRODUCTS.map((item) => (
@@ -84,7 +81,7 @@ function Products() {
             <Logo name={item.logo} />
             <div>
               <h3>{item.name}</h3>
-              <p>{item.summary}</p>
+              <p>{intl.formatMessage({ id: item.summaryId })}</p>
             </div>
           </a>
         ))}
@@ -97,14 +94,11 @@ function Sponsorship() {
   return (
     <section id='sponsors'>
       <div>
-        <h2>Support our work</h2>
-        <p>
-          If our libraries save you time, support us on Boosty. Your contribution helps us ship
-          updates and add examples to the docs.
-        </p>
+        <h2>{intl.formatMessage({ id: 'home.support' })}</h2>
+        <p>{intl.formatMessage({ id: 'home.sponsorship' })}</p>
         <a className='btn' href='https://boosty.to/siberiacancode'>
           <Icon name='boosty' />
-          Support us on Boosty
+          {intl.formatMessage({ id: 'home.boosty' })}
           <Icon name='arrow' />
         </a>
       </div>

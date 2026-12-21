@@ -4,6 +4,7 @@ import { createSearchAPI } from 'fumadocs-core/search/server';
 
 import { postInfo, posts } from '@/lib/blog';
 import { PACKAGES, PRODUCTS } from '@/lib/catalog';
+import { intl } from '@/lib/intl';
 import { source } from '@/lib/source';
 
 export const dynamic = 'force-static';
@@ -12,22 +13,22 @@ function indexes(): AdvancedIndex[] {
   const entries = [
     ...PACKAGES.filter((item) => item.href.startsWith('https:')).map((item) => ({
       title: item.name,
-      description: item.summary,
+      description: intl.formatMessage({ id: item.summaryId }),
       url: item.href
     })),
     ...PRODUCTS.map((product) => ({
       title: product.name,
-      description: product.summary,
+      description: intl.formatMessage({ id: product.summaryId }),
       url: product.href
     })),
     ...posts.map((post) => {
       const { title, description, href } = postInfo(post);
       return { title, description, url: href };
     }),
-    { title: 'Packages', url: '/#packages' },
-    { title: 'Products', url: '/#products' },
-    { title: 'Blog', url: '/blog/' },
-    { title: 'Sponsorship', url: '/#sponsors' }
+    { title: intl.formatMessage({ id: 'nav.packages' }), url: '/#packages' },
+    { title: intl.formatMessage({ id: 'nav.products' }), url: '/#products' },
+    { title: intl.formatMessage({ id: 'nav.blog' }), url: '/blog/' },
+    { title: intl.formatMessage({ id: 'nav.sponsorship' }), url: '/#sponsors' }
   ];
   return [
     ...source.getPages().map((page) => ({

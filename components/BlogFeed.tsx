@@ -1,7 +1,7 @@
 'use client';
-
 import Link from 'next/link';
 import { useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import type { postInfo } from '@/lib/blog';
 
@@ -62,19 +62,20 @@ interface FeedProps {
 }
 
 export function BlogFeed({ articles, compact, archive }: FeedProps) {
+  const intl = useIntl();
   const filters = {
-    all: 'All',
-    articles: 'Articles',
-    videos: 'Videos'
+    all: intl.formatMessage({ id: 'blog.all' }),
+    articles: intl.formatMessage({ id: 'blog.articles' }),
+    videos: intl.formatMessage({ id: 'blog.videos' })
   };
   const [filter, setFilter] = useState<keyof typeof filters>('all');
   if (!compact && !archive) {
     return (
       <>
         <div className='heading'>
-          <h2>Blog</h2>
+          <h2>{intl.formatMessage({ id: 'nav.blog' })}</h2>
           <a className='more' href='/blog/'>
-            View blog
+            {intl.formatMessage({ id: 'blog.view' })}
             <Icon name='arrow' />
           </a>
         </div>
@@ -97,7 +98,11 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
       {(!archive || hasArticles) && (
         <div className={archive ? 'archive-tools' : 'blog-top row'}>
           {hasArticles ? (
-            <div aria-label='Format' className='blog-filters' role='group'>
+            <div
+              aria-label={intl.formatMessage({ id: 'blog.format' })}
+              className='blog-filters'
+              role='group'
+            >
               {(['all', 'articles', 'videos'] as const).map((key) => (
                 <button
                   key={key}
@@ -110,14 +115,14 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
               ))}
             </div>
           ) : (
-            'Latest videos'
+            intl.formatMessage({ id: 'blog.latest' })
           )}
           {(!archive || channel) && (
             <a
               className='more'
               href={channel ? 'https://www.youtube.com/@siberiacancode/videos' : '/blog/'}
             >
-              {channel ? 'YouTube' : 'View blog'}
+              {channel ? 'YouTube' : intl.formatMessage({ id: 'blog.view' })}
               <Icon name='arrow' />
             </a>
           )}
@@ -144,7 +149,11 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
             ))}
           </section>
           <section className='archive'>
-            <h2>{hasArticles ? 'More from the blog' : 'More videos'}</h2>
+            <h2>
+              {hasArticles
+                ? intl.formatMessage({ id: 'blog.more' })
+                : intl.formatMessage({ id: 'blog.moreVideos' })}
+            </h2>
             {items.slice(2).map((item) => (
               <Link
                 key={item.href}

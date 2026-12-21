@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 
-import { absoluteUrl, directoryUrl, HOME_PREVIEW, SITE_NAME, SITE_URL } from './site';
+import { intl } from './intl';
+import { absoluteUrl, directoryUrl, SITE_NAME, SITE_URL } from './site';
+
+export const HOME_PREVIEW = {
+  title: intl.formatMessage({ id: 'preview.title' }),
+  description: intl.formatMessage({ id: 'preview.description' })
+};
 
 export const viewport: Viewport = {
   colorScheme: 'dark light',
@@ -59,7 +65,7 @@ export function siteMetadata(): Metadata {
     },
     ...pageMetadata({
       title: `${SITE_NAME} — ${HOME_PREVIEW.title}`,
-      description: 'Open-source libraries, agent skills and apps built by developers from Siberia.',
+      description: intl.formatMessage({ id: 'home.description' }),
       path: '/',
       image: '/og/home.png'
     })

@@ -4,42 +4,42 @@ export const PACKAGES = [
     href: 'https://reactuse.org/docs/introduction',
     name: 'React Use',
     logo: 'reactuse',
-    summary: 'React hooks for state, events and browser APIs.'
+    summaryId: 'catalog.reactuse'
   },
   {
     id: 'mock-config',
     href: 'https://siberiacancode.github.io/mock-config/docs/introduction/what-is-mock-config-server',
     name: 'Mock Config',
     logo: 'mock',
-    summary: 'Mock REST, GraphQL and WebSocket APIs with one config.'
+    summaryId: 'catalog.mockConfig'
   },
   {
     id: 'fetches',
     href: '/docs/fetches/',
     name: 'Fetches',
     logo: 'fetches',
-    summary: 'A lightweight HTTP client for typed API requests.'
+    summaryId: 'catalog.fetches'
   },
   {
     id: 'apicraft',
     href: '/docs/apicraft/',
     name: 'Apicraft',
     logo: 'apicraft',
-    summary: 'Generate types, requests and hooks from an OpenAPI schema.'
+    summaryId: 'catalog.apicraft'
   },
   {
     id: 'google-recaptcha',
     href: '/docs/google-recaptcha/',
     name: 'Google reCAPTCHA',
     logo: 'google-recaptcha',
-    summary: 'Protect React and Vue forms from spam with Google reCAPTCHA.'
+    summaryId: 'catalog.googleRecaptcha'
   },
   {
     id: 'webcam',
     href: '/docs/webcam/',
     name: 'Webcam',
     logo: 'webcam',
-    summary: 'React components and hooks for webcam previews and snapshots.'
+    summaryId: 'catalog.webcam'
   }
 ] as const;
 
@@ -47,13 +47,13 @@ export const PRODUCTS = [
   {
     name: 'Juniors Bootcamp',
     href: 'https://juniorsbootcamp.ru',
-    summary: 'Practice frontend development for free with tasks from real projects.',
+    summaryId: 'catalog.juniors',
     logo: 'jb'
   },
   {
     name: 'Siberia Pets',
     href: 'https://siberiacancode.dev/pets/',
-    summary: 'Pixel pets that live in your editor sidebar or join your OBS stream.',
+    summaryId: 'catalog.pets',
     logo: 'pets'
   }
 ] as const;
@@ -62,17 +62,17 @@ export const SKILLS = [
   {
     name: 'refinement',
     href: 'https://github.com/siberiacancode/agent-skills/tree/main/skills/workflow/refinement',
-    summary: 'Clarify requirements and acceptance criteria'
+    summaryId: 'catalog.refinement'
   },
   {
     name: 'reactuse',
     href: 'https://github.com/siberiacancode/agent-skills/tree/main/skills/packages/reactuse',
-    summary: 'Find React hooks for your project'
+    summaryId: 'catalog.reactuseSkill'
   },
   {
     name: 'web-design-guidelines',
     href: 'https://github.com/siberiacancode/agent-skills/tree/main/skills/practices/web-design-guidelines',
-    summary: 'Review usability and accessibility'
+    summaryId: 'catalog.webDesign'
   }
 ] as const;
 

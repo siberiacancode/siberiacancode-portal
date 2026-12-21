@@ -9,6 +9,7 @@ import { ExternalLink, MessageSquare } from 'lucide-react';
 import type { source } from '@/lib/source';
 
 import { PACKAGES } from '@/lib/catalog';
+import { intl } from '@/lib/intl';
 import { pageMarkdown } from '@/lib/markdown';
 import { sectionFor, sectionTree } from '@/lib/navigation';
 
@@ -26,7 +27,7 @@ function PackageCards() {
           href={item.href}
           title={item.name}
         >
-          {item.summary}
+          {intl.formatMessage({ id: item.summaryId })}
         </defaultMdxComponents.Card>
       ))}
     </defaultMdxComponents.Cards>
@@ -52,11 +53,11 @@ function PageLinks({ page }: DocumentationProps) {
     <div className='doc-links'>
       <a href={feedback}>
         <MessageSquare />
-        Give feedback
+        {intl.formatMessage({ id: 'docs.feedback' })}
       </a>
       <a href={github + (projects[slug] ?? '')}>
         <ExternalLink />
-        View on GitHub
+        {intl.formatMessage({ id: 'docs.github' })}
       </a>
     </div>
   );

@@ -9,6 +9,7 @@ import { BlogIndex, blogMetadata } from '@/components/BlogIndex';
 import { Footer } from '@/components/Footer';
 import { InstallTab } from '@/components/InstallTab';
 import { blogSource, postInfo, posts } from '@/lib/blog';
+import { intl } from '@/lib/intl';
 import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME } from '@/lib/site';
 
@@ -56,7 +57,7 @@ export default async function PostPage(props: PostProps) {
           <header>
             <Link className='byline' href='/blog/'>
               <ArrowLeft />
-              All posts
+              {intl.formatMessage({ id: 'blog.allPosts' })}
             </Link>
             <h1>{title}</h1>
             <p className='article-summary'>{description}</p>
@@ -67,13 +68,13 @@ export default async function PostPage(props: PostProps) {
           <div className='article-content'>
             {toc.length > 0 && (
               <AnchorProvider single toc={toc}>
-                <nav aria-label='On this page' className='article-toc'>
+                <nav aria-label={intl.formatMessage({ id: 'blog.toc' })} className='article-toc'>
                   <div className='article-toc-wide'>
-                    <strong>On this page</strong>
+                    <strong>{intl.formatMessage({ id: 'blog.toc' })}</strong>
                     {links}
                   </div>
                   <details>
-                    <summary>On this page</summary>
+                    <summary>{intl.formatMessage({ id: 'blog.toc' })}</summary>
                     {links}
                   </details>
                 </nav>
@@ -85,7 +86,7 @@ export default async function PostPage(props: PostProps) {
           </div>
           <Link className='byline' href='/blog/'>
             <ArrowLeft />
-            Back to the blog
+            {intl.formatMessage({ id: 'blog.back' })}
           </Link>
         </article>
       </main>

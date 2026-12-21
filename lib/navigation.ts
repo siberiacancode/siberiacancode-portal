@@ -1,6 +1,7 @@
 import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
 
 import { FRAMEWORKS, PACKAGES } from './catalog';
+import { intl } from './intl';
 import { source } from './source';
 
 export function sectionFor(slugs: string[]) {
@@ -12,7 +13,11 @@ export function sectionFor(slugs: string[]) {
       : undefined;
   return {
     id,
-    title: tool?.name ?? (id === 'skills' ? 'Agent skills' : 'Documentation'),
+    title:
+      tool?.name ??
+      (id === 'skills'
+        ? intl.formatMessage({ id: 'nav.agentSkills' })
+        : intl.formatMessage({ id: 'nav.documentation' })),
     framework: framework?.name,
     href: framework?.href ?? tool?.href ?? '/docs/'
   };
@@ -26,7 +31,12 @@ function groupPages(items: Node[]) {
       continue;
     }
     if (!groups.length)
-      groups.push({ type: 'folder', name: 'Getting started', defaultOpen: true, children: [] });
+      groups.push({
+        type: 'folder',
+        name: intl.formatMessage({ id: 'docs.gettingStarted' }),
+        defaultOpen: true,
+        children: []
+      });
     groups[groups.length - 1].children.push(item);
   }
   return groups.filter((group) => group.children.length);
@@ -36,11 +46,11 @@ export function sectionTree(section: ReturnType<typeof sectionFor>): Root {
   const tree = source.getPageTree();
   if (section.href === '/docs/') {
     return {
-      name: 'Documentation',
+      name: intl.formatMessage({ id: 'nav.documentation' }),
       children: groupPages([
-        { type: 'page', name: 'Introduction', url: '/docs' },
-        { type: 'page', name: 'Agent skills', url: '/docs/skills' },
-        { type: 'separator', name: 'Packages' },
+        { type: 'page', name: intl.formatMessage({ id: 'docs.introduction' }), url: '/docs' },
+        { type: 'page', name: intl.formatMessage({ id: 'nav.agentSkills' }), url: '/docs/skills' },
+        { type: 'separator', name: intl.formatMessage({ id: 'nav.packages' }) },
         ...PACKAGES.map((item) => ({
           type: 'page' as const,
           name: item.name,
@@ -63,7 +73,7 @@ export function sectionTree(section: ReturnType<typeof sectionFor>): Root {
     .filter((item) => item.type !== 'folder')
     .map((item) => {
       if (item.type === 'page' && `${item.url}/` === section.href && item.name === section.title)
-        return { ...item, name: 'Introduction' };
+        return { ...item, name: intl.formatMessage({ id: 'docs.introduction' }) };
       return item;
     });
   return { name: section.title, children: groupPages(pages) };

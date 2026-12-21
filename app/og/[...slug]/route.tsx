@@ -7,7 +7,8 @@ import process from 'node:process';
 import type { FileRouteProps } from '@/lib/doc-files';
 
 import { blogInfo, posts } from '@/lib/blog';
-import { HOME_PREVIEW, SITE_NAME } from '@/lib/site';
+import { HOME_PREVIEW } from '@/lib/metadata';
+import { SITE_NAME } from '@/lib/site';
 import { source } from '@/lib/source';
 
 export const dynamic = 'force-static';

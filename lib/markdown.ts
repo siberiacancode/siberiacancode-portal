@@ -1,6 +1,7 @@
 import type { source } from './source';
 
 import { FRAMEWORKS, PACKAGES } from './catalog';
+import { intl } from './intl';
 import { absoluteUrl, SITE_URL } from './site';
 
 export async function pageMarkdown(page: ReturnType<typeof source.getPages>[number]) {
@@ -9,7 +10,8 @@ export async function pageMarkdown(page: ReturnType<typeof source.getPages>[numb
   // Cards are React components, so supply their links for the plain-text version.
   if (page.url === '/docs') {
     const packages = PACKAGES.map(
-      (item) => `- [${item.name}](${absoluteUrl(item.href)}) — ${item.summary}`
+      (item) =>
+        `- [${item.name}](${absoluteUrl(item.href)}) — ${intl.formatMessage({ id: item.summaryId })}`
     ).join('\n');
     body = body.replace('## Agent skills', `${packages}\n\n## Agent skills`);
   }

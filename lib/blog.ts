@@ -2,6 +2,8 @@ import { loader } from 'fumadocs-core/source';
 
 import { blog } from '@/.source/server';
 
+import { intl } from './intl';
+
 export const blogSource = loader({ baseUrl: '/blog', source: blog.toFumadocsSource() });
 export const posts = blogSource
   .getPages()
@@ -9,11 +11,11 @@ export const posts = blogSource
 
 export function blogInfo() {
   return {
-    title: 'Blog',
+    title: intl.formatMessage({ id: 'nav.blog' }),
     description:
       posts.length === 0
-        ? 'Videos about frontend development, React and the tools we build at SiberiaCanCode.'
-        : 'Articles and videos about frontend development, React and the tools we build at SiberiaCanCode.'
+        ? intl.formatMessage({ id: 'blog.descriptionVideos' })
+        : intl.formatMessage({ id: 'blog.description' })
   };
 }
 
@@ -24,11 +26,11 @@ export function postInfo({ data, url }: (typeof posts)[number]) {
     href: `${url}/`,
     logo: data.logo,
     date: data.date,
-    dateLabel: new Intl.DateTimeFormat('en-US', {
+    dateLabel: intl.formatDate(new Date(data.date), {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC'
-    }).format(new Date(data.date))
+    })
   };
 }

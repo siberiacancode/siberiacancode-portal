@@ -1,5 +1,4 @@
 'use client';
-
 import type { ReactNode } from 'react';
 
 import * as Menu from '@radix-ui/react-navigation-menu';
@@ -8,6 +7,7 @@ import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import { PACKAGES, PRODUCTS, SKILLS } from '@/lib/catalog';
 
@@ -75,6 +75,7 @@ interface HeaderProps {
   blog: ReactNode;
 }
 export function Header({ blog }: HeaderProps) {
+  const intl = useIntl();
   const path = usePathname();
   const nav = useNavigation();
   const search = useSearchContext();
@@ -82,38 +83,38 @@ export function Header({ blog }: HeaderProps) {
   const groups = [
     {
       id: 'packages',
-      label: 'Packages',
-      title: 'All packages',
+      label: intl.formatMessage({ id: 'nav.packages' }),
+      title: intl.formatMessage({ id: 'nav.allPackages' }),
       href: '/#packages',
       items: PACKAGES
     },
     {
       id: 'skills',
-      label: 'Skills',
-      title: 'Install skills',
+      label: intl.formatMessage({ id: 'nav.skills' }),
+      title: intl.formatMessage({ id: 'nav.installSkills' }),
       href: '/docs/skills/',
       items: SKILLS
     },
     {
       id: 'products',
-      label: 'Products',
-      title: 'All products',
+      label: intl.formatMessage({ id: 'nav.products' }),
+      title: intl.formatMessage({ id: 'nav.allProducts' }),
       href: '/#products',
       items: PRODUCTS
     },
-    { id: 'blog', label: 'Blog' }
+    { id: 'blog', label: intl.formatMessage({ id: 'nav.blog' }) }
   ];
   const isDocs = path.startsWith('/docs');
   const docsLink = (
     <Menu.Item>
       <Menu.Link asChild>
         <Link aria-current={isDocs ? 'location' : undefined} className='docs-link' href='/docs/'>
-          Docs
+          {intl.formatMessage({ id: 'nav.docs' })}
         </Link>
       </Menu.Link>
     </Menu.Item>
   );
-  const searchText = 'Search (Ctrl / ⌘ K)';
+  const searchText = intl.formatMessage({ id: 'nav.search' });
   return (
     <div className={isDocs ? 'site topbar docs-bar' : 'site topbar'}>
       <header
@@ -125,7 +126,7 @@ export function Header({ blog }: HeaderProps) {
       >
         {!isDocs && (
           <a className='skip' href='#main'>
-            Skip to content
+            {intl.formatMessage({ id: 'nav.skip' })}
           </a>
         )}
         <Link className='brand' href='/'>
@@ -133,7 +134,7 @@ export function Header({ blog }: HeaderProps) {
           siberiacancode
         </Link>
         <Menu.Root
-          aria-label='Sections'
+          aria-label={intl.formatMessage({ id: 'nav.sections' })}
           className={nav.mobile ? 'open' : ''}
           delayDuration={100}
           id='nav'
@@ -178,7 +179,7 @@ export function Header({ blog }: HeaderProps) {
                                 {'logo' in item && <Logo name={item.logo} />}
                                 <div>
                                   {item.name}
-                                  <span>{item.summary}</span>
+                                  <span>{intl.formatMessage({ id: item.summaryId })}</span>
                                 </div>
                               </ItemLink>
                             </Menu.Link>
@@ -214,7 +215,7 @@ export function Header({ blog }: HeaderProps) {
             <Icon name='lens' />
             {isDocs && (
               <>
-                <span>Search...</span>
+                <span>{intl.formatMessage({ id: 'nav.searchPlaceholder' })}</span>
                 <kbd>
                   {search.hotKey.map((key, i) => (
                     <span key={i}>{key.display}</span>
@@ -224,7 +225,7 @@ export function Header({ blog }: HeaderProps) {
             )}
           </button>
           <button
-            aria-label='Toggle theme'
+            aria-label={intl.formatMessage({ id: 'nav.toggleTheme' })}
             className='theme'
             onClick={() => theme.setTheme(theme.resolvedTheme === 'dark' ? 'light' : 'dark')}
           >
@@ -237,7 +238,7 @@ export function Header({ blog }: HeaderProps) {
           <button
             aria-controls='nav'
             aria-expanded={nav.mobile}
-            aria-label='Menu'
+            aria-label={intl.formatMessage({ id: 'nav.menu' })}
             className='menu'
             onClick={nav.toggleMenu}
           >
