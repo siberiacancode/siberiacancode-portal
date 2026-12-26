@@ -117,6 +117,12 @@ export function IconSprite() {
         <symbol id='icon-hamburger' viewBox='0 0 24 24'>
           <path d='M2 8h20M2 16h20' />
         </symbol>
+        <symbol id='icon-design' viewBox='0 0 24 24'>
+          <path
+            d='M1 12C1 5 5 1 12 1C12 8 8 12 1 12ZM12 23C12 16 16 12 23 12C23 19 19 23 12 23ZM1 13C8 13 11 16 11 23C4.5 23 1 19.5 1 13ZM13 1C19.5 1 23 4.5 23 11C16 11 13 8 13 1Z'
+            fill='currentColor'
+          />
+        </symbol>
         <symbol id='icon-jb' viewBox='0 0 34 21.6'>
           <path
             d='M8.6 5.6H13V18.8H10.2V21.6H2.8V18.8H0V14.4H4.4V17.2H8.6ZM17.6 0H22V5.6H31.2V8.4H34V18.8H31.2V21.6H20.4V18.8H17.6ZM22 10V17.2H29.6V10Z'
@@ -144,7 +150,21 @@ export function IconSprite() {
         <symbol id='icon-play' viewBox='0 0 24 24'>
           <path d='M6 3l15 9-15 9Z' />
         </symbol>
-        <symbol id='icon-mock' viewBox='0 0 120 120'>
+        <mask id='mock-shadow'>
+          <rect fill='white' height='130' width='130' />
+          <rect fill='black' height='120' rx='32' width='120' />
+        </mask>
+        <symbol id='icon-mock' viewBox='0 0 130 130'>
+          <rect
+            fill='currentColor'
+            fillOpacity='0.45'
+            height='120'
+            mask='url(#mock-shadow)'
+            rx='32'
+            width='120'
+            x='10'
+            y='10'
+          />
           <rect
             fill='none'
             height='114'

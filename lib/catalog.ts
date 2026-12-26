@@ -7,6 +7,13 @@ export const PACKAGES = [
     summaryId: 'catalog.reactuse'
   },
   {
+    id: 'design',
+    name: 'Design',
+    href: '/docs/design/',
+    summaryId: 'catalog.design',
+    logo: 'design'
+  },
+  {
     id: 'mock-config',
     href: 'https://siberiacancode.github.io/mock-config/docs/introduction/what-is-mock-config-server',
     name: 'Mock Config',

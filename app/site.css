@@ -505,8 +505,8 @@
 .light :where(.site) #bloom {
   filter: invert(1);
 }
-:where(.site) .card:nth-child(5) {
-  grid-column: span 7;
+:where(.site) .bento .card:nth-child(n + 5) {
+  grid-column: span 4;
 }
 :where(.site) .card:nth-child(6) .wire {
   right: -39px;
@@ -769,6 +769,9 @@
   }
   :where(.site) .bento .card:nth-child(n) {
     grid-column: span 6;
+  }
+  :where(.site) .bento .card:last-child {
+    grid-column: 1 / -1;
   }
   :where(.site) .card p {
     max-width: 82%;
@@ -1181,7 +1184,7 @@
   transform: translateY(-3px);
 }
 @media (max-width: 760px) {
-  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) {
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 4)) {
     display: grid;
     grid-template-columns: 26px 1fr;
     align-items: center;
@@ -1196,13 +1199,13 @@
     border-bottom: 1px solid var(--line);
     background: transparent;
   }
-  :where(.site) .bento .card:nth-child(n + 3) .wire {
+  :where(.site) .bento .card:nth-child(n + 4) .wire {
     width: min(19vw, 76px);
     right: -9px;
     bottom: calc(50% - min(9.5vw, 38px));
     opacity: 0.72;
   }
-  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) .logo {
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 4)) .logo {
     width: 26px;
     height: 26px;
   }
@@ -1213,11 +1216,11 @@
     grid-row: 1;
     width: 18px;
   }
-  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) h3 {
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 4)) h3 {
     font-size: 18px;
     margin-bottom: 0;
   }
-  :where(.site) :is(.products .card, .bento .card:nth-child(n + 3)) p {
+  :where(.site) :is(.products .card, .bento .card:nth-child(n + 4)) p {
     display: none;
   }
 }

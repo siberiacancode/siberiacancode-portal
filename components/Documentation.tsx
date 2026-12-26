@@ -43,6 +43,7 @@ function PageLinks({ page }: DocumentationProps) {
   const projects: Record<string, string> = {
     'google-recaptcha': 'google-recaptcha',
     apicraft: 'core/tree/main/packages/apicraft',
+    design: 'core/tree/main/packages/design',
     fetches: 'core/tree/main/packages/fetches',
     webcam: 'webcam',
     skills: 'agent-skills'

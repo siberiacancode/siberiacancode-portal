@@ -15,6 +15,7 @@
   "blog.videos": "Videos",
   "blog.view": "View blog",
   "catalog.apicraft": "Generate types, requests and hooks from an OpenAPI schema.",
+  "catalog.design": "A local Figma for your AI agent.",
   "catalog.fetches": "A lightweight HTTP client for typed API requests.",
   "catalog.googleRecaptcha": "Protect React and Vue forms from spam with Google reCAPTCHA.",
   "catalog.juniors": "Practice frontend development for free with tasks from real projects.",
