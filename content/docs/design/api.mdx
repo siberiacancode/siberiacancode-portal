@@ -1,0 +1,65 @@
+---
+title: TypeScript API
+description: Validate Figma data, inspect a page and generate code in a script.
+---
+
+## Generate code from a layer
+
+Use the same project files to generate a React component in Node.js.
+
+```typescript
+import { createDesignProject, generateCode, validateDesign } from '@siberiacancode/design';
+import { readFile, writeFile } from 'node:fs/promises';
+
+const document = JSON.parse(await readFile('design/document.json', 'utf8'));
+const result = validateDesign(document);
+
+if (!result.valid) throw new Error(JSON.stringify(result.issues));
+
+const project = createDesignProject(result.file, result.meta);
+const page = project.pageScene('0:1');
+const layer = page.byId.get('1:6');
+
+if (!layer) throw new Error('Layer not found');
+
+const { files } = await generateCode(layer, { framework: 'react', styles: 'modules' });
+
+for (const [name, content] of Object.entries(files)) {
+  await writeFile(name, content, { flag: 'wx' });
+}
+```
+
+Pass parsed variables and image fills as `validateDesign(document, variables, images)`. Use `undefined` for missing variables.
+
+Replace the sample IDs with values from `project.pages` and `page.byId`. Run the script in a new directory or choose output paths that do not already exist. For a project with images, also write the returned `assets` to disk or use [CLI export](/docs/design/cli/).
+
+## Inspect a project
+
+| Function                                        | Result                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| `validateDesign(document, variables?, images?)` | `valid` and `issues`, plus `file` and `meta` on success           |
+| `createDesignProject(file, meta)`               | Project with pages, a component index and a page scene builder    |
+| `project.pageScene(pageId, modes?)`             | Resolved scene with roots, bounds, warnings and a `byId` map      |
+| `generateCode(layer, options)`                  | Promise with source files, image assets, code and an HTML preview |
+
+Pass a map of collection IDs to mode IDs as the second argument to `pageScene` to override variable modes.
+
+## Code generation options
+
+Import `generateCode`, `generateSource` and `CodeOptions` from `@siberiacancode/design/codegen` if you already have a scene node. Use `generateSource` for synchronous source generation. Use `generateCode` for the preview with compiled Tailwind utilities.
+
+```typescript
+import type { CodeOptions } from '@siberiacancode/design/codegen';
+
+const options: CodeOptions = {
+  framework: 'html',
+  styles: 'css',
+  layout: 'adaptive'
+};
+```
+
+For HTML, `styles` accepts `css` or `tailwind`. For React and Vue, use `modules` or `tailwind`. Layout defaults to `exact`.
+
+## Vite integration
+
+The `@siberiacancode/design/vite` entry exports `design(directory?, filename?, fonts?)`. The plugin provides a local JSON endpoint, file watching and the `virtual:designs` module for a custom viewer. Use it only on a trusted local development server. The local endpoint accepts comment writes. To add the ready-made viewer to a page, use [React](/docs/design/react/).

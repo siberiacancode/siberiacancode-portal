@@ -1,0 +1,63 @@
+---
+title: Project files
+description: Prepare a Figma document, variables, image fills and project fonts for local viewing.
+---
+
+## Document
+
+Save a [Figma file response](https://developers.figma.com/docs/rest-api/file-endpoints/) as `design/document.json`. Use `GET /v1/files/{file_key}?geometry=paths` to include vector paths. A file nodes response also works for a smaller selection. Keep the original layer IDs so component references and links resolve.
+
+Only `document.json` is required. The viewer and CLI automatically read the other files from the same directory.
+
+| File             | Purpose                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `document.json`  | Figma file or file nodes response                              |
+| `variables.json` | Local variables response for resolving design tokens and modes |
+| `images.json`    | Image fills indexed by `imageRef`                              |
+| `comments.json`  | Comments saved by the local viewer                             |
+
+## Fonts
+
+Place unpacked `ttf`, `otf`, `woff` or `woff2` files in `fonts/` next to `document.json`. The viewer scans subfolders. No system installation is required.
+
+```text
+design/
+  document.json
+  fonts/
+    Nunito.ttf
+    JetBrainsMono.ttf
+    OverpassMono.ttf
+    PixelifySans.ttf
+```
+
+To share one font directory across projects, override the default folder with a relative or absolute path.
+
+```bash
+npx core-design ui design --fonts "./shared fonts" --open
+```
+
+File names are up to you. The viewer matches Figma's `fontFamily` to the family names inside each font. For example, `JetBrainsMono.ttf` can match `JetBrains Mono`. Renaming a file does not change its family. Use a variable font covering the weights you need or include separate files for each weight and style. For split web fonts, include the subsets for all scripts in the design.
+
+The canvas, code preview and raster exports use the project fonts. The [static build](/docs/design/static-site/) bundles matching fonts. Generated source files reference font families, so load the fonts separately in your app.
+
+## Image fills
+
+Save the response from `GET /v1/files/{file_key}/images` as `fills.json`. This endpoint maps image references in fills and strokes to temporary URLs. The rendered-node endpoint `GET /v1/images/{file_key}` returns a different format.
+
+Run this command while the URLs are valid. Use a trusted response because the command downloads the images.
+
+```bash
+npx core-design images fills.json --out design/images.json
+```
+
+The command creates a new file and preserves the Figma `meta.images` mapping, replacing HTTPS URLs with PNG or JPEG data URLs for offline use. If you already have this offline file, place it next to `document.json` and skip the download.
+
+The viewer, validator and exporter read images without network requests. Missing references and remote URLs produce warnings. Invalid image responses fail validation. Entries in `images.json` take precedence over embedded images with the same key.
+
+## Variables
+
+Save the local variables response as `variables.json`. Keep both `meta.variables` and `meta.variableCollections` so that modes and variable aliases can resolve. Switch modes in the viewer's **Variables** tab.
+
+## Check missing assets
+
+Run `npx core-design validate design` and inspect the reported issue paths. If an icon is missing, check the layer's `fillGeometry` and `strokeGeometry`. If a photo is missing, look up its `imageRef` in `meta.images`. If text widths differ, check the font family, weight and style.

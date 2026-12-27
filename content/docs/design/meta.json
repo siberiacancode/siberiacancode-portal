@@ -1,1 +1,15 @@
-{ "pages": ["---Getting started---", "index"] }
+{
+  "pages": [
+    "---Getting started---",
+    "index",
+    "project-files",
+    "viewer",
+    "---Guides---",
+    "react",
+    "static-site",
+    "export",
+    "---Reference---",
+    "cli",
+    "api"
+  ]
+}

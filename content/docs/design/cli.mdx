@@ -1,0 +1,75 @@
+---
+title: CLI
+description: Open, validate, build and export a design from the terminal.
+---
+
+Run `npx core-design <command> --help` for command options. Use `--version` to check the installed version.
+
+## ui
+
+Open a project directory, a directory containing multiple projects or a JSON file. The default directory is `designs`.
+
+```bash
+npx core-design ui design --open
+```
+
+- `--fonts` selects a font directory instead of the project’s `fonts/` folder.
+- `--open` opens the viewer in your browser.
+- `--port, -p` sets the local server port.
+
+## build
+
+Build a [static viewer](/docs/design/static-site/) from a directory or a JSON document. The input defaults to `designs` and the output defaults to `dist`. Use `--fonts` to supply a shared font directory and `--out` or `-o` to choose the destination.
+
+```bash
+npx core-design build design --out ./public/gallery
+```
+
+## images
+
+Download the PNG or JPEG fills in a trusted Figma image fills response. Pass a new file path to `--out` or `-o`. See [Project files](/docs/design/project-files/) for the response format.
+
+```bash
+npx core-design images fills.json --out design/images.json
+```
+
+## validate
+
+Check the document, variables and image references. The JSON result includes validation issues and page IDs.
+
+```bash
+npx core-design validate design
+```
+
+## list
+
+List layer IDs, names, types and parent IDs. Omit `--page` to include all pages.
+
+```bash
+npx core-design list design --page 0:1
+```
+
+## export
+
+Export a layer to HTML, React, Vue or the original node JSON.
+
+```bash
+npx core-design export design --node 1:6 --out ./html
+npx core-design export design --node 1:6 --framework vue --css tailwind --out ./vue
+npx core-design export design --node 1:6 --format json --out ./node
+```
+
+| Option                     | Description                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `--node`                   | Layer ID from `list`. Optional when there is only one root layer.                                         |
+| `--framework`              | `html` (default), `react` or `vue`                                                                        |
+| `--css`                    | HTML supports `plain` (default) and `tailwind`. React and Vue support `tailwind` (default) and `modules`. |
+| `--layout`                 | `exact` (default) preserves layer bounds. `adaptive` uses flexbox for Auto Layout.                        |
+| `--format json`, `-f json` | Export the source node. Omit `--framework` and `--css`.                                                   |
+| `--out`, `-o`              | Write files to a new directory. Omit this option to print JSON to stdout.                                 |
+
+The `validate`, `list` and `export` commands accept `--page`, `--variables` and `--images` to select a page or override the default file paths. Errors return exit code 1.
+
+## Automation
+
+Read the JSON output from stdout and check the exit code before using it. Validation errors include an `issues` array with severity, path and message. A successful validation can still include warnings about missing assets.

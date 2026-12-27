@@ -1,0 +1,38 @@
+---
+title: Static site
+description: Build a viewer you can deploy to a static host without a backend.
+---
+
+## Build and deploy
+
+```bash
+npx core-design build design
+```
+
+Upload everything inside `dist/` to a web server. Open the hosted directory over HTTP or HTTPS. Relative asset paths work both at the site root and under a path such as `/gallery/`. Keep the trailing slash on directory URLs.
+
+```text
+dist/
+  index.html
+  projects/
+    core-design.json
+    0.json
+```
+
+The manifest lists the available projects. The browser requests the selected project's data and any generated image and font files. Keep the whole `projects/` directory alongside `index.html`. Opening the HTML directly from disk can block these requests.
+
+## Publish several projects
+
+```bash
+npx core-design build designs --fonts "./shared fonts" --out ./public/gallery
+```
+
+Each folder with a `document.json` becomes a project. Use a new directory, an empty directory or a previous Core Design build. Rebuild and redeploy after editing the source files. Keep the project folders and layer IDs stable to preserve shared links.
+
+## What visitors can access
+
+Visitors can inspect layers, switch variable modes, copy links and download code. The build skips `comments.json`. Comments and live reload are disabled.
+
+Anyone with access can download the published design data, images and fonts. Check font redistribution rights and restrict access at the host when publishing private designs.
+
+To reuse the generated data in your own page, pass the manifest URL to [the React component](/docs/design/react/).

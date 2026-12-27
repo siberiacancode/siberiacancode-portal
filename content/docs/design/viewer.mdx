@@ -1,0 +1,40 @@
+---
+title: Viewer
+description: Navigate layers, inspect properties and review designs with local comments.
+---
+
+## Open a workspace
+
+```bash
+npx core-design ui designs --open
+```
+
+Use the project menu to switch between folders. Open **Layers** to choose a page, search by layer name and expand nested frames. Select a layer to see its bounds on the canvas. Use **Zoom to selection** in its context menu to focus on it.
+
+| Key                 | Action                            |
+| ------------------- | --------------------------------- |
+| `V`                 | Select layers                     |
+| `H`                 | Pan with the hand tool            |
+| `I`                 | Inspect a nested layer            |
+| `C`                 | Add a comment in the local viewer |
+| `0`                 | Fit the page                      |
+| `Ctrl+F` or `Cmd+F` | Search layers                     |
+| `Ctrl+C` or `Cmd+C` | Copy the selection as JSON        |
+
+The viewer remembers your theme and panel visibility in browser storage.
+
+## Inspect a selection
+
+Open **Design** for dimensions, typography, fills and export controls. Click a value to copy it. Open **Variables** to switch modes from a local collection. The **Code** tab generates a [preview and source files](/docs/design/export/) for one selection.
+
+Right-click an instance and choose **Go to component** to jump to its main component, including one on another page. The command appears when the component is available in the document.
+
+## Share a layer
+
+Select a layer and choose **Copy link**. The address includes the project key, page ID and node ID. Opening the link restores that selection. Anyone following it needs access to the same viewer and project. A localhost URL only works where that server is reachable. For a team, publish a [static site](/docs/design/static-site/).
+
+## Review locally
+
+Press **C** and click the canvas or use **Add comment** on a layer. Open **Comments** to read threads, reply and export a copy. The local server saves each project's threads to `comments.json` next to the document. If another tab changes that file, reload before saving again.
+
+The local server watches the project files. Save a change on disk to refresh the viewer. To review a static build with comments, run `ui` against the original project directory.

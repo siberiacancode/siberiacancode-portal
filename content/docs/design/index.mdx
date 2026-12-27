@@ -1,53 +1,32 @@
 ---
 title: Design
-description: Inspect Figma layers locally and export them to HTML, React or Vue.
+description: Inspect Figma layers locally, publish an interactive viewer and generate HTML, React or Vue from a selection.
 ---
 
 ## Installation
 
-Use Node.js 24 and run these commands from the root of the [core repository](https://github.com/siberiacancode/core).
-
-```bash
-pnpm install
-cd packages/design
+```package-install
+npm install @siberiacancode/design
 ```
 
-## Usage
+## Open your first design
 
-Save the Figma file response as `designs/my-project/document.json`. To resolve local variables, place the variables response in `designs/my-project/variables.json`.
-
-```bash
-pnpm run ui designs --open
-```
-
-Select a layer and open **Code**. Choose a framework and a styling option, then preview the result or download the source files.
-
-The local server saves comments in the project directory. The standalone viewer built with `pnpm run build` includes all local projects and comments in `dist/index.html`. New comments in that viewer stay in browser storage.
-
-## CLI
-
-| Command            | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| `ui [input]`       | Open the viewer for a directory or JSON file       |
-| `validate <input>` | Check the document and variables and list page IDs |
-| `list <input>`     | List layers and their IDs                          |
-| `export <input>`   | Export a layer to source files or JSON             |
-
-Use the page ID from `validate` and the layer ID from `list`.
+Save a [Figma file response](https://developers.figma.com/docs/rest-api/file-endpoints/) as `design/document.json`. Request `geometry=paths` to include icons and illustrations.
 
 ```bash
-pnpm --silent run cli validate designs/my-project
-pnpm --silent run cli list designs/my-project --page PAGE_ID
-pnpm --silent run cli export designs/my-project --node NODE_ID --framework vue --css tailwind --out ./output
+npx core-design ui design --open
 ```
 
-| Flag                | Description                                                                                               |
-| ------------------- | --------------------------------------------------------------------------------------------------------- |
-| `--variables`       | Path to a separate variables file                                                                         |
-| `--framework`       | `html` (default), `react` or `vue`                                                                        |
-| `--css`             | HTML supports `plain` (default) and `tailwind`. React and Vue support `tailwind` (default) and `modules`. |
-| `-f, --format json` | Export the source node. Omit `--framework` and `--css`.                                                   |
-| `--layout`          | `exact` (default) or `adaptive` for Auto Layout                                                           |
-| `-o, --out`         | Write files to a new directory. Omit this flag to print JSON to stdout.                                   |
+Select a frame on the canvas. Open **Design** to inspect its size and colors, **Variables** to try another mode, or **Code** to preview and download a component.
 
-Use `pnpm run cli export --help` for command options. Errors return exit code 1.
+## Choose a workflow
+
+| Goal                                   | Start here                                   |
+| -------------------------------------- | -------------------------------------------- |
+| Load images, variables and local fonts | [Project files](/docs/design/project-files/) |
+| Review a design and leave comments     | [Viewer](/docs/design/viewer/)               |
+| Add a full viewer to an existing app   | [React](/docs/design/react/)                 |
+| Publish a standalone site              | [Static site](/docs/design/static-site/)     |
+| Turn one layer into source files       | [Export](/docs/design/export/)               |
+| Automate a handoff to a coding agent   | [CLI](/docs/design/cli/)                     |
+| Inspect a document in TypeScript       | [API](/docs/design/api/)                     |
