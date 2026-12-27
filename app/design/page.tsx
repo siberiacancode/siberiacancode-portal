@@ -17,7 +17,12 @@ export const metadata = pageMetadata({
 
 function Cursor({ name }: { name: string }) {
   return (
-    <span aria-hidden='true' className={styles.cursor}>
+    <span
+      aria-hidden='true'
+      className={styles.cursor}
+      data-design-layer={`Cursor · ${name}`}
+      data-design-surface=''
+    >
       <svg viewBox='0 0 32 34'>
         <path d='M2 2L29 21L16 22L10 32Z' fill='currentColor' stroke='white' strokeWidth='2' />
       </svg>
@@ -28,21 +33,43 @@ function Cursor({ name }: { name: string }) {
 
 function Canvas() {
   return (
-    <div aria-hidden='true' className={styles.art}>
-      <div className={`${styles.palette} ${styles.selection}`}>
+    <div aria-hidden='true' className={styles.art} data-design-layer='Canvas'>
+      <div
+        className={`${styles.palette} ${styles.selection}`}
+        data-design-layer='Palette'
+        data-design-surface=''
+      >
         <i />
         <i />
         <i />
       </div>
-      <div className={`${styles.wave} ${styles.selection}`} />
-      <div className={`${styles.photo} ${styles.selection}`}>
+      <div
+        className={`${styles.wave} ${styles.selection}`}
+        data-design-layer='Wave'
+        data-design-surface=''
+      />
+      <div
+        className={`${styles.photo} ${styles.selection}`}
+        data-design-layer='Mountains'
+        data-design-surface=''
+      >
         <Landscape />
       </div>
-      <div className={styles.star} />
-      <svg className={styles.arrow} viewBox='0 0 200 110'>
+      <div className={styles.star} data-design-layer='Star' data-design-surface='' />
+      <svg
+        className={styles.arrow}
+        data-design-layer='Top arrow'
+        data-design-surface=''
+        viewBox='0 0 200 110'
+      >
         <path d='M3 16C65 13 145 63 119 14C95 -26 26 54 105 53Q161 52 193 102M174 96L193 102L191 82' />
       </svg>
-      <svg className={styles.arc} viewBox='0 0 200 100'>
+      <svg
+        className={styles.arc}
+        data-design-layer='Bottom arrow'
+        data-design-surface=''
+        viewBox='0 0 200 100'
+      >
         <path d='M196 82Q69 109 9 6L6 25M9 6L28 12' />
       </svg>
     </div>
@@ -51,7 +78,7 @@ function Canvas() {
 
 function Formats() {
   return (
-    <div className={styles.formats}>
+    <div className={styles.formats} data-design-layer='Formats'>
       <svg aria-label='React' role='img' viewBox='-12 -12 24 24'>
         <circle fill='currentColor' r='2' />
         {[0, 60, 120].map((angle) => (
@@ -98,7 +125,7 @@ function Formats() {
 export default function DesignPage() {
   return (
     <div className='site'>
-      <header className={styles.header}>
+      <header className={styles.header} data-design-layer='Header'>
         <a className='skip' href='#main'>
           Skip to content
         </a>
@@ -122,11 +149,15 @@ export default function DesignPage() {
         </div>
       </header>
       <main id='main'>
-        <section className={styles.canvas}>
+        <section className={styles.canvas} data-design-layer='Hero'>
           <Canvas />
-          <div className={styles.center}>
-            <div className={styles.title}>
-              <div className={`${styles.logo} ${styles.selection}`}>
+          <div className={styles.center} data-design-layer='Content'>
+            <div className={styles.title} data-design-layer='Title'>
+              <div
+                className={`${styles.logo} ${styles.selection}`}
+                data-design-layer='Logo'
+                data-design-surface=''
+              >
                 <Icon name='design' />
                 <Cursor name='You' />
               </div>
