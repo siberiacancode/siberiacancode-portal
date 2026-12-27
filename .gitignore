@@ -4,3 +4,5 @@ out/
 .source/
 *.tsbuildinfo
 next-env.d.ts
+
+/public/design-kit/comments.json

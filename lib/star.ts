@@ -55,7 +55,7 @@ export function animateStar(canvas: HTMLCanvasElement) {
   let points: ReturnType<typeof createPoints> | undefined;
   function paint(time: number) {
     if (!context) return;
-    if (!reduce.matches) anim = requestAnimationFrame(paint);
+    if (visible && !reduce.matches) anim = requestAnimationFrame(paint);
     points ??= createPoints();
     if (lastFrame) elapsed += time - lastFrame;
     lastFrame = time;
@@ -94,7 +94,8 @@ export function animateStar(canvas: HTMLCanvasElement) {
   }
   function sync() {
     stop();
-    if (!visible || document.hidden) return;
+    // Paint the initial silhouette even when the section starts below the fold.
+    if (document.hidden || (!visible && points)) return;
     paint(performance.now());
   }
   const observer = new IntersectionObserver(([entry]) => {

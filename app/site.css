@@ -1399,8 +1399,8 @@
   max-height: calc(100dvh - var(--bar));
   overflow: auto;
 }
-.dark .topbar .moon,
-.light .topbar .sun {
+.dark .theme .moon,
+.light .theme .sun {
   display: none;
 }
 @media (max-width: 1090px) {

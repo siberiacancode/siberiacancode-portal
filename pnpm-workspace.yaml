@@ -10,3 +10,5 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@siberiacancode/design@1.4.0'

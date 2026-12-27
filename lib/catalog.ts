@@ -9,7 +9,7 @@ export const PACKAGES = [
   {
     id: 'design',
     name: 'Design',
-    href: '/docs/design/',
+    href: '/design/',
     summaryId: 'catalog.design',
     logo: 'design'
   },

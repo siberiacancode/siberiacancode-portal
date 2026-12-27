@@ -12,6 +12,7 @@ export function Usage({ initial }: { initial: Stats }) {
   const intl = useIntl();
   const [stats, setStats] = useState(initial);
   const { downloads, period, stars } = stats;
+  const githubLabel = intl.formatMessage({ id: 'usage.github' });
   useEffect(() => {
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]);
@@ -32,15 +33,17 @@ export function Usage({ initial }: { initial: Stats }) {
           {intl.formatMessage({ id: 'usage.weekly' }, { count: downloads })}
         </span>
       )}
-      {stars !== undefined && (
-        <span
-          aria-label={intl.formatMessage({ id: 'usage.stars' }, { count: stars })}
-          title={intl.formatMessage({ id: 'usage.github' })}
-        >
-          <Icon name='star' />
-          {intl.formatNumber(stars)}
-        </span>
-      )}
+      <span
+        aria-label={
+          stars === undefined
+            ? githubLabel
+            : intl.formatMessage({ id: 'usage.stars' }, { count: stars })
+        }
+        title={githubLabel}
+      >
+        <Icon name='star' />
+        {stars === undefined ? 'GitHub' : intl.formatNumber(stars)}
+      </span>
     </span>
   );
 }

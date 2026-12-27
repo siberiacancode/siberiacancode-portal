@@ -74,12 +74,28 @@ function useNavigation() {
 interface HeaderProps {
   blog: ReactNode;
 }
+export function ThemeToggle() {
+  const intl = useIntl();
+  const theme = useTheme();
+  return (
+    <button
+      aria-label={intl.formatMessage({ id: 'nav.toggleTheme' })}
+      className='theme'
+      onClick={() => theme.setTheme(theme.resolvedTheme === 'dark' ? 'light' : 'dark')}
+    >
+      <Icon className='sun' name='sun' />
+      <Icon className='moon' name='moon' />
+    </button>
+  );
+}
+
 export function Header({ blog }: HeaderProps) {
   const intl = useIntl();
   const path = usePathname();
   const nav = useNavigation();
   const search = useSearchContext();
-  const theme = useTheme();
+  if (path === '/design' || path.startsWith('/design/')) return null;
+
   const groups = [
     {
       id: 'packages',
@@ -224,14 +240,7 @@ export function Header({ blog }: HeaderProps) {
               </>
             )}
           </button>
-          <button
-            aria-label={intl.formatMessage({ id: 'nav.toggleTheme' })}
-            className='theme'
-            onClick={() => theme.setTheme(theme.resolvedTheme === 'dark' ? 'light' : 'dark')}
-          >
-            <Icon className='sun' name='sun' />
-            <Icon className='moon' name='moon' />
-          </button>
+          <ThemeToggle />
           <a aria-label='GitHub' className='github' href='https://github.com/siberiacancode'>
             <Icon name='git' />
           </a>

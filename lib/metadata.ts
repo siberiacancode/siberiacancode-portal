@@ -37,7 +37,7 @@ export function pageMetadata({ title, description, path, image }: Preview): Meta
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: path === '/' || path === '/blog/' ? 'website' : 'article',
+      type: path === '/' || path === '/blog/' || path === '/design/' ? 'website' : 'article',
       url,
       siteName: SITE_NAME,
       title,
