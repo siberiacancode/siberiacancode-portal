@@ -29,7 +29,7 @@ export function Demo({ operations }: { operations: Operation[] }) {
         <h2>
           OpenAPI <span>→</span> TypeScript
         </h2>
-        <div className={styles.routes} data-design-layer='Integrations'>
+        <div className={styles.routes}>
           {['Clients', 'Plugins'].map((group) => (
             <div
               key={group}
@@ -52,9 +52,9 @@ export function Demo({ operations }: { operations: Operation[] }) {
         </div>
       </div>
       <div aria-live='polite' className={styles.demo}>
-        <pre data-design-layer='OpenAPI'>{active.schema}</pre>
-        <pre data-design-layer='TypeScript'>{active.snippet}</pre>
-        <div className={styles.config} data-design-layer='Configuration'>
+        <pre>{active.schema}</pre>
+        <pre>{active.snippet}</pre>
+        <div className={styles.config}>
           <div className={styles.setting}>
             <Icon name='apicraft' />
             <code>{active.config}</code>

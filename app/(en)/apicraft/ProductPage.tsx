@@ -157,9 +157,9 @@ export async function ProductPage({ locale }: { locale: Locale }) {
   return (
     <div className='site'>
       <main className='frame' id='main'>
-        <section className={styles.banner} data-design-layer='Hero' data-design-surface=''>
+        <section className={styles.banner}>
           <Range />
-          <div data-design-layer='Content'>
+          <div>
             <h1>Apicraft</h1>
             <p>
               {locale === 'ru'
@@ -174,7 +174,7 @@ export async function ProductPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-        <section className={styles.example} data-design-layer='Examples' data-design-surface=''>
+        <section className={styles.example}>
           <Demo operations={operations} />
         </section>
       </main>

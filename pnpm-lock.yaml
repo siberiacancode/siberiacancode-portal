@@ -99,9 +99,6 @@ importers:
       oxfmt:
         specifier: 0.81.0
         version: 0.81.0(vite-plus@1.9.0(@types/node@26.6.6)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.3)(playwright@1.62.1)(typescript@6.0.3)(yaml@2.9.1))
-      playwright:
-        specifier: 1.62.1
-        version: 1.62.1
       postcss:
         specifier: ^8.5.23
         version: 8.5.35
@@ -10830,13 +10827,15 @@ snapshots:
       exsolve: 1.3.1
       pathe: 2.0.3
 
-  playwright-core@1.62.1: {}
+  playwright-core@1.62.1:
+    optional: true
 
   playwright@1.62.1:
     dependencies:
       playwright-core: 1.62.1
     optionalDependencies:
       fsevents: 2.3.2
+    optional: true
 
   pluralize@8.0.0: {}
 

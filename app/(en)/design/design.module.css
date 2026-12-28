@@ -517,27 +517,3 @@
 .links > div > *:hover {
   color: var(--ink);
 }
-
-:global(html[data-og]) .header,
-:global(html[data-og]) .center a {
-  display: none;
-}
-:global(html[data-og]) .center {
-  padding-top: 20px;
-}
-:global(html[data-og]) .title {
-  font-size: 154px;
-}
-:global(html[data-og]) .center p {
-  margin-top: 36px;
-  font-size: 42px;
-}
-:global(html[data-og]) .formats {
-  margin: 32px 0 0;
-}
-:global(html[data-og]) .formats svg {
-  width: 36px;
-}
-:global(html[data-og]) .wave {
-  right: -6%;
-}

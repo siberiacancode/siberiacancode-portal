@@ -208,29 +208,3 @@ svg.range {
     min-height: 184px;
   }
 }
-
-:global(html[data-og]) :global(.topbar):has(+ :global(.site) .banner),
-:global(html[data-og]) .example,
-:global(html[data-og]) .banner :global(.actions) {
-  display: none;
-}
-:global(html[data-og]) main:has(.banner) {
-  width: 100%;
-  border: none;
-}
-:global(html[data-og]) .banner {
-  min-height: 630px;
-  padding: 0 72px 110px;
-  border: none;
-}
-:global(html[data-og]) .banner h1 {
-  font-size: 146px;
-}
-:global(html[data-og]) .banner p {
-  font-size: 32px;
-  max-width: 540px;
-}
-:global(html[data-og]) svg.range {
-  top: auto;
-  height: 510px;
-}
