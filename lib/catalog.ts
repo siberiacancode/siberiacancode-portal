@@ -21,19 +21,19 @@ export const PACKAGES = [
     summaryId: 'catalog.mockConfig'
   },
   {
-    id: 'fetches',
-    href: '/docs/fetches/',
-    name: 'Fetches',
-    logo: 'fetches',
-    summaryId: 'catalog.fetches'
-  },
-  {
     id: 'apicraft',
     landing: '/apicraft/',
     href: '/docs/apicraft/',
     name: 'Apicraft',
     logo: 'apicraft',
     summaryId: 'catalog.apicraft'
+  },
+  {
+    id: 'fetches',
+    href: '/docs/fetches/',
+    name: 'Fetches',
+    logo: 'fetches',
+    summaryId: 'catalog.fetches'
   },
   {
     id: 'google-recaptcha',

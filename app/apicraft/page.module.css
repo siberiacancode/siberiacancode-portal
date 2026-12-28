@@ -175,6 +175,16 @@ svg.range {
   font: 13px var(--mono);
   color: var(--soft);
 }
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.setting svg {
+  width: 18px;
+  height: 16px;
+  color: var(--ink);
+}
 .config a {
   font-family: Inter, sans-serif;
 }

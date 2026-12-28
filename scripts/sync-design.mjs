@@ -485,7 +485,10 @@ try {
     await page.waitForSelector('h1');
     await page.waitForLoadState('networkidle');
     if (path === '/') {
-      await page.waitForSelector('.usage use[href="#icon-star"]', { state: 'attached' });
+      await page.locator('.usage span:has(use[href="#icon-star"])').evaluate((badge) => {
+        if (badge.textContent.trim() === 'GitHub')
+          badge.replaceChildren(badge.querySelector('svg'));
+      });
       await page.waitForFunction(() => {
         const canvas = document.querySelector('#bloom');
         return canvas

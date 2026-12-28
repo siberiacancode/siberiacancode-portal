@@ -208,10 +208,11 @@ export function IconSprite() {
         <symbol id='icon-fetches' viewBox='0 0 36 36'>
           <path d='M3 12h28l-8-8M33 24H5l8 8' strokeWidth='3' />
         </symbol>
-        <symbol id='icon-apicraft' viewBox='0 0 36 36'>
+        <symbol id='icon-apicraft' viewBox='4 5 15 13'>
           <path
-            d='M18 2 33 11v15L18 34 3 26V11zM3 11l15 9 15-9M18 20v14M11 15l14-9'
-            strokeWidth='2.4'
+            d='M4 18 10 5H13.5L7.5 18ZM9.9 15.5 11.2 12.6H13.6L12.5 10.1 14.35 6.1 19 16.3 17.3 18H16L14.9 15.5Z'
+            fill='currentColor'
+            stroke='none'
           />
         </symbol>
         <symbol id='icon-google-recaptcha' viewBox='0 0 36 36'>

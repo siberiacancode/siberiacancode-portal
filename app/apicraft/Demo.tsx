@@ -48,7 +48,10 @@ export function Demo({ operations }: { operations: Operation[] }) {
         <pre data-design-layer='OpenAPI'>{active.schema}</pre>
         <pre data-design-layer='TypeScript'>{active.snippet}</pre>
         <div className={styles.config} data-design-layer='Configuration'>
-          <code>{active.config}</code>
+          <div className={styles.setting}>
+            <Icon name='apicraft' />
+            <code>{active.config}</code>
+          </div>
           <Link className='more' href={active.href}>
             {active.label} docs <Icon name='arrow' />
           </Link>
