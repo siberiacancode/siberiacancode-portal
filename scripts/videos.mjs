@@ -4,7 +4,15 @@ const channel = 'https://www.youtube.com/@siberiacancode/videos';
 const manifest = 'lib/videos.json';
 
 async function download(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const target = new URL(url);
+  if (target.hostname === 'www.youtube.com') {
+    target.searchParams.set('hl', 'ru');
+    target.searchParams.set('gl', 'RU');
+  }
+  const response = await fetch(target, {
+    headers: { 'Accept-Language': 'ru' },
+    signal: AbortSignal.timeout(8000)
+  });
   if (!response.ok) throw new Error(`${response.status} for ${url}`);
   return response;
 }
@@ -51,6 +59,7 @@ try {
   await Promise.all(
     videos.map(async (video) => {
       const saved = previous.find(({ id }) => id === video.id);
+      if (saved?.title && !/\s/.test(video.title.trim())) video.title = saved.title;
       video.description = await videoDescription(video.id).catch((error) => {
         console.warn('Using saved description', video.id, error.message);
         return saved?.description ?? '';
