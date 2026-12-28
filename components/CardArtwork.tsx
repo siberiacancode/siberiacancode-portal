@@ -8,7 +8,7 @@ export function CardArtwork({ name }: { name: (typeof PACKAGES)[number]['id'] })
       data-artwork={name}
       height='600'
       loading='lazy'
-      src={`/${name}.webp`}
+      src={`/artwork/${name}.webp`}
       width='600'
     />
   );

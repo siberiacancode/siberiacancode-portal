@@ -115,7 +115,7 @@
   width: min(25%, 44svh);
   aspect-ratio: 1.25;
   transform: rotate(11deg);
-  background: #101010 url('/design.webp') center / cover;
+  background: #101010 url('/artwork/design.webp') center / cover;
 }
 .photo {
   left: -4%;
@@ -142,7 +142,7 @@
 :global(.light) .photo :global(.land .mountains) {
   mask:
     linear-gradient(90deg, transparent 31%, black 47%),
-    url('/ridge.svg') 0 0 / 100% 100%;
+    url('/landscape/ridge.svg') 0 0 / 100% 100%;
   mask-composite: intersect;
 }
 :global(.light) .wave {

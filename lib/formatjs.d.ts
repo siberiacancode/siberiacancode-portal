@@ -1,4 +1,4 @@
-import type messages from '@/public/locale/en.json';
+import type messages from '@/lib/messages/en.json';
 
 declare global {
   namespace FormatjsIntl {

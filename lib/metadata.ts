@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 interface Preview {
   description: string;
-  image: string;
+  image?: string;
   path: string;
   title: string;
 }
@@ -38,17 +38,19 @@ export function pageMetadata({
   const en = absoluteUrl(directoryUrl(path));
   const ru = absoluteUrl(`/ru${directoryUrl(path)}`);
   const url = locale === 'ru' ? ru : en;
-  const card = {
-    type: image.endsWith('.jpg') ? 'image/jpeg' : 'image/png',
-    url: absoluteUrl(
-      locale === 'ru'
-        ? image.replace('/og/', '/og/ru/').replace('-preview.png', '-ru-preview.png')
-        : image
-    ),
-    width: 1200,
-    height: 630,
-    alt: title
-  };
+  const preview = image
+    ? {
+        images: [
+          {
+            type: 'image/png',
+            url: absoluteUrl(locale === 'ru' ? image.replace('/og/', '/og/ru/') : image),
+            width: 1200,
+            height: 630,
+            alt: title
+          }
+        ]
+      }
+    : {};
   return {
     title: { absolute: title },
     description,
@@ -63,9 +65,9 @@ export function pageMetadata({
       title,
       description,
       locale: locale === 'ru' ? 'ru_RU' : 'en_US',
-      images: [card]
+      ...preview
     },
-    twitter: { card: 'summary_large_image', title, description, images: [card] }
+    twitter: { card: 'summary_large_image', title, description, ...preview }
   };
 }
 

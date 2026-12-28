@@ -100,8 +100,8 @@ function Sponsorship({ locale = 'en' }: { locale?: Locale }) {
         </a>
       </div>
       <div aria-hidden='true' className='aurora'>
-        <img alt='' height='840' loading='lazy' src='/lights.webp' width='2000' />
-        <img alt='' height='840' loading='lazy' src='/hills.webp' width='2000' />
+        <img alt='' height='840' loading='lazy' src='/landscape/lights.webp' width='2000' />
+        <img alt='' height='840' loading='lazy' src='/landscape/hills.webp' width='2000' />
       </div>
     </section>
   );

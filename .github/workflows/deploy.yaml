@@ -30,6 +30,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
+      - name: Keep previously published asset URLs working
+        run: |
+          for page in apicraft design; do
+            cp "app/(en)/$page/opengraph-image.png" "out/$page-preview.png"
+            cp "app/ru/$page/opengraph-image.png" "out/$page-ru-preview.png"
+          done
+          cp public/artwork/*.webp public/landscape/* out/
+          cp -r lib/messages out/locale
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

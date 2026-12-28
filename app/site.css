@@ -461,7 +461,7 @@
 }
 .light :where(.site) .land .mountains {
   filter: contrast(0.82) brightness(1.23);
-  mask: url('/ridge.svg') 0 0 / 100% 100%;
+  mask: url('/landscape/ridge.svg') 0 0 / 100% 100%;
 }
 .light :where(.site) .land:before {
   content: '';
@@ -884,7 +884,7 @@
 }
 @media (min-width: 761px) {
   .light :where(.site) .land .mountains {
-    mask-image: linear-gradient(90deg, transparent 31%, black 47%), url('/ridge.svg');
+    mask-image: linear-gradient(90deg, transparent 31%, black 47%), url('/landscape/ridge.svg');
     mask-composite: intersect;
   }
 }

@@ -6,8 +6,7 @@ export const metadata = pageMetadata({
   title: 'Design — локальная Figma для ИИ-агентов | SiberiaCanCode',
   description:
     'Изучайте слои Figma локально с @siberiacancode/design. Просматривайте переменные, публикуйте статический сайт и экспортируйте HTML, React или Vue с CSS или Tailwind CSS.',
-  path: '/design/',
-  image: '/design-preview.png'
+  path: '/design/'
 });
 export default function Page() {
   return <ProductPage locale='ru' />;

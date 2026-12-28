@@ -1,7 +1,7 @@
 import { createIntl, createIntlCache } from 'react-intl/server';
 
-import en from '@/public/locale/en.json';
-import ru from '@/public/locale/ru.json';
+import en from '@/lib/messages/en.json';
+import ru from '@/lib/messages/ru.json';
 
 import type { Locale } from './locale';
 

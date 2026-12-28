@@ -11,4 +11,4 @@ allowBuilds:
   lefthook: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@siberiacancode/design@1.4.0 || 1.7.0 || 1.7.1'
+  - '@siberiacancode/design@1.4.0 || 1.7.0 || 1.7.1 || 1.8.0'

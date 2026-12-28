@@ -17,11 +17,11 @@ export function Landscape() {
         className='mountains'
         fetchPriority='high'
         height='1350'
-        src='/mountains.webp'
+        src='/landscape/mountains.webp'
         width='2880'
       />
-      <img alt='' className='trees' height='1220' src='/forest.webp' width='2700' />
-      <img alt='' className='trees' height='1220' src='/pines.webp' width='2700' />
+      <img alt='' className='trees' height='1220' src='/landscape/forest.webp' width='2700' />
+      <img alt='' className='trees' height='1220' src='/landscape/pines.webp' width='2700' />
     </div>
   );
 }

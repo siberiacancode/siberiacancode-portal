@@ -50,9 +50,9 @@ Run this command while the URLs are valid. Use a trusted response because the co
 npx core-design images fills.json --out design/images.json
 ```
 
-The command creates a new file and preserves the Figma `meta.images` mapping, replacing HTTPS URLs with PNG or JPEG data URLs for offline use. If you already have this offline file, place it next to `document.json` and skip the download.
+The command saves PNG and JPEG files in `design/images/` and maps each Figma reference to a relative path in `images.json`. If you already have both, place them next to `document.json` and skip the download.
 
-The viewer, validator and exporter read images without network requests. Missing references and remote URLs produce warnings. Invalid image responses fail validation. Entries in `images.json` take precedence over embedded images with the same key.
+Missing references and remote URLs produce warnings. Invalid image responses fail validation. Entries in `images.json` take precedence over embedded images with the same key.
 
 ## Variables
 

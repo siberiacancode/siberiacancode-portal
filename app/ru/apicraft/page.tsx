@@ -5,8 +5,7 @@ export const metadata = pageMetadata({
   locale: 'ru',
   title: 'Apicraft — из OpenAPI в TypeScript',
   description: 'Создавайте клиенты TypeScript, хуки и тестовые данные по схеме OpenAPI.',
-  path: '/apicraft/',
-  image: '/apicraft-preview.png'
+  path: '/apicraft/'
 });
 export default function Page() {
   return <ProductPage locale='ru' />;
