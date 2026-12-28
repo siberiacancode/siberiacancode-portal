@@ -1,0 +1,113 @@
+---
+title: fetches
+description: Generate typed requests with fetches.
+---
+
+## Usage
+
+Save this as `apicraft.config.ts` next to [api.yaml](/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'fetches' }
+]);
+```
+
+Run `npx apicraft generate`. Then call `GET /users/alice` from your app.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({
+  path: { username: 'alice' },
+  config: { context: { source: 'profile' } }
+});
+
+console.log(response.options.context?.source); // profile
+console.log(response.data);   // { name: 'Alice' }
+```
+
+## Parameters
+
+| Argument | How fetches uses it |
+| --- | --- |
+| `path` | Substitutes URL parameters. This endpoint requires `username`. |
+| `query` | Adds search parameters to the URL. |
+| `headers` | Sends the headers declared by the operation. |
+| `body` | Supplies the request body. |
+| `config` | Optional `FetchesRequestOptions`, applied last. For example, `{ context: { source: 'profile' } }`. |
+
+The operation determines which [request fields](/docs/apicraft/requests/) are available. [nameBy](/docs/apicraft/naming/) controls the function name and [groupBy](/docs/apicraft/structure/) controls the import path or class.
+
+## Keep request metadata local
+
+Use `query` for values the server needs. Use `config.context` for information local to your application, such as the screen that started a request.
+
+```text
+instance.call('GET', '/users/alice', options)
+├─ HTTP request  → GET /users/alice
+└─ Response
+   ├─ data            → { name: 'Alice' }
+   ├─ options.context → { source: 'profile' }
+   └─ headers         → Headers
+```
+
+For a write operation, fetches receives `body`, `query` and `headers` under the same names. Apicraft handles [form serialization](/docs/apicraft/forms/) before calling the client.
+
+## Parse the result
+
+Set `config.parse` on an individual request or `parse` on the [shared instance](#custom-runtime-instance). See [fetches response parsing](/docs/fetches/response-parse/) for formats. If parsing changes the body shape, update the [response type](/docs/apicraft/custom-types/).
+
+## Custom runtime instance
+
+Export a named `instance` from `src/http.ts` outside the generated folder.
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+export const instance = fetches.create({
+  baseURL: 'https://example.org/api',
+  headers: { 'X-Tenant': 'north' }
+});
+```
+
+In `apicraft.config.ts`, replace `instance: 'fetches'` with the following option and regenerate.
+
+```ts
+instance: { name: 'fetches', runtimeInstancePath: './src/http.ts' }
+```
+
+The generated function now calls `instance.call()` on your client. The same request goes to `https://example.org/api/users/alice`.
+
+## Runtime types
+
+To expose the request ID next to `response.data`, add this interceptor and its type to `src/http.ts`.
+
+```ts
+instance.interceptors.response.use(response =>
+  Object.assign(response, { requestId: response.headers.get('x-request-id') })
+);
+
+export type ApicraftApiResponse<Response> = Response & {
+  requestId: string | null;
+};
+```
+
+Regenerate the client. TypeScript now knows the updated shape.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+console.log(response.requestId); // 'req-42' if the server sent x-request-id: req-42
+```
+
+| Export from `src/http.ts` | Describes |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Successful `response.data` by status |
+| `ApicraftApiError<Body, Status>` | HTTP error body in `error.response.data` |
+| `ApicraftApiResponse<Response>` | The entire fetches response, including custom metadata |
+
+Export only the [overrides](/docs/apicraft/custom-types/) your runtime implements. Type aliases alone do not change HTTP values. See [client types](/docs/apicraft/types/#client-types) for the original signatures.

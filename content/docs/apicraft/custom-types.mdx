@@ -1,0 +1,63 @@
+---
+title: Custom types
+description: Describe changes your HTTP client makes to response bodies, errors and metadata.
+---
+
+Suppose your axios interceptor wraps every successful body in `{ result: ... }`. The OpenAPI document still describes the original `User`. Export `ApicraftApiData` so TypeScript sees the same shape as your application.
+
+## Wrap the success body
+
+Use the [custom instance configuration](/docs/apicraft/client-instances/) and put this in `src/http.ts`.
+
+```ts
+import axios from 'axios';
+
+export const instance = axios.create();
+
+instance.interceptors.response.use(response => {
+  response.data = { result: response.data };
+  return response;
+});
+
+export type ApicraftApiData<Data, Status> = { result: Data };
+```
+
+Run `npx apicraft generate` again. For a 200 response the original `{ name: 'Alice' }` is now available under `result`.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+if (response.status === 200) {
+  console.log(response.data.result.name); // Alice
+}
+```
+
+The interceptor changes the value. The exported type describes that change. If the interceptor only wraps a 201, use `Status extends 201 ? { result: Data } : Data` instead.
+
+## Describe an error body
+
+If your error handler adds a notification only for missing resources, declare the matching override.
+
+```ts
+export type ApicraftApiError<Body, Status> =
+  Status extends 404 ? Body & { notification: string } : Body;
+```
+
+For the Users example, a 404 body now has both `message` and `notification`. Other errors keep their original shape.
+
+## Describe the whole response
+
+If your client attaches a request ID next to `status`, describe it on the response itself.
+
+```ts
+export type ApicraftApiResponse<Response> = Response & { requestId: string };
+```
+
+For axios and fetches, read `response.requestId`. With default ofetch the wrapper receives the parsed body. With raw ofetch it receives the full response.
+
+## How Apicraft finds the types
+
+Export only the overrides you need. Apicraft reads directly exported type aliases and interfaces in the runtime `.ts` file. A re-export from another module is skipped. Body overrides run per declared status key before the response wrapper.
+
+If you used `ApicraftApiResponse<Data, Error>`, change it to `ApicraftApiResponse<Response>` and move body-specific changes into the two body overrides.

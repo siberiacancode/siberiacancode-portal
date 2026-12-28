@@ -1,0 +1,83 @@
+---
+title: Forms and file uploads
+description: Send multipart files and URL-encoded fields with typed request bodies.
+---
+
+Apicraft selects a serializer from the OpenAPI request media type for axios, fetches and ofetch. Pass ordinary objects as `body`. JSON operations keep their usual request body.
+
+## Upload a file
+
+Add this entry under `paths` in the [Users specification](/docs/apicraft/) and regenerate.
+
+```yaml
+  /avatar:
+    post:
+      operationId: uploadAvatar
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '204': { description: Uploaded }
+```
+
+```ts
+import { uploadAvatar } from './generated/api';
+
+export async function upload(file: File) {
+  await uploadAvatar({ body: { file } });
+}
+```
+
+The generated function calls `toFormData`. The binary field accepts a `Blob` or `File`. Let the client set the multipart boundary.
+
+## URL-encoded fields
+
+Add a second operation under `paths`.
+
+```yaml
+  /search:
+    post:
+      operationId: searchUsers
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [term]
+              properties:
+                term: { type: string }
+                tags: { type: array, items: { type: string } }
+      responses:
+        '204': { description: Search accepted }
+```
+
+```ts
+import { searchUsers } from './generated/api';
+
+await searchUsers({ body: { term: 'Alice Smith', tags: ['staff', 'admin'] } });
+```
+
+The generator calls `toURLSearchParams`. This produces `term=Alice+Smith&tags=staff&tags=admin`.
+
+## Serialization rules
+
+Both helpers are exported from `@siberiacancode/apicraft`. They follow the same field rules.
+
+| Input | Result |
+| --- | --- |
+| `null`, `undefined` | Omitted |
+| `false`, `0`, empty string | Preserved as strings |
+| `Date` | ISO timestamp |
+| `{ user: { name: 'Ada' } }` | `user[name]` |
+| `{ ids: [1, 2] }` | Two `ids` fields |
+| `{ users: [{ id: 1 }] }` | `users[0][id]` |
+| `Blob` or `File` | Binary multipart field. URL encoding throws `TypeError`. |
+
+Circular references and unsupported field types throw `TypeError`. If your server expects a different nested key format, check the serialized entries before sending the request.

@@ -1,0 +1,86 @@
+---
+title: TanStack Query
+description: Generate queries, suspense hooks and mutations for React.
+---
+
+Add `plugins: ['tanstack']` to the [axios example](/docs/apicraft/#generate-a-client) and run `npx apicraft generate`. Render this component under a `QueryClientProvider`.
+
+```tsx
+import { useGetUserByNameQuery } from './generated/api';
+
+export function UserName() {
+  const { data } = useGetUserByNameQuery({
+    request: { path: { username: 'alice' } },
+    params: { staleTime: 60_000 }
+  });
+
+  return data?.status === 200 ? <span>{data.data.name}</span> : null;
+}
+```
+
+The component displays **Alice** after a successful `GET /users/alice`. The result stays fresh for one minute.
+
+## Choose a generated helper
+
+```text
+getUserByName
+├─ Render in React    → useGetUserByNameQuery
+├─ Suspend on load    → useGetUserByNameSuspenseQuery
+├─ Prefetch           → getUserByNameQueryOptions
+├─ Invalidate a group → getUserByNameQueryKey
+└─ Trigger manually   → useGetUserByNameMutation
+```
+
+The generator creates query, suspense and mutation helpers for each operation. Choose a query for cached reads and a mutation for writes.
+
+## Parameters and result
+
+- `request` holds the [HTTP arguments](/docs/apicraft/requests/). `params` holds React Query options such as `enabled`, `staleTime` and `select`.
+- `data` follows the [client result](/docs/apicraft/clients/). axios and fetches return full responses. Default ofetch returns the body.
+- `error` includes the declared HTTP error type and React Query's `DefaultError`. Query helpers accept `TData` and `TError`.
+
+The hook follows the request [name](/docs/apicraft/naming/) and [file structure](/docs/apicraft/structure/). Class mode uses the exported `instance`.
+
+## Prefetch and invalidate
+
+```ts
+import type { QueryClient } from '@tanstack/react-query';
+import { getUserByNameQueryKey, getUserByNameQueryOptions } from './generated/api';
+
+export async function preload(client: QueryClient, username: string) {
+  const options = getUserByNameQueryOptions({ request: { path: { username } } });
+  await client.prefetchQuery(options);
+  return client.getQueryData(options.queryKey);
+}
+
+export function invalidateUsers(client: QueryClient) {
+  return client.invalidateQueries({ queryKey: [getUserByNameQueryKey] });
+}
+```
+
+Generated keys start with the operation key and include supplied path, query and body values. Headers and client configuration are absent. Clear or isolate the cache when switching accounts.
+
+For example, the query for Alice has the key `['getUserByNameQueryKey', { username: 'alice' }]`. Invalidate this exact key to refresh Alice alone, or use `[getUserByNameQueryKey]` to refresh every username.
+
+## Suspense
+
+Call `useGetUserByNameSuspenseQuery({ request: { path: { username } } })` inside a Suspense boundary. It shares the key with the ordinary query. Use `getUserByNameSuspenseQueryOptions` for reusable suspense settings.
+
+## Mutations
+
+Add the [avatar upload operation](/docs/apicraft/forms/) and regenerate. Pass request fields to `mutate` or `mutateAsync`. Per-call fields override the hook's `request` defaults at the top level.
+
+```tsx
+import { useUploadAvatarMutation } from './generated/api';
+
+export function Upload({ file }: { file: File }) {
+  const upload = useUploadAvatarMutation({ params: { retry: false } });
+  return (
+    <button disabled={upload.isPending} onClick={() => upload.mutate({ body: { file } })}>
+      Upload
+    </button>
+  );
+}
+```
+
+After a successful upload, `upload.isSuccess` becomes `true`. The [example endpoint](/docs/apicraft/forms/) returns 204 with no body. Mutation hooks accept `TError` and `TContext`.

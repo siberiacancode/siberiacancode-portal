@@ -1,0 +1,53 @@
+---
+title: TypeScript
+description: Generate models and operation types from OpenAPI.
+---
+
+Apicraft includes TypeScript by default. Run `npx apicraft generate` with the [Users specification](/docs/apicraft/#example-specification).
+
+```ts
+import type { User, GetUserByNameResponses } from './generated/api';
+
+const user: User = { name: 'Alice' };
+type Found = GetUserByNameResponses[200]; // User
+```
+
+## Generated types
+
+The `User` schema produces this declaration in `types.gen.ts`.
+
+```ts
+export type User = { name: string };
+```
+
+`GetUserByNameResponse` combines success bodies. `GetUserByNameError` combines error bodies. Use the plural maps when selecting a particular status. See [TypeScript reference](/docs/apicraft/types/) for all generated types.
+
+## Follow an operation through the generated files
+
+```text
+getUserByName
+├─ Input      → GetUserByNameData
+├─ Success
+│  ├─ By status → GetUserByNameResponses
+│  └─ Any body  → GetUserByNameResponse
+└─ Error
+   ├─ By status → GetUserByNameErrors
+   └─ Any body  → GetUserByNameError
+```
+
+When a [client](/docs/apicraft/clients/) is enabled, `GetUserByNameRequestParams` adapts the input for a call. It removes `url` and adds `config`. Use `Awaited<ReturnType<typeof getUserByName>>` for the client's actual return value.
+
+## Options
+
+For native TypeScript enums, set `plugins: [{ name: 'typescript', enums: 'typescript' }]` in [your config](/docs/apicraft/configuration/).
+
+| Option | Purpose |
+| --- | --- |
+| `enums` | Boolean, `javascript`, `typescript`, `typescript-const` or an object with `enabled`, `mode`, `case` and `constantsIgnoreNull` |
+| `case` | `camelCase`, `PascalCase`, `snake_case` or `preserve` |
+| `definitions`, `requests`, `responses`, `errors`, `webhooks` | Customize names by category using a naming string, function or object with `name` and `case` |
+| `responses.response`, `errors.error`, `webhooks.payload` | Name the singular body or payload type |
+| `output` | Set the generated types file name |
+| `exportFromIndex` | Set to `false` to omit types from the output index |
+
+Apicraft request plugins reference the conventional type names and file path. Keep these defaults when generating requests. After renaming types, type-check the consuming project. For runtime checks add [Zod](/docs/apicraft/plugins/zod/) or [Valibot](/docs/apicraft/plugins/valibot/).

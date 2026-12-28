@@ -1,0 +1,134 @@
+---
+title: axios
+description: Generate typed requests with axios.
+---
+
+## Usage
+
+Save this as `apicraft.config.ts` next to [api.yaml](/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios' }
+]);
+```
+
+Run `npx apicraft generate`. Then call `GET /users/alice` from your app.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({
+  path: { username: 'alice' },
+  config: { timeout: 5000 }
+});
+
+console.log(response.status); // 200
+console.log(response.data);   // { name: 'Alice' }
+```
+
+## Parameters
+
+| Argument | How axios uses it |
+| --- | --- |
+| `path` | Substitutes URL parameters. This endpoint requires `username`. |
+| `query` | Becomes axios `params`. |
+| `headers` | Sends the headers declared by the operation. |
+| `body` | Becomes axios `data`. |
+| `config` | Optional `Partial<AxiosRequestConfig>`, applied last. For example, `{ timeout: 5000 }`. |
+
+The operation determines which [request fields](/docs/apicraft/requests/) are available. [nameBy](/docs/apicraft/naming/) controls the function name and [groupBy](/docs/apicraft/structure/) controls the import path or class.
+
+## How Apicraft builds an axios request
+
+The [update operation](/docs/apicraft/requests/#send-a-typed-request) takes a path, query, header and JSON body. Pass them using their OpenAPI names.
+
+```ts
+import { updateUser } from './generated/api';
+
+const response = await updateUser({
+  path: { username: 'alice' },
+  query: { notify: true },
+  headers: { 'X-Tenant': 'north' },
+  body: { name: 'Alice Smith' }
+});
+
+if (response.status === 200) console.log(response.data.name); // Alice Smith
+```
+
+```text
+updateUser(params)
+└─ instance.request
+   ├─ method   PATCH
+   ├─ url      /users/alice
+   ├─ params   { notify: true }
+   ├─ headers  { 'X-Tenant': 'north' }
+   └─ data     { name: 'Alice Smith' }
+```
+
+The generator maps `query` to axios `params` and `body` to `data`. For [forms](/docs/apicraft/forms/) it serializes the body first. Per-call `config` is applied last, so `config.headers` would replace the generated headers here.
+
+## Read the result
+
+The response retains axios metadata such as `headers`, `statusText` and `config`. The update endpoint declares two successful results. Check `status` before reading the body.
+
+```text
+response.status
+├─ 200 → response.data is User
+└─ 204 → no body
+```
+
+See [response types](/docs/apicraft/responses/) for status ranges, rejected requests and `validateStatus`.
+
+## Custom runtime instance
+
+Export a named `instance` from `src/http.ts` outside the generated folder.
+
+```ts
+import axios from 'axios';
+
+export const instance = axios.create({
+  baseURL: 'https://example.org/api',
+  timeout: 5000
+});
+```
+
+In `apicraft.config.ts`, replace `instance: 'axios'` with the following option and regenerate.
+
+```ts
+instance: { name: 'axios', runtimeInstancePath: './src/http.ts' }
+```
+
+The generated function now calls `instance.request()` on your client. The same request goes to `https://example.org/api/users/alice`.
+
+## Runtime types
+
+To wrap successful bodies, add this interceptor and its type to `src/http.ts`.
+
+```ts
+instance.interceptors.response.use(response => {
+  response.data = { result: response.data };
+  return response;
+});
+
+export type ApicraftApiData<Data, _Status> = { result: Data };
+```
+
+Regenerate the client. TypeScript now knows the updated shape.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+if (response.status === 200) console.log(response.data.result.name); // Alice
+```
+
+| Export from `src/http.ts` | Describes |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Successful `response.data` by status |
+| `ApicraftApiError<Body, Status>` | HTTP error body in `error.response?.data` |
+| `ApicraftApiResponse<Response>` | The entire axios response, including custom metadata |
+
+Export only the [overrides](/docs/apicraft/custom-types/) your runtime implements. Type aliases alone do not change HTTP values. See [client types](/docs/apicraft/types/#client-types) for the original signatures.

@@ -1,0 +1,39 @@
+---
+title: Valibot
+description: Check request and response data with Valibot.
+---
+
+In a project using Valibot, set `plugins: ['valibot']` in [your config](/docs/apicraft/configuration/) and run `npx apicraft generate`. The [User schema](/docs/apicraft/#example-specification) produces `vUser`.
+
+```ts
+import * as v from 'valibot';
+import { vUser } from './generated/api/valibot.gen';
+
+console.log(v.parse(vUser, { name: 'Alice' })); // { name: 'Alice' }
+console.log(v.safeParse(vUser, { name: 42 }).success); // false
+```
+
+## Validate an API call
+
+Import validators directly from `valibot.gen.ts`. For this example, also enable `instance: 'axios'`. Run the request validator before calling the client and the response validator on the returned body.
+
+```ts
+import * as v from 'valibot';
+import { getUserByName } from './generated/api';
+import { vGetUserByNameData, vGetUserByNameResponse } from './generated/api/valibot.gen';
+
+const request = v.parse(vGetUserByNameData, { path: { username: 'alice' } });
+const response = await getUserByName(request);
+const result = v.safeParse(vGetUserByNameResponse, response.data);
+
+if (result.success) console.log(result.output.name);
+else console.error(result.issues);
+```
+
+## Choose a schema
+
+- `vUser` checks the named model independently of a request.
+- `vGetUserByNameData` checks the OpenAPI arguments. Add client-specific `config` after parsing.
+- `vGetUserByNameResponse` checks the successful response body. Pass only a successful body to this schema.
+
+Pass the body directly for default ofetch or `response._data` for [raw ofetch](/docs/apicraft/clients/ofetch/). An invalid request throws before the HTTP call. Safe parsing returns validation issues for an unexpected payload.

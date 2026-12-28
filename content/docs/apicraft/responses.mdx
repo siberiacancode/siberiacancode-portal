@@ -1,0 +1,41 @@
+---
+title: Response types
+description: Narrow response bodies by HTTP status and handle declared errors.
+---
+
+For axios and fetches, check `response.status` to narrow `response.data`. Apicraft matches an exact status first, then a range such as `4XX`, then `default`.
+
+## Handle a declared error
+
+axios normally rejects a 404. For the [Users example](/docs/apicraft/), allow both declared statuses to resolve so you can handle them together.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({
+  path: { username: 'alice' },
+  config: { validateStatus: status => status === 200 || status === 404 }
+});
+
+if (response.status === 200) {
+  console.log(response.data.name);
+} else if (response.status === 404) {
+  console.log(response.data.message);
+}
+```
+
+Network failures can still reject the promise. With [raw ofetch](/docs/apicraft/clients/ofetch/#raw-responses), check `response._data` after narrowing by status.
+
+## Status ranges and fallbacks
+
+For a specification with these declarations, TypeScript picks the most specific body for each status.
+
+| Declaration | Example | Body selected |
+| --- | --- | --- |
+| `404` | `404` | The explicit missing-user error |
+| `4XX` | `410` | The remaining client errors |
+| `default` | `503` | Any remaining status from 100 through 599 |
+
+If no response map is available, the fallback has a numeric status and an unknown body. Check the actual payload before reading its fields. A status declaration does not change which HTTP responses the runtime rejects.
+
+If your client transforms a body or adds metadata, see [Custom types](/docs/apicraft/custom-types/).

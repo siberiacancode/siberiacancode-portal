@@ -70,7 +70,7 @@ export function sectionTree(section: ReturnType<typeof sectionFor>): Root {
     nodes = folder.index ? [folder.index, ...folder.children] : folder.children;
   }
   const pages = nodes
-    .filter((item) => item.type !== 'folder')
+    .filter((item) => section.id === 'apicraft' || item.type !== 'folder')
     .map((item) => {
       if (item.type === 'page' && `${item.url}/` === section.href && item.name === section.title)
         return { ...item, name: intl.formatMessage({ id: 'docs.introduction' }) };

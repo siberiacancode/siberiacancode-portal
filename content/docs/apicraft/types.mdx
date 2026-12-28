@@ -1,0 +1,87 @@
+---
+title: TypeScript reference
+description: Derive request arguments, resolved values and HTTP errors from generated operations.
+---
+
+## From an operation to a function
+
+The [Users example](/docs/apicraft/) declares a required username, a 200 response with a `User` and a 404 with a message. The [TypeScript plugin](/docs/apicraft/plugins/typescript/) emits the OpenAPI shapes. Selecting a [client](/docs/apicraft/clients/) adds callable functions and client-specific types.
+
+| Export | Meaning |
+| --- | --- |
+| `User` | Named schema with `name: string` |
+| `GetUserByNameData` | OpenAPI input including the URL template |
+| `GetUserByNameRequestParams` | Callable argument with client `config` and no `url` |
+| `GetUserByNameResponses` | Success map keyed by status, here `{ 200: User }` |
+| `GetUserByNameResponse` | Union of the success bodies, here `User` |
+| `GetUserByNameErrors` | Error map, here `{ 404: { message: string } }` |
+| `GetUserByNameError` | Union of the error bodies |
+| `GetUserByNameRequestError` | Client error carrying a declared error body |
+
+The last type is generated for operations with recognized error responses. An operation with only a 204 does not get a request error alias. Transport failures are still possible.
+
+## Infer parameters and results
+
+Use the function signature when a wrapper needs to follow the selected client, raw mode or [custom response types](/docs/apicraft/custom-types/).
+
+```ts
+import { getUserByName } from './generated/api';
+
+type Params = Parameters<typeof getUserByName>[0];
+type Result = Awaited<ReturnType<typeof getUserByName>>;
+
+export function loadUser(username: string, config?: Params['config']): Promise<Result> {
+  return getUserByName({ path: { username }, config });
+}
+```
+
+For an operation with no mandatory input, the argument type includes `void`. Use `NonNullable<Parameters<typeof health>[0]>` when you need the object form for [the health endpoint](/docs/apicraft/requests/#send-a-typed-request).
+
+## Select a body by status
+
+```ts
+import type {
+  GetUserByNameErrors,
+  GetUserByNameResponses
+} from './generated/api';
+import type { ApicraftResponse } from '@siberiacancode/apicraft';
+
+type Found = GetUserByNameResponses[200];
+type Missing = GetUserByNameErrors[404];
+type Result = ApicraftResponse<GetUserByNameResponses & GetUserByNameErrors>;
+
+export function describe(response: Result) {
+  if (response.status === 404) return response.data.message;
+  return response.data.name;
+}
+```
+
+`ApicraftStatusMap` is the package constraint for status maps. `ApicraftResponse<Map>` builds a union of `{ status, data }` pairs. It resolves exact codes before ranges and `default`. An empty map gives `status: number` and `data: unknown`.
+
+## Client types
+
+Import these generic types from `@siberiacancode/apicraft`. Here `D` means the operation input, `S` the success map and `E` the error map.
+
+| Client | Parameters | Resolved value | HTTP rejection |
+| --- | --- | --- | --- |
+| [axios](/docs/apicraft/clients/axios/) | `AxiosRequestParams<D>` | `ApicraftAxiosResponse<S, E>` | `ApicraftAxiosError<E>` |
+| [fetches](/docs/apicraft/clients/fetches/) | `FetchesRequestParams<D>` | `ApicraftFetchesResponse<S, E>` | `ApicraftFetchesError<E>` |
+| [ofetch](/docs/apicraft/clients/ofetch/) | `OfetchRequestParams<D>` | `ApicraftOfetchData<S>` | `ApicraftOfetchError<E>` |
+| [Raw ofetch](/docs/apicraft/clients/ofetch/#raw-responses) | `OfetchRequestParams<D>` | `ApicraftOfetchResponse<S, E>` | `ApicraftOfetchError<E>` |
+
+## Handle rejections
+
+A promise's type describes its resolved value. A caught value starts as `unknown`. Check the client error and the actual payload before using it. Generated types do not validate server data.
+
+```ts
+import { getUserByName } from './generated/api';
+
+try {
+  await getUserByName({ path: { username: 'alice' } });
+} catch (error) {
+  if (error instanceof Error) console.error(error.message);
+  throw error;
+}
+```
+
+If a missing user is an expected result, configure the [HTTP status policy](/docs/apicraft/responses/) so the call resolves and then narrow on the status. For runtime payload checks use [Zod](/docs/apicraft/plugins/zod/) or [Valibot](/docs/apicraft/plugins/valibot/).

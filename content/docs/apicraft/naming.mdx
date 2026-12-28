@@ -1,0 +1,47 @@
+---
+title: Naming
+description: Choose how Apicraft names requests and hooks with nameBy.
+---
+
+The [example specification](/docs/apicraft/#example-specification) defines `GET /users/{username}` with `operationId: getUserByName`. Changing `nameBy` changes the function you import.
+
+| `nameBy` | Function | TanStack Query hook |
+| --- | --- | --- |
+| `'operationId'` (default) | `getUserByName` | `useGetUserByNameQuery` |
+| `'path'` | `getUserByUsername` | `useGetUserByUsernameQuery` |
+
+## Use operation IDs
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+The generator converts separators to camel case, so `get_user_by_name` also becomes `getUserByName`. Use unique IDs. A missing operation ID stops generation in this mode.
+
+## Use paths
+
+Set `nameBy` in [apicraft.config.ts](/docs/apicraft/configuration/) and regenerate.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios', nameBy: 'path' }
+]);
+```
+
+```ts
+import { getUserByUsername } from './generated/api';
+
+await getUserByUsername({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+The name starts with the HTTP method. A path parameter adds `By` and the parameter name. In this example the generator drops the trailing `s` in `users` before `ByUsername`.
+
+## Related types
+
+With path naming the wrapper exports `GetUserByUsernameRequestParams` and `GetUserByUsernameRequestError`. The OpenAPI input type remains `GetUserByNameData`. See [TypeScript reference](/docs/apicraft/types/) for the difference between wrapper and schema types.
+
+Use [groupBy](/docs/apicraft/structure/) to change where the functions live.

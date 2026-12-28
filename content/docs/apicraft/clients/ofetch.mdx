@@ -1,0 +1,119 @@
+---
+title: ofetch
+description: Generate typed requests with ofetch.
+---
+
+## Usage
+
+Save this as `apicraft.config.ts` next to [api.yaml](/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'ofetch' }
+]);
+```
+
+Run `npx apicraft generate`. Then call `GET /users/alice` from your app.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const user = await getUserByName({
+  path: { username: 'alice' },
+  config: { retry: 0 }
+});
+
+console.log(user); // { name: 'Alice' }
+```
+
+## Parameters
+
+| Argument | How ofetch uses it |
+| --- | --- |
+| `path` | Substitutes URL parameters. This endpoint requires `username`. |
+| `query` | Adds search parameters to the URL. |
+| `headers` | Sends the headers declared by the operation. |
+| `body` | Supplies the request body. |
+| `config` | Optional `FetchOptions`, applied last. For example, `{ retry: 0 }`. |
+
+The operation determines which [request fields](/docs/apicraft/requests/) are available. [nameBy](/docs/apicraft/naming/) controls the function name and [groupBy](/docs/apicraft/structure/) controls the import path or class.
+
+## Raw responses
+
+Choose the return value at generation time. Both modes accept the same request parameters.
+
+| `instance` | Generated call | Result |
+| --- | --- | --- |
+| `'ofetch'` or `{ name: 'ofetch', raw: false }` | `instance(...)` | Parsed body |
+| `{ name: 'ofetch', raw: true }` | `instance.raw(...)` | Status, headers, `ok` and optional `_data` |
+
+For raw mode, replace `instance` in the config above and regenerate.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+console.log(response.status); // 200
+console.log(response._data);  // { name: 'Alice' }
+const next = response.headers.get('link');
+```
+
+Body mode infers only successful bodies. Both modes reject HTTP errors by default. If you set `config.ignoreResponseError: true`, use raw mode to distinguish success and error bodies by status.
+
+## Custom runtime instance
+
+Export a named `instance` from `src/http.ts` outside the generated folder.
+
+```ts
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from 'ofetch';
+import { ofetch } from 'ofetch';
+
+interface Instance extends $Fetch {
+  <Data>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<Data>;
+}
+
+export const instance: Instance = ofetch.create({
+  baseURL: 'https://example.org/api',
+  retry: 0
+});
+```
+
+In `apicraft.config.ts`, replace `instance: 'ofetch'` with the following option and regenerate.
+
+```ts
+instance: { name: 'ofetch', runtimeInstancePath: './src/http.ts' }
+```
+
+The extra call signature keeps the generated JSON body type in default mode. Extending `$Fetch` also preserves `.raw()`. Both modes send the request to `https://example.org/api/users/alice`.
+
+For raw mode, use `instance: { name: 'ofetch', raw: true, runtimeInstancePath: './src/http.ts' }`.
+
+## Runtime types
+
+Suppose your API gateway wraps 200 responses as `{ result: ... }`, while the specification describes the inner model. Add the following type to `src/http.ts`.
+
+```ts
+export type ApicraftApiData<Data, Status> =
+  Status extends 200 ? { result: Data } : Data;
+```
+
+Regenerate the client. TypeScript now knows the updated shape.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const user = await getUserByName({ path: { username: 'alice' } });
+console.log(user.result.name); // Alice in body mode
+```
+
+With `raw: true`, check `response.status === 200` and read `response._data?.result.name` instead.
+
+| Export from `src/http.ts` | Describes |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Successful body in both modes |
+| `ApicraftApiError<Body, Status>` | HTTP error body in `error.data` |
+| `ApicraftApiResponse<Response>` | Parsed body in default mode, full response in raw mode |
+
+Export only the [overrides](/docs/apicraft/custom-types/) your runtime implements. Type aliases alone do not change HTTP values. See [client types](/docs/apicraft/types/#client-types) for the original signatures.

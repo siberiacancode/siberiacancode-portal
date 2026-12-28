@@ -1,0 +1,44 @@
+---
+title: Overview
+description: Choose how generated requests send data and receive responses.
+---
+
+Choose `instance` in [apicraft.config.ts](/docs/apicraft/configuration/#instance). All three clients expose the same operation arguments. The selected client controls the HTTP call and the result.
+
+```text
+getUserByName({ path: { username: 'alice' } })
+├─ axios      → instance.request(...)   → response.data
+├─ fetches    → instance.call(...)      → response.data
+└─ ofetch
+   ├─ default → instance(...)           → user
+   └─ raw     → instance.raw(...)       → response._data
+```
+
+| Client | Choose it when you need | Per-request options |
+| --- | --- | --- |
+| [axios](/docs/apicraft/clients/axios/) | axios interceptors, timeouts or adapters | `Partial<AxiosRequestConfig>` |
+| [fetches](/docs/apicraft/clients/fetches/) | Request context, callbacks or custom parsing | `FetchesRequestOptions` |
+| [ofetch](/docs/apicraft/clients/ofetch/) | Direct access to the parsed body | `FetchOptions` |
+| [Raw ofetch](/docs/apicraft/clients/ofetch/#raw-responses) | Status and headers alongside the body | `FetchOptions` |
+
+## Generated files
+
+With the default [standalone layout](/docs/apicraft/structure/#standalone), setting `instance: 'axios'` produces these files.
+
+```text
+generated/api/
+├─ types.gen.ts     User, GetUserByNameData, GetUserByNameResponses
+├─ instance.gen.ts  Creates the client or imports your instance
+├─ requests.gen.ts  getUserByName(params)
+└─ index.ts         Public exports
+```
+
+Omit `instance` to generate types without an HTTP client. Add [plugins](/docs/apicraft/plugins/) to generate hooks, test data or validators.
+
+## Shared settings
+
+- [Request parameters](/docs/apicraft/requests/) covers path, query, headers and body.
+- [Naming](/docs/apicraft/naming/) and [file structure](/docs/apicraft/structure/) control how you import requests.
+- [Custom instance](/docs/apicraft/client-instances/) connects an existing client.
+- [Custom types](/docs/apicraft/custom-types/) describes transformed payloads.
+- [TypeScript reference](/docs/apicraft/types/#client-types) lists each client's generic types.

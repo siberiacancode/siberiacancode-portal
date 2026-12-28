@@ -1,0 +1,25 @@
+---
+title: Fastify
+description: Type route handlers in an existing Fastify server.
+---
+
+Set `plugins: ['fastify']` in [your config](/docs/apicraft/configuration/) and run `npx apicraft generate`. The [Users example](/docs/apicraft/#example-specification) adds `getUserByName` to `RouteHandlers` in `fastify.gen.ts`.
+
+```ts
+import Fastify from 'fastify';
+import type { RouteHandlers } from './generated/api/fastify.gen';
+
+const app = Fastify();
+const getUser: RouteHandlers['getUserByName'] = async (request, reply) => {
+  const { username } = request.params;
+  return reply.code(200).send({ name: username });
+};
+
+app.get('/users/:username', getUser);
+```
+
+`GET /users/alice` returns `{ "name": "alice" }`. The handler gets its parameter and reply types from the operation.
+
+## Parameters and result
+
+`request.params.username` is a string. The status passed to `reply.code()` selects the matching reply body. The plugin emits types. Register routes, configure runtime validation and implement authentication in your server. For the [file upload example](/docs/apicraft/forms/) the request body appears in `RouteHandlers['uploadAvatar']`. Configure multipart parsing on the server before reading files.

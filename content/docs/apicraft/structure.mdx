@@ -1,0 +1,74 @@
+---
+title: File structure
+description: Choose between standalone functions, grouped files and a class with groupBy.
+---
+
+For the [Users example](/docs/apicraft/#example-specification), change `groupBy` in [your config](/docs/apicraft/configuration/) and run `npx apicraft generate`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios', groupBy: 'tags' }
+]);
+```
+
+## standalone
+
+The default puts all requests in one file.
+
+```text
+generated/api/
+  index.ts
+  types.gen.ts
+  instance.gen.ts
+  requests.gen.ts
+```
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+## tags
+
+Add `tags: [Users]` beside `operationId`. Apicraft groups operations by their first tag. Untagged operations go into `default`.
+
+```text
+requests/users/getUserByName.gen.ts
+```
+
+## paths
+
+Each URL segment becomes a folder. The HTTP method names the file.
+
+```text
+requests/users/{username}/get.gen.ts
+```
+
+With `output.indexFile` enabled, the standalone import works for both `tags` and `paths`. Only the file layout changes. The [TanStack Query plugin](/docs/apicraft/plugins/tanstack/) also splits hooks into separate files in grouped modes.
+
+## class
+
+`instance.gen.ts` exports an `ApiInstance` class and a ready-to-use `instance`. Requests become methods.
+
+```ts
+import { ApiInstance, instance } from './generated/api';
+
+await instance.getUserByName({ path: { username: 'alice' } });
+
+const api = new ApiInstance({ baseURL: 'https://example.org' });
+await api.getUserByName({ path: { username: 'alice' } });
+// GET https://example.org/users/alice
+```
+
+| Client | Constructor options |
+| --- | --- |
+| axios | `CreateAxiosDefaults` |
+| fetches | `FetchesParams` |
+| ofetch | `FetchOptions` |
+
+With a [custom instance](/docs/apicraft/client-instances/) use `new ApiInstance()` without arguments. All wrappers share your exported client. Generated hooks use the exported `instance`.
+
+[Name requests](/docs/apicraft/naming/) independently of the layout.

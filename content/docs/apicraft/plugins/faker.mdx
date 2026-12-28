@@ -1,0 +1,92 @@
+---
+title: Faker
+description: Create typed test data without calling the API.
+---
+
+Set `plugins: ['faker']` in [your config](/docs/apicraft/configuration/) and run `npx apicraft generate`. The [User schema](/docs/apicraft/#example-specification) generates `createUserFake` in `fakers.gen.ts`.
+
+```ts
+import { createUserFake } from './generated/api';
+
+const user = createUserFake({ name: 'Alice' });
+console.log(user); // { name: 'Alice' }
+```
+
+## Parameters and result
+
+`createUserFake()` returns a `User` with a random name. Pass `Partial<User>` to fix specific fields. Nested objects merge, arrays replace the original array and `undefined` keeps the generated value. Primitive and array factories take the full replacement value.
+
+```ts
+const team = Array.from({ length: 3 }, () => createUserFake());
+console.log(team.length); // 3
+```
+
+## Choose an override
+
+```text
+createUserFake()
+├─ No argument      → Generate all fields
+├─ { name: 'Ada' }  → Fix name and generate the rest
+└─ { ...previous }  → Reuse values from an existing fixture
+```
+
+For several related fixtures, create one base object and change only what matters to the test.
+
+```ts
+import { createUserFake } from './generated/api';
+
+const original = createUserFake({ name: 'Alice' });
+const edited = createUserFake({ ...original, name: 'Alicia' });
+console.log(original.name, edited.name); // Alice Alicia
+```
+
+## Use a seeded Faker instance
+
+Create `src/faker.ts` outside the generated directory. Export a named `faker`.
+
+```ts
+import { faker } from '@faker-js/faker';
+
+faker.seed(42);
+export { faker };
+```
+
+Replace the plugin entry and regenerate.
+
+```ts
+plugins: [{ name: 'faker', runtimeInstancePath: './src/faker.ts' }]
+```
+
+The seed fixes the sequence for a given Faker version and call order. Reset it before each test if tests must be independent.
+
+## Missing factories
+
+Move inline response models into `components.schemas` and reference them with `$ref`. The generator skips `never`, `null`, `tuple`, `undefined`, `unknown` and `void` schemas and arrays with those item types. Factories produce example data. Use a validator when fixtures must satisfy additional constraints.
+
+## How values are chosen
+
+For the Users example the generated signature is `createUserFake(overrides?: Partial<User>): User`. A property named `name` uses `faker.person.fullName()`.
+
+| Schema | Factory behavior |
+| --- | --- |
+| Reference to another model | Calls that model's factory |
+| Array with an item schema | Generates one example item |
+| Object | Generates values recursively |
+| Enum | Uses the first supported literal |
+| `date` or `date-time` format | Recent date serialized as an ISO timestamp |
+| `email`, `uuid`, `uri`, `url`, `password` | Uses the corresponding Faker generator |
+| Plain string | Uses name hints such as `username`, `avatar` or `city`, falling back to a word |
+| Number | Uses name hints for coordinates and prices, otherwise an integer |
+
+For unions the generator can select the first variant. Override the fixture to cover other variants. For a date-only wire format, supply an explicit date string.
+
+## Merge existing fixtures
+
+The package exports the same `deepMerge` helper used by generated object factories. Nested objects merge recursively. Arrays are replaced as a unit.
+
+```ts
+import { deepMerge } from '@siberiacancode/apicraft';
+
+const original = { name: 'Alice', tags: ['admin'] };
+const copy = deepMerge(original, { tags: ['reader'] });
+```

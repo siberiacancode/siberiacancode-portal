@@ -1,42 +1,76 @@
 ---
-title: Client Instances
-description: Choose the HTTP client that Apicraft uses for generated requests.
+title: Custom instance
+description: Share a base URL, headers or interceptors across generated requests.
 ---
 
-Apicraft supports three HTTP client instances:
+Use `runtimeInstancePath` to import an HTTP client you already configured. This example sends every request to `https://example.org/api` with the same timeout.
 
-## Fetches
+## 1. Export your client
 
-Uses `@siberiacancode/fetches` for making requests:
+Create `src/http.ts` outside the generated directory. Export a named `instance`.
 
-```json
-{
-  "input": "api.yaml",
-  "output": "generated/api",
-  "instance": "fetches"
-}
+```ts
+import axios from 'axios';
+
+export const instance = axios.create({
+  baseURL: 'https://example.org/api',
+  timeout: 5000
+});
 ```
 
-## Axios
+## 2. Connect it to Apicraft
 
-Uses `axios` for making requests:
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
 
-```json
-{
-  "input": "api.yaml",
-  "output": "generated/api",
-  "instance": "axios"
-}
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/api',
+    instance: { name: 'axios', runtimeInstancePath: './src/http.ts' }
+  }
+]);
 ```
 
-## Ofetch
+Resolve the path from the directory where you run `npx apicraft generate`. If the specification already includes `/api`, set [baseUrl](/docs/apicraft/configuration/#baseurl) to `'/api'` to avoid repeating the prefix.
 
-Uses `ofetch` for making requests:
+## 3. Call the generated function
 
-```json
-{
-  "input": "api.yaml",
-  "output": "generated/api",
-  "instance": "ofetch"
-}
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } });
+// GET https://example.org/api/users/alice
 ```
+
+## fetches
+
+Change `instance.name` to `'fetches'` and replace `src/http.ts` with the following code. Set shared headers once for all requests.
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+export const instance = fetches.create({
+  baseURL: 'https://example.org/api',
+  headers: { 'X-Tenant': 'north' }
+});
+```
+
+## ofetch
+
+Change `instance.name` to `'ofetch'` and export the ofetch client.
+
+```ts
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from 'ofetch';
+import { ofetch } from 'ofetch';
+
+interface Instance extends $Fetch {
+  <Data>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<Data>;
+}
+
+export const instance: Instance = ofetch.create({ baseURL: 'https://example.org/api' });
+```
+
+For [raw responses](/docs/apicraft/clients/ofetch/#raw-responses), set `raw: true` alongside `name` and `runtimeInstancePath`. The client must implement `.raw()`.
+
+If your client transforms payloads, [describe the new types](/docs/apicraft/custom-types/) in the same file.

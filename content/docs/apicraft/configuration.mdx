@@ -1,127 +1,110 @@
 ---
 title: Configuration
-description: Set the OpenAPI input, output paths and plugins in apicraft.config.ts.
+description: Set the source, destination and options for each API.
 ---
 
-Apicraft consumes an array of options exported from `apicraft.config.ts`.
-
-## `input`
-
-Use a file path, an HTTP URL, a `URL`, a parsed OpenAPI document or a Fetch `Response`.
-A synchronous or asynchronous function can return any of these values.
-For private specifications, pass a function that fetches the document with your headers.
-ApiCraft checks the HTTP status, reads JSON or YAML and resolves relative references against
-the response URL. An object without a source URL resolves references from the working directory.
+Export an array from `apicraft.config.ts`. Each entry generates one API. Only `input` and `output` are required.
 
 ```ts
 import { apicraft } from '@siberiacancode/apicraft';
 
-export default apicraft([
-  {
-    input: () =>
-      fetch('https://example.org/openapi.yaml', {
-        headers: { Authorization: `Bearer ${process.env.API_TOKEN}` }
-      }),
-    output: 'generated/api'
-  }
-]);
-```
-
-## Combining specifications
-
-Use an `input` array for one client, or separate config entries for independent outputs.
-
-```ts
-export default apicraft([
-  {
-    input: [
-      './users/openapi.yaml',
-      './orders/openapi.json',
-      () => fetch('https://example.org/shared.yaml')
-    ],
-    output: { path: './generated/api', clean: true },
-    plugins: ['typescript', 'zod']
-  }
-]);
-```
-
-A function can also return a non-empty array. Each document is validated and resolves
-its own references before merging. Filters apply to the combined API.
-Identical normalized models with the same original name are shared. Conflicting models,
-duplicate method/path pairs and duplicate operation names cause a diagnostic identifying
-both inputs. Different methods on one path are allowed.
-
-## `filters`
-
-Select operations once for all plugins. Filtering uses the original paths before `baseUrl`
-is stripped. The full document must pass validation. In this example the client includes
-GET requests tagged `Accounts` and the `ping` operation, except deprecated or internal endpoints.
-
-```ts
 export default apicraft([
   {
     input: './api.yaml',
-    output: { path: 'generated/api', clean: true },
-    filters: {
-      include: [{ tags: ['Accounts'], methods: ['GET'] }, { operationIds: ['ping'] }],
-      exclude: [{ deprecated: true }, { paths: ['/internal/**'] }]
-    },
+    output: './generated/api',
     instance: 'axios',
-    plugins: ['tanstack', 'zod']
+    plugins: ['tanstack']
   }
 ]);
 ```
 
-- A single rule works too, e.g. `include: { paths: ['/api/users/*'] }`.
-- All conditions in one rule must match. A match with any rule or any entry in a list is enough.
-  Exclusions always win. Use uppercase HTTP methods.
-- `paths`, `tags` and `operationIds` accept exact strings, patterns and regular expressions.
-  Strings are case sensitive. `*` stays within one path segment and `**` crosses slashes.
-- Without filters, ApiCraft keeps all operations and models. With `include` or `exclude`,
-  `schemas` defaults to `'used'` and follows transitive references, including cycles.
-  Set `schemas: 'all'` to retain every model, or `schemas: ['Shared*', /^Page/]` to keep
-  additional models by their original OpenAPI names. Required references are always retained.
-- Use `output.clean` when narrowing filters to clear previously generated files.
+Run `npx apicraft generate`. This example produces types, axios requests and React Query hooks. Omit `instance` and `plugins` for types alone.
 
-## `baseUrl`
+## Options
 
-`baseUrl` lets you describe the path prefix that every request should strip while generating the
-client. This is particularly useful when a reverse-proxy rewrites the upstream path.
+| Option | Default | Purpose |
+| --- | --- | --- |
+| [input](#input) | Required | Read an OpenAPI document |
+| [output](#output) | Required | Choose where to write files |
+| [baseUrl](#baseurl) | No prefix | Move a shared path prefix into the client |
+| [instance](#instance) | None | Generate HTTP requests |
+| [nameBy](/docs/apicraft/naming/) | `'operationId'` | Choose function names |
+| [groupBy](/docs/apicraft/structure/) | `'standalone'` | Choose files or a class |
+| [plugins](/docs/apicraft/plugins/) | TypeScript | Generate hooks, fixtures or schemas |
+| [parser](/docs/apicraft/parser/) | No custom settings | Filter and transform the specification |
+
+## input
+
+Use a YAML or JSON file, a URL string, or an object whose `path` holds the source or a parsed document.
+
+```ts
+const input = {
+  path: 'https://example.org/openapi.json',
+  fetch: { headers: { Authorization: 'Bearer ' + process.env.API_TOKEN } }
+};
+```
+
+Pass `input` in the config entry. Use [input.watch](/docs/apicraft/cli/#watch-an-input) to check for changes. A function can also resolve the source at generation time, synchronously or asynchronously.
+
+```ts
+const input = async () => {
+  const response = await fetch('https://example.org/openapi.json', {
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` }
+  });
+  if (!response.ok) throw new Error(`OpenAPI download failed: ${response.status}`);
+  return response.json();
+};
+```
+
+## output
+
+Use a folder path or an options object. Choose a separate folder for every entry.
+
+```ts
+const output = { path: './generated/api', clean: true, indexFile: true };
+```
+
+Only enable `clean` in a dedicated generated directory. It clears the directory before writing files.
+
+| Option | Purpose |
+| --- | --- |
+| `indexFile` | Generate an index that re-exports files. Keep it enabled for imports from the directory. |
+| `case` | Choose `camelCase`, `PascalCase`, `snake_case` or `preserve`. |
+| `format` | Run `prettier` or `biome`, or disable with `false`. |
+| `lint` | Run `eslint`, `oxlint` or `biome`, or disable with `false`. |
+
+## baseUrl
+
+Use `baseUrl: '/api'` when the paths in the specification start with `/api`. Apicraft removes the prefix from the request and sets it on the generated client.
+
+| Stage | Value |
+| --- | --- |
+| OpenAPI path | `/api/users/{username}` |
+| Generated request path | `/users/{username}` |
+| Generated client `baseURL` | `/api` |
+| Request for Alice | `/api/users/alice` |
+
+With a [custom instance](/docs/apicraft/client-instances/), you control the final host and prefix. For example, set `baseURL: 'https://example.org/api'` there. The `input` URL only tells the generator where to download the specification.
+
+## instance
+
+Choose [axios](/docs/apicraft/clients/axios/), [fetches](/docs/apicraft/clients/fetches/) or [ofetch](/docs/apicraft/clients/ofetch/). Use an object for client-specific options.
+
+```ts
+const instance = { name: 'ofetch', raw: true } as const;
+```
+
+`raw` exposes the status and headers in ofetch. All three clients support [runtimeInstancePath](/docs/apicraft/client-instances/) for sharing an existing client.
+
+## Multiple APIs
 
 ```ts
 import { apicraft } from '@siberiacancode/apicraft';
 
 export default apicraft([
-  {
-    input: 'api.yaml',
-    output: 'generated/api',
-    baseUrl: '/api', // drop /api when generating request paths
-    instance: 'fetches'
-  }
+  { input: './users.yaml', output: './generated/users', instance: 'axios' },
+  { input: './orders.yaml', output: './generated/orders', instance: 'fetches' }
 ]);
 ```
 
-## `runtimeInstance`
-
-Set the `instance` option to an object to keep using an HTTP client you already initialize at runtime
-while still benefiting from generated request helpers. The `runtimeInstancePath` is an import that apicraft will use instead of creating a new instance.
-
-```ts
-export default apicraft([
-  {
-    input: 'api.yaml',
-    output: 'generated/api',
-    baseUrl: '/api',
-    instance: {
-      name: 'axios',
-      runtimeInstancePath: './src/lib/http/axiosInstance' // must export { instance }
-    }
-  }
-]);
-```
-
-Also in that file you can define custom request return type/interface that will be used instead of default one:
-
-```ts
-export type ApicraftApiResponse<Data, Error> = AxiosResponse<Data | Error>;
-```
+The CLI processes entries in order. Import requests from the corresponding output directory.

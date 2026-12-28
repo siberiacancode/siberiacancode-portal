@@ -1,32 +1,60 @@
 ---
 title: CLI
-description: Generate an API client from the command line and choose a configuration file.
+description: Run the generator with a config file or a pair of paths.
 ---
 
-## generate
+## Generate from a config
 
 ```bash
 npx apicraft generate
+npx apicraft generate --config ./config/apicraft.config.ts
 ```
 
-- `--input, -i` - Path to input OpenAPI specification file (YAML or JSON)
-- `--output, -o` - Path to output folder for generated files
-- `--config, -c` - Path to a specific config file
-- `--watch, -w` - Keep generating on local changes
+The first command discovers `apicraft.config.js` or `apicraft.config.ts`. Use `--config` (`-c`) to select a file explicitly. Apicraft processes [configuration entries](/docs/apicraft/configuration/) in order and prompts before installing missing client, TanStack Query or Faker dependencies.
 
-## Watch mode
+## Generate types directly
 
 ```bash
-npx apicraft generate --watch
-npx apicraft -w -c ./apicraft.config.ts
-npx apicraft -w -i ./openapi.yaml -o ./generated/api
+npx apicraft generate -i ./api.yaml -o ./generated/api
 ```
 
-ApiCraft runs once, then watches the config, its bundled local imports, local input files
-and external files referenced by `$ref`. It discovers `apicraft.config` files in the working
-directory with the extensions `.js`, `.ts`, `.mjs`, `.mts`, `.cjs` and `.cts`.
-After a config or validation error, edit the file to retry. Press Ctrl+C to stop.
+Passing either `--input` (`-i`) or `--output` (`-o`) bypasses the config file, including any `--config` argument. Supply both paths together. Use a config file when you need request functions or plugins.
 
-Only local files trigger regeneration. Remote sources are fetched again on the next local
-change. For dynamic input, return a file path from your function to watch that file.
-Files read manually inside the function do not become watch targets.
+## Watch an input
+
+Use the configuration file to enable watching. Replace the input string in a config entry with an object.
+
+```ts
+input: {
+  path: './api.yaml',
+  watch: { enabled: true, interval: 1000 }
+}
+```
+
+Start the usual `npx apicraft generate` command. The interval is in milliseconds. Use Ctrl+C to stop. Restart the command after changing generator settings. The CLI has no separate `--watch` flag.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Configuration cannot be loaded | Run from the project directory or specify the file with `-c`. Export an array of entries. |
+| Types exist but requests are missing | Check `instance` and `groupBy`. Passing `-i` or `-o` skips the configuration. |
+| A model or operation is missing | Check [parser filters](/docs/apicraft/parser/) and whether a model is referenced. |
+| Old files remain after switching clients | Regenerate in an empty directory or enable `output.clean` in a dedicated generated directory. |
+| A validator is missing from the index | Import directly from `zod.gen.ts` or `valibot.gen.ts`. |
+
+## Dependencies
+
+The CLI checks these packages for each configuration entry before generating files. If any are missing, it asks whether to install them.
+
+| Selected option | Package checked |
+| --- | --- |
+| `instance: 'axios'` | `axios` |
+| `instance: 'fetches'` | `@siberiacancode/fetches` |
+| `instance: 'ofetch'` or raw mode | `ofetch` |
+| `plugins: ['tanstack']` | `@tanstack/react-query` |
+| `plugins: ['faker']` | `@faker-js/faker` |
+
+Declining skips installation. Generated imports still need to resolve in your application. For unattended builds, declare the packages used by the generated code in the consuming workspace before running the CLI. Keep `@siberiacancode/apicraft` available for generated type imports and runtime helpers such as form serializers.
+
+The CLI does not manage Fastify, Zod or Valibot. Their examples assume a project that already uses the corresponding package.

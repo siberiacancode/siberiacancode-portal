@@ -1,11 +1,23 @@
 {
+  "title": "Apicraft",
   "pages": [
     "---Getting started---",
     "index",
-    "---Guides---",
     "cli",
+    "---Generation---",
     "configuration",
+    "naming",
+    "structure",
+    "parser",
+    "---Usage---",
+    "clients",
+    "plugins",
+    "requests",
+    "forms",
+    "responses",
     "client-instances",
-    "plugins"
+    "custom-types",
+    "---Reference---",
+    "types"
   ]
 }

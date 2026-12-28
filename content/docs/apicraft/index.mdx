@@ -1,36 +1,91 @@
 ---
 title: Apicraft
-description: Generate types, requests and hooks for your API with one command.
+description: Generate TypeScript clients, hooks and test data from OpenAPI.
 ---
 
-## Installation
+Turn `GET /users/{username}` into a typed function called `getUserByName`.
+
+## Install
 
 ```package-install
 npm install @siberiacancode/apicraft
 ```
 
-## Usage
+## Generate a client
 
-Save your OpenAPI schema as `api.yaml` and create `apicraft.config.ts` in the same directory.
+Create `apicraft.config.ts` next to your OpenAPI file. Use your own `api.yaml` or copy the [example specification](#example-specification) below.
 
-```typescript
+```ts
 import { apicraft } from '@siberiacancode/apicraft';
 
 export default apicraft([
-  {
-    input: 'api.yaml',
-    output: 'generated/api',
-    instance: 'fetches',
-    nameBy: 'path',
-    groupBy: 'tags'
-  }
+  { input: './api.yaml', output: './generated/api', instance: 'axios' }
 ]);
 ```
-
-Generate the client in `generated/api`.
 
 ```bash
 npx apicraft generate
 ```
 
-See [CLI](/docs/apicraft/cli/) for watch mode and [Configuration](/docs/apicraft/configuration/) for combining specifications.
+Apicraft writes types and requests to `generated/api`. If axios is missing, the [CLI](/docs/apicraft/cli/#dependencies) offers to install it.
+
+## Call an endpoint
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+
+if (response.status === 200) {
+  console.log(response.data.name); // Alice
+}
+```
+
+This sends `GET /users/alice`. The examples assume a running API that returns `{ "name": "Alice" }`. For another host, set up a [custom instance](/docs/apicraft/client-instances/).
+
+## Customize generation
+
+- [Configuration](/docs/apicraft/configuration/) covers input, output and URL prefixes.
+- [Naming](/docs/apicraft/naming/) and [file structure](/docs/apicraft/structure/) control the generated API.
+- Compare [axios, fetches and ofetch](/docs/apicraft/clients/).
+- Add hooks, fixtures and validation with [plugins](/docs/apicraft/plugins/).
+
+## Example specification
+
+Save this example as `api.yaml`, or use your own OpenAPI document.
+
+```yaml
+openapi: 3.0.3
+info: { title: Users, version: '1.0.0' }
+components:
+  schemas:
+    User:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+paths:
+  /users/{username}:
+    get:
+      operationId: getUserByName
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '404':
+          description: Unknown user
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message: { type: string }
+```

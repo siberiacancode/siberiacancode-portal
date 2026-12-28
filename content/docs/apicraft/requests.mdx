@@ -1,0 +1,87 @@
+---
+title: Requests
+description: Pass path, query, header and body values to a generated request.
+---
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+## Parameters
+
+Pass one object to a generated request. Its fields follow the operation in the OpenAPI specification. Apicraft builds the URL for you.
+
+| Field | Source | Example |
+| --- | --- | --- |
+| `path` | Path placeholders | `{ username: 'alice' }` |
+| `query` | Query parameters | `{ page: 2 }` |
+| `headers` | Header parameters | `{ 'X-Tenant': 'north' }` |
+| `body` | Request body | `{ name: 'Alice' }` |
+| `config` | [Client options](/docs/apicraft/clients/) | `{ signal: controller.signal }` |
+
+A required path, query, header or body makes the argument mandatory. If every field is optional, the function can be called without arguments. Keep request data in the generated fields. Client configuration can override the serialized body or headers.
+
+## Send a typed request
+
+Extend the [Users specification](/docs/apicraft/) with the following operations. Place `patch` alongside `get` under `/users/{username}`. Place `/health` alongside `/users/{username}`. Regenerate with the default [naming](/docs/apicraft/naming/) and [file structure](/docs/apicraft/structure/).
+
+```yaml
+    patch:
+      operationId: updateUser
+      parameters:
+        - { in: path, name: username, required: true, schema: { type: string } }
+        - { in: query, name: notify, schema: { type: boolean } }
+        - { in: header, name: X-Tenant, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/User' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '204': { description: Saved without a response body }
+  /health:
+    get:
+      operationId: health
+      responses:
+        '204': { description: Healthy }
+```
+
+The generator requires `path.username`, `headers['X-Tenant']` and `body.name`. The `query` object and its `notify` field are optional. A misspelled header or missing field is a TypeScript error.
+
+```ts
+import { updateUser, health, type UpdateUserRequestParams } from './generated/api';
+
+const params = {
+  path: { username: 'alice' },
+  query: { notify: false },
+  headers: { 'X-Tenant': 'north' },
+  body: { name: 'Alice Smith' },
+  config: { signal: new AbortController().signal }
+} satisfies UpdateUserRequestParams;
+
+const saved = await updateUser(params);
+await health();
+```
+
+With axios or fetches, `saved.status === 200` gives a `User` in `saved.data`. A 204 has no response body. Default ofetch returns `User | void` directly. [Raw ofetch](/docs/apicraft/clients/ofetch/#raw-responses) preserves the status and optional `_data`.
+
+## How arguments reach the client
+
+| Argument | axios | fetches | ofetch |
+| --- | --- | --- | --- |
+| `path` | Interpolated into `url` | Interpolated into the path | Interpolated into the URL |
+| `query` | `params` | `query` | `query` |
+| `headers` | `headers` | `headers` | `headers` |
+| `body` | `data` | `body` | `body` |
+| `config` | Spread into request options last | Spread into call options last | Spread into fetch options last |
+
+Path values are interpolated directly. Encode reserved characters when a value must occupy one URL segment. A `config.headers` object replaces the operation's `headers` at this step. Keep declared header fields together to avoid dropping a required value.
+
+See [TypeScript reference](/docs/apicraft/types/) for exact parameter and result types.

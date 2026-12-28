@@ -1,0 +1,37 @@
+---
+title: Zod
+description: Check request and response data with Zod.
+---
+
+In a project using Zod, set `plugins: ['zod']` in [your config](/docs/apicraft/configuration/) and run `npx apicraft generate`. The [User schema](/docs/apicraft/#example-specification) produces `zUser`.
+
+```ts
+import { zUser } from './generated/api/zod.gen';
+
+console.log(zUser.parse({ name: 'Alice' })); // { name: 'Alice' }
+console.log(zUser.safeParse({ name: 42 }).success); // false
+```
+
+## Validate an API call
+
+Import validators directly from `zod.gen.ts`. For this example, also enable `instance: 'axios'`. Run the request validator before calling the client and the response validator on the returned body.
+
+```ts
+import { getUserByName } from './generated/api';
+import { zGetUserByNameData, zGetUserByNameResponse } from './generated/api/zod.gen';
+
+const request = zGetUserByNameData.parse({ path: { username: 'alice' } });
+const response = await getUserByName(request);
+const result = zGetUserByNameResponse.safeParse(response.data);
+
+if (result.success) console.log(result.data.name);
+else console.error(result.error.issues);
+```
+
+## Choose a schema
+
+- `zUser` checks the named model independently of a request.
+- `zGetUserByNameData` checks the OpenAPI arguments. Add client-specific `config` after parsing.
+- `zGetUserByNameResponse` checks the successful response body. Pass only a successful body to this schema.
+
+Pass the body directly for default ofetch or `response._data` for [raw ofetch](/docs/apicraft/clients/ofetch/). An invalid request throws before the HTTP call. Safe parsing returns validation issues for an unexpected payload.

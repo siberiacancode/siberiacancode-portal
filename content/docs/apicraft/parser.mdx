@@ -1,0 +1,67 @@
+---
+title: Parser and filters
+description: Select operations and reusable components before generating a client.
+---
+
+## Select a tag
+
+Add `tags: [Users]` beside `operationId: getUserByName` in the [Users specification](/docs/apicraft/). Leave the [upload operation](/docs/apicraft/forms/) untagged. This config keeps the user lookup and its referenced model and omits the upload operation.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/users',
+    parser: { filters: { tags: { include: ['Users'] } } },
+    instance: 'axios',
+    nameBy: 'operationId',
+    groupBy: 'standalone'
+  }
+]);
+```
+
+Run `npx apicraft generate` and check `generated/users/types.gen.ts` for `GetUserByNameData`. The filtered specification feeds every plugin in this entry.
+
+## Filter by operation or component
+
+Use `include` and `exclude` arrays. Exclusions take precedence within a category. Match the method and source path before removing any `baseUrl` prefix.
+
+```ts
+const parser = {
+  filters: {
+    operations: { include: ['GET /users/{username}'], exclude: ['POST /avatar'] },
+    deprecated: false,
+    orphans: true
+  }
+};
+```
+
+| Filter | Values |
+| --- | --- |
+| `operations` | HTTP method and path, such as `GET /users/{username}` |
+| `tags` | Operation tags |
+| `schemas`, `parameters`, `requestBodies`, `responses` | Names in the corresponding OpenAPI components collection |
+| `deprecated` | Set to `false` to skip deprecated resources |
+| `orphans` | Set to `true` to retain unreferenced components, useful for [Faker](/docs/apicraft/plugins/faker/) |
+| `preserveOrder` | Preserve key order while rewriting the input |
+
+## Transform models
+
+Use `parser.transforms` to change the model before TypeScript generation.
+
+```ts
+const parser = {
+  transforms: {
+    enums: { enabled: true, mode: 'root' as const },
+    readWrite: { enabled: true }
+  }
+};
+```
+
+Choose `root` for reusable enum definitions or `inline` for enums at their use sites. Use `readWrite` to separate input and output shapes for properties marked `readOnly` or `writeOnly`. Configure emitted enum syntax with the [TypeScript plugin](/docs/apicraft/plugins/typescript/).
+
+## Validation
+
+Set `parser.validate_EXPERIMENTAL` to `'warn'` to inspect diagnostics or `'strict'` to fail generation on validation errors. This checks the specification. Use [Zod](/docs/apicraft/plugins/zod/) or [Valibot](/docs/apicraft/plugins/valibot/) to check HTTP payloads at runtime.
