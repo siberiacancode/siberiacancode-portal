@@ -18,8 +18,8 @@ importers:
         specifier: 1.4.4
         version: 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@siberiacancode/design':
-        specifier: 1.7.0
-        version: 1.7.0(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)
+        specifier: 1.7.1
+        version: 1.7.1(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)
       '@types/hast':
         specifier: ^3.0.5
         version: 3.0.5
@@ -1980,8 +1980,8 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@siberiacancode/design@1.7.0':
-    resolution: {integrity: sha512-nux7F9GTr+cYNEYUcal8tVJH092L4u0QiP9cS2g9nnxc5fXrx71WoULmmPGuDbVkUPKRBZ26jsMR39N5PjpRQg==}
+  '@siberiacancode/design@1.7.1':
+    resolution: {integrity: sha512-l6qvOT5exeHpZbMQlZ6ldqgQnipX9wVUYZ+Oh/5kzrHxWngPXq3LkoECg20T2xn+KELvnmwtLkxjXLvVK0mYMg==}
     engines: {node: '>=22.13'}
     hasBin: true
     peerDependencies:
@@ -7419,7 +7419,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@siberiacancode/design@1.7.0(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)':
+  '@siberiacancode/design@1.7.1(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)':
     dependencies:
       '@figma/rest-api-spec': 0.47.0
       fontkit: 2.0.4
