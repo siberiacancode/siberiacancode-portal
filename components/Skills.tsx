@@ -8,6 +8,7 @@ import { localized } from '@/lib/locale';
 import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
+import { PlusIcon } from './icons/PlusIcon';
 import { Typography } from './Typography';
 
 const SKILL_CATEGORIES = ['skills.workflow', 'skills.libraries', 'skills.practices'] as const;
@@ -53,6 +54,9 @@ function Installation() {
               <Icon name={`agent-${id}`} />
             </li>
           ))}
+          <li aria-hidden='true'>
+            <PlusIcon />
+          </li>
         </ul>
         <a className='more' href='https://skills.sh/siberiacancode/agent-skills'>
           skills.sh

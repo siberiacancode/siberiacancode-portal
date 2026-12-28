@@ -16,13 +16,13 @@ import { useIntl } from 'react-intl';
 
 import { absoluteUrl, directoryUrl } from '@/lib/site';
 
-import { ChatgptIcon } from './icons/ChatgptIcon';
+import { ChatGPTIcon } from './icons/ChatGPTIcon';
 import { ClaudeIcon } from './icons/ClaudeIcon';
 import { SciraIcon } from './icons/SciraIcon';
 import { V0Icon } from './icons/V0Icon';
 
 const assistants = [
-  { name: 'ChatGPT', url: 'https://chatgpt.com/', Icon: ChatgptIcon },
+  { name: 'ChatGPT', url: 'https://chatgpt.com/', Icon: ChatGPTIcon },
   { name: 'Claude', url: 'https://claude.ai/new', Icon: ClaudeIcon },
   { name: 'v0', url: 'https://v0.dev/', Icon: V0Icon },
   { name: 'Scira', url: 'https://scira.ai/', Icon: SciraIcon }

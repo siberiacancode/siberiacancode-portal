@@ -9,6 +9,7 @@ import { localized } from '@/lib/locale';
 import videos from '@/lib/videos.json';
 
 import { Icon, Logo } from './Icon';
+import { PlayIcon } from './icons/PlayIcon';
 import { SectionHeading } from './SectionHeading';
 import { Typography } from './Typography';
 
@@ -19,23 +20,23 @@ const clips = videos.map((video) => ({
 }));
 type Item = (typeof clips)[number] | Article;
 
-function Cover({ item }: { item: Item }) {
+function VideoCover({ id }: { id: string }) {
+  return <img alt='' className='clip-cover' loading='lazy' src={`/videos/${id}.jpg`} />;
+}
+
+function PostCover({ item }: { item: Item }) {
   return (
     <div className='post-cover'>
-      {'id' in item ? (
-        <img alt='' className='clip-cover' loading='lazy' src={`/videos/${item.id}.jpg`} />
-      ) : (
-        <Logo name={item.logo} />
-      )}
+      {'id' in item ? <VideoCover id={item.id} /> : <Logo name={item.logo} />}
     </div>
   );
 }
 
-function Meta({ item, showSource = false }: { item: Item; showSource?: boolean }) {
+function PostMeta({ item, showSource = false }: { item: Item; showSource?: boolean }) {
   if ('date' in item) return <time dateTime={item.date}>{item.dateLabel}</time>;
   return (
     <span className='clip-meta'>
-      <Icon name='play' /> {showSource && 'YouTube · '}
+      <PlayIcon /> {showSource && 'YouTube · '}
       {item.duration}
     </span>
   );
@@ -52,12 +53,12 @@ function Cards({ items, compact = false }: { items: Item[]; compact?: boolean })
           href={localized(item.href, intl.locale)}
           hrefLang={'id' in item ? 'ru' : 'en'}
         >
-          <Cover item={item} />
+          <PostCover item={item} />
           <div className='post-info'>
             <Typography as={compact ? 'div' : 'h3'} className='post-title' variant='post'>
               {item.title}
             </Typography>
-            <Meta item={item} showSource={compact} />
+            <PostMeta item={item} showSource={compact} />
           </div>
         </a>
       ))}
@@ -86,11 +87,11 @@ function FeedCard({ item, featured = false }: { item: Item; featured?: boolean }
       href={localized(item.href, locale)}
       hrefLang={'id' in item ? 'ru' : 'en'}
     >
-      <Cover item={item} />
+      <PostCover item={item} />
       {featured ? (
         <>
           <div className='row'>
-            <Meta item={item} />
+            <PostMeta item={item} />
             <Icon name='arrow' />
           </div>
           {content}
@@ -98,7 +99,7 @@ function FeedCard({ item, featured = false }: { item: Item; featured?: boolean }
       ) : (
         <>
           <div className='archive-info'>
-            <Meta item={item} />
+            <PostMeta item={item} />
             {content}
           </div>
           <Icon name='arrow' />

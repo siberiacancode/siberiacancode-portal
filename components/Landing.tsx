@@ -11,6 +11,7 @@ import { Blog } from './Blog';
 import { CatalogCard } from './CatalogCard';
 import { Footer } from './Footer';
 import { Icon } from './Icon';
+import { BoostyIcon } from './icons/BoostyIcon';
 import { Landscape } from './Landscape';
 import { SectionHeading } from './SectionHeading';
 import { Skills } from './Skills';
@@ -93,7 +94,7 @@ function Sponsorship({ locale = 'en' }: { locale?: Locale }) {
           {intl.formatMessage({ id: 'home.sponsorship' })}
         </Typography>
         <a className='btn' href='https://boosty.to/siberiacancode'>
-          <Icon name='boosty' />
+          <BoostyIcon />
           {intl.formatMessage({ id: 'home.boosty' })}
           <Icon name='arrow' />
         </a>

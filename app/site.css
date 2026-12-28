@@ -240,8 +240,9 @@
   transform: translate(-5px, -6px) scale(1.05);
   opacity: 1;
 }
-:where(.site) .card:nth-child(2) .wire,
-:where(.site) .card:nth-child(3) .wire {
+:where(.site) [data-artwork='design'],
+:where(.site) [data-artwork='mock-config'],
+:where(.site) [data-artwork='google-recaptcha'] {
   right: -39px;
   bottom: -22px;
 }
@@ -480,10 +481,6 @@
 :where(.site) .bento .card:nth-child(n + 5) {
   grid-column: span 4;
 }
-:where(.site) .card:nth-child(6) .wire {
-  right: -39px;
-  bottom: -22px;
-}
 :where(.site) .card .out {
   transition: transform 0.2s;
 }
@@ -612,8 +609,7 @@
   display: flex;
   align-items: center;
 }
-:where(.site) .agents li,
-:where(.site) .agents::after {
+:where(.site) .agents li {
   display: grid;
   place-items: center;
   flex: none;
@@ -621,21 +617,17 @@
   height: 27px;
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px var(--surface);
-}
-:where(.site) .agents li {
   background: #fafafa;
   border: 1px solid #d5d5d5;
   color: #111;
 }
-:where(.site) .agents li + li,
-:where(.site) .agents::after {
+:where(.site) .agents li + li {
   margin-left: -5px;
 }
-:where(.site) .agents::after {
-  content: '+';
+:where(.site) .agents li[aria-hidden] {
+  border: none;
   background: #333;
   color: #fff;
-  font: 16px/1 var(--mono);
 }
 :where(.site) .agents svg {
   width: 18px;
@@ -948,7 +940,7 @@
   width: 15px;
   height: 15px;
 }
-:where(.site) .bento .card:first-child .wire {
+:where(.site) [data-artwork='reactuse'] {
   mask-image:
     linear-gradient(115deg, transparent 8%, black 75%),
     linear-gradient(to top, transparent 22%, black 52%);
@@ -976,7 +968,7 @@
     bottom: 17px;
     right: 22px;
   }
-  :where(.site) .bento .card:first-child .wire {
+  :where(.site) [data-artwork='reactuse'] {
     bottom: -30px;
   }
 }

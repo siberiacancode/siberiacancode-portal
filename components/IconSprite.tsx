@@ -140,16 +140,6 @@ export function IconSprite() {
         <symbol id='icon-downloads' viewBox='0 0 24 24'>
           <path d='M12 2v13M6 9l6 6 6-6M3 15v6h18v-6' />
         </symbol>
-        <symbol id='icon-boosty' viewBox='0 0 24 24'>
-          <path
-            d='M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z'
-            fill='currentColor'
-            stroke='none'
-          />
-        </symbol>
-        <symbol id='icon-play' viewBox='0 0 24 24'>
-          <path d='M6 3l15 9-15 9Z' />
-        </symbol>
         <mask id='mock-shadow'>
           <rect fill='white' height='130' width='130' />
           <rect fill='black' height='120' rx='32' width='120' />

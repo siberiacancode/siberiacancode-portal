@@ -8,6 +8,7 @@ import type { Locale } from '@/lib/locale';
 import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 
+import { CardArtwork } from './CardArtwork';
 import { Icon, Logo } from './Icon';
 import { Typography } from './Typography';
 
@@ -33,16 +34,7 @@ export function CatalogCard({ item, locale, children }: CatalogCardProps) {
           {intl.formatMessage({ id: item.summaryId })}
         </Typography>
       </div>
-      {'id' in item && (
-        <img
-          alt=''
-          className='wire'
-          height='600'
-          loading='lazy'
-          src={`/${item.id}.webp`}
-          width='600'
-        />
-      )}
+      {'id' in item && <CardArtwork name={item.id} />}
     </Link>
   );
 }
