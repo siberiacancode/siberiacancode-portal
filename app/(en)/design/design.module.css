@@ -35,9 +35,11 @@
 }
 .links > div {
   gap: 14px;
-  color: var(--soft);
+  color: var(--ink);
 }
 .links > a {
+  min-height: 42px;
+  white-space: nowrap;
   padding-inline: 15px;
 }
 .brand {
@@ -254,6 +256,7 @@
   font-size: clamp(10px, 1.2cqw, 15px);
 }
 .cursor {
+  white-space: nowrap;
   left: 100%;
   top: 100%;
   display: flex;
@@ -350,6 +353,13 @@
   }
 }
 @media (max-width: 760px) {
+  .links > a {
+    width: 42px;
+    padding: 0;
+  }
+  .links > a span {
+    display: none;
+  }
   .title h1 .cursor {
     --travel: 2vw;
   }
@@ -494,11 +504,6 @@
     padding-inline: 8px;
     gap: 8px;
   }
-  .links a:first-child {
-    font-size: 13px;
-    gap: 5px;
-    padding-inline: 8px;
-  }
 }
 
 @media (max-height: 520px) {
@@ -515,5 +520,5 @@
   min-height: 38px;
 }
 .links > div > *:hover {
-  color: var(--ink);
+  color: var(--soft);
 }

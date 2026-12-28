@@ -1,0 +1,109 @@
+[data-typography] {
+  overflow-wrap: anywhere;
+}
+[data-typography]:where(h1, h2, h3) {
+  font-weight: 550;
+  text-wrap: balance;
+}
+[data-typography='display'] {
+  font-size: clamp(54px, 5.55vw, 78px);
+  line-height: 1.035;
+  letter-spacing: -0.061em;
+}
+[data-typography='section'] {
+  font-size: clamp(33px, 3vw, 44px);
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+}
+[data-typography='callout'] {
+  font-size: clamp(29px, 3.54vw, 49px);
+  line-height: 1.06;
+  letter-spacing: -0.054em;
+  text-wrap: pretty;
+}
+[data-typography='community'] {
+  font-size: clamp(42px, 4.7vw, 68px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.062em;
+}
+[data-typography='card'] {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+[data-typography='featured'] {
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+}
+[data-typography='video'] {
+  font-size: clamp(20px, 1.65vw, 25px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+[data-typography='post'] {
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.33;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  font-weight: 550;
+}
+[data-typography='lead'] {
+  font-size: clamp(17px, 1.35vw, 19px);
+  letter-spacing: -0.022em;
+  line-height: 1.5;
+}
+[data-typography='body'] {
+  font-size: 16px;
+  line-height: 1.6;
+}
+[data-typography='caption'] {
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+}
+[data-typography='summary'] {
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (max-width: 990px) {
+  [data-typography='display'] {
+    font-size: 5.7vw;
+  }
+  [data-typography='lead'] {
+    font-size: 16px;
+  }
+  [data-typography='post'] {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  [data-typography='display'] {
+    font-size: clamp(33px, 10.45vw, 62px);
+  }
+  [data-typography='section'] {
+    font-size: 31px;
+  }
+  [data-typography='card'] {
+    font-size: 23px;
+  }
+  [data-typography='caption'] {
+    font-size: 13px;
+  }
+  [data-typography='summary'] {
+    font-size: 14px;
+  }
+  [data-typography='callout'] {
+    font-size: clamp(25px, 7vw, 40px);
+    text-wrap: balance;
+  }
+  [data-typography='community'] {
+    font-size: clamp(32px, 8.35vw, 48px);
+  }
+  [data-typography='video'] {
+    font-size: 16px;
+    letter-spacing: -0.025em;
+  }
+}

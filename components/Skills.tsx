@@ -8,6 +8,7 @@ import { localized } from '@/lib/locale';
 import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
+import { Typography } from './Typography';
 
 const SKILL_CATEGORIES = ['skills.workflow', 'skills.libraries', 'skills.practices'] as const;
 
@@ -84,11 +85,11 @@ export function Skills() {
       <div className='skill-panel'>
         <div className='content'>
           <div className='text'>
-            <h2>
+            <Typography as='h2' variant='callout'>
               {intl.formatMessage({ id: 'skills.title' })}
               <span>{intl.formatMessage({ id: 'skills.tagline' })}</span>
-            </h2>
-            <p>
+            </Typography>
+            <Typography as='p' variant='body'>
               {intl.formatMessage(
                 { id: 'skills.description' },
                 {
@@ -97,7 +98,7 @@ export function Skills() {
                   )
                 }
               )}
-            </p>
+            </Typography>
             <ol className='skill-list'>
               {SKILL_CATEGORIES.map((category, i) => (
                 <li key={category}>

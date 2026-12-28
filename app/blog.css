@@ -6,14 +6,14 @@
   font-size: clamp(50px, 5vw, 76px);
 }
 .journal-intro p {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   font-size: clamp(16px, 1.35vw, 19px);
   letter-spacing: -0.03em;
 }
 .journal .feed-link {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 14px;
   font-weight: 500;
   padding: 8px 14px;
@@ -46,14 +46,8 @@
 .highlight:hover .row {
   color: var(--ink);
 }
-.journal .highlight h2 {
-  font-size: clamp(24px, 2.3vw, 34px);
-  letter-spacing: -0.045em;
-  line-height: 1.18;
-}
 .journal .highlight p {
-  font-size: 16px;
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 .journal .archive {
   padding-block: 52px 24px;
@@ -67,7 +61,7 @@
   grid-template-columns: clamp(160px, 20%, 224px) minmax(0, 1fr) 20px;
   align-items: start;
   gap: clamp(20px, 2vw, 32px);
-  padding-block: 24px;
+  padding-block: var(--space-6);
   border-top: 1px solid var(--line);
 }
 .archive-post .post-cover {
@@ -80,7 +74,7 @@
 }
 .archive-info {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
   padding-top: 3px;
 }
 .archive-info :is(time, .clip-meta) {
@@ -88,15 +82,8 @@
   line-height: 20px;
   color: var(--muted);
 }
-.archive-info h3 {
-  font-size: clamp(20px, 1.65vw, 25px);
-  letter-spacing: -0.04em;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
 .archive-info p {
   max-width: 66ch;
-  font-size: 16px;
 }
 .archive-post > svg {
   align-self: center;
@@ -135,7 +122,7 @@
 .byline {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 14px;
   color: var(--muted);
 }
@@ -153,9 +140,7 @@
   font-size: clamp(34px, 4.2vw, 60px);
   line-height: 1.09;
   margin: 36px 0 18px;
-  text-wrap: balance;
   letter-spacing: -0.055em;
-  font-weight: 550;
 }
 .article-summary {
   font-size: clamp(18px, 1.6vw, 21px);
@@ -270,10 +255,6 @@
   .archive-info :is(time, .clip-meta) {
     font-size: 12px;
     line-height: 16px;
-  }
-  .archive-info h3 {
-    font-size: 16px;
-    letter-spacing: -0.025em;
   }
   .archive-info p {
     display: -webkit-box;

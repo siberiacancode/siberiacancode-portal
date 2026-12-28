@@ -4,6 +4,7 @@ import { codeToTokens } from 'shiki';
 import type { Locale } from '@/lib/locale';
 
 import { Icon } from '@/components/Icon';
+import { Typography } from '@/components/Typography';
 import { localized } from '@/lib/locale';
 
 import { Demo, Install } from './Demo';
@@ -160,12 +161,14 @@ export async function ProductPage({ locale }: { locale: Locale }) {
         <section className={styles.banner}>
           <Range />
           <div>
-            <h1>Apicraft</h1>
-            <p>
+            <Typography as='h1' variant='display'>
+              Apicraft
+            </Typography>
+            <Typography as='p' variant='lead'>
               {locale === 'ru'
                 ? 'Создавайте клиенты TypeScript, хуки и тестовые данные по схеме OpenAPI.'
                 : description}
-            </p>
+            </Typography>
             <div className='actions'>
               <Link className='btn primary' href={localized('/docs/apicraft/', locale)}>
                 {locale === 'ru' ? 'Начать' : 'Get started'} <Icon name='arrow' />

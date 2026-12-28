@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { Icon } from '@/components/Icon';
+import { Typography } from '@/components/Typography';
 import { localized } from '@/lib/locale';
 
 import styles from './page.module.css';
@@ -26,9 +27,9 @@ export function Demo({ operations }: { operations: Operation[] }) {
   return (
     <>
       <div className={styles.bar}>
-        <h2>
+        <Typography as='h2' variant='section'>
           OpenAPI <span>→</span> TypeScript
-        </h2>
+        </Typography>
         <div className={styles.routes}>
           {['Clients', 'Plugins'].map((group) => (
             <div

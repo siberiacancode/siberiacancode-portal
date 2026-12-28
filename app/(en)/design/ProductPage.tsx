@@ -5,6 +5,7 @@ import type { Locale } from '@/lib/locale';
 import { LanguageSwitch, ThemeToggle } from '@/components/Header';
 import { Icon } from '@/components/Icon';
 import { Landscape } from '@/components/Landscape';
+import { Typography } from '@/components/Typography';
 import { localized } from '@/lib/locale';
 
 import styles from './design.module.css';
@@ -90,6 +91,7 @@ function Formats() {
 }
 
 export function ProductPage({ locale }: { locale: Locale }) {
+  const documentation = locale === 'ru' ? 'Документация' : 'Documentation';
   return (
     <div className='site'>
       <header className={styles.header}>
@@ -100,8 +102,13 @@ export function ProductPage({ locale }: { locale: Locale }) {
           <Icon name='mount' /> <span>siberiacancode</span>
         </Link>
         <div aria-label='Design' className={styles.links} role='navigation'>
-          <Link className='btn primary' href={localized('/docs/design/', locale)}>
-            <Icon name='book' /> {locale === 'ru' ? 'Документация' : 'Documentation'}
+          <Link
+            aria-label={documentation}
+            className='btn primary'
+            href={localized('/docs/design/', locale)}
+          >
+            <Icon name='book' />
+            <span>{documentation}</span>
           </Link>
           <div>
             <LanguageSwitch />
@@ -125,19 +132,19 @@ export function ProductPage({ locale }: { locale: Locale }) {
                 <Icon name='design' />
                 <Cursor name={locale === 'ru' ? 'Вы' : 'You'} />
               </div>
-              <h1 className={styles.selection}>
+              <Typography as='h1' className={styles.selection} variant='display'>
                 <span aria-hidden='true' className={styles.layer}>
                   T
                 </span>
                 Design
                 <Cursor name={locale === 'ru' ? 'Агент' : 'Agent'} />
-              </h1>
+              </Typography>
             </div>
-            <p>
+            <Typography as='p' variant='lead'>
               {locale === 'ru'
                 ? 'Локальная Figma для вашего ИИ-агента.'
                 : 'A local Figma for your AI agent.'}
-            </p>
+            </Typography>
             <Formats />
             <Link className='btn primary' href={localized('/docs/design/#installation', locale)}>
               {locale === 'ru' ? 'Начать' : 'Get started'} <Icon name='arrow' />

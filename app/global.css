@@ -3,6 +3,7 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-twoslash/twoslash.css';
 @import './tokens.css';
+@import './typography.css';
 @import './site.css';
 @import './docs.css';
 @import './blog.css';

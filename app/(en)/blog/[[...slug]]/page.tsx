@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import { BlogIndex, blogMetadata } from '@/components/BlogIndex';
 import { Footer } from '@/components/Footer';
 import { InstallTab } from '@/components/InstallTab';
+import { Typography } from '@/components/Typography';
 import { blogSource, postInfo, posts } from '@/lib/blog';
 import { intl } from '@/lib/intl';
 import { pageMetadata } from '@/lib/metadata';
@@ -59,8 +60,12 @@ export default async function PostPage(props: PostProps) {
               <ArrowLeft />
               {intl.formatMessage({ id: 'blog.allPosts' })}
             </Link>
-            <h1>{title}</h1>
-            <p className='article-summary'>{description}</p>
+            <Typography as='h1' variant='display'>
+              {title}
+            </Typography>
+            <Typography as='p' className='article-summary' variant='lead'>
+              {description}
+            </Typography>
             <time className='article-meta' dateTime={date}>
               {dateLabel}
             </time>

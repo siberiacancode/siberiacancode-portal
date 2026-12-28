@@ -8,10 +8,13 @@ import { localized } from '@/lib/locale';
 import { getReactUseStats } from '@/lib/reactuse';
 
 import { Blog } from './Blog';
+import { CatalogCard } from './CatalogCard';
 import { Footer } from './Footer';
-import { Icon, Logo } from './Icon';
+import { Icon } from './Icon';
 import { Landscape } from './Landscape';
+import { SectionHeading } from './SectionHeading';
 import { Skills } from './Skills';
+import { Typography } from './Typography';
 import { Usage } from './Usage';
 
 function Hero({ locale = 'en' }: { locale?: Locale }) {
@@ -19,8 +22,12 @@ function Hero({ locale = 'en' }: { locale?: Locale }) {
   return (
     <section className='hero'>
       <div className='intro'>
-        <h1>{intl.formatMessage({ id: 'home.title' }, { br: <br /> })}</h1>
-        <p>{intl.formatMessage({ id: 'home.description' })}</p>
+        <Typography as='h1' variant='display'>
+          {intl.formatMessage({ id: 'home.title' }, { br: <br /> })}
+        </Typography>
+        <Typography as='p' variant='lead'>
+          {intl.formatMessage({ id: 'home.description' })}
+        </Typography>
         <div className='actions'>
           <a className='btn primary' href='#packages'>
             {intl.formatMessage({ id: 'home.browse' })}
@@ -42,35 +49,18 @@ async function Packages({ locale = 'en' }: { locale?: Locale }) {
   const stats = await getReactUseStats(AbortSignal.timeout(5000));
   return (
     <section className='block' id='packages'>
-      <div className='heading'>
-        <h2>{intl.formatMessage({ id: 'nav.packages' })}</h2>
-        <a className='more' href='https://github.com/orgs/siberiacancode/repositories'>
-          {intl.formatMessage({ id: 'home.repositories' })}
-          <Icon name='arrow' />
-        </a>
-      </div>
+      <SectionHeading
+        action={{
+          href: 'https://github.com/orgs/siberiacancode/repositories',
+          label: intl.formatMessage({ id: 'home.repositories' })
+        }}
+        title={intl.formatMessage({ id: 'nav.packages' })}
+      />
       <div className='bento'>
         {PACKAGES.map((item) => (
-          <Link
-            key={item.id}
-            className='card'
-            href={localized('landing' in item ? item.landing : item.href, locale)}
-          >
-            <Logo name={item.logo} />
+          <CatalogCard key={item.id} item={item} locale={locale}>
             {item.id === 'reactuse' && <Usage initial={stats} />}
-            <div>
-              <h3>{item.name}</h3>
-              <p>{intl.formatMessage({ id: item.summaryId })}</p>
-            </div>
-            <img
-              alt=''
-              className='wire'
-              height='600'
-              loading='lazy'
-              src={`/${item.id}.webp`}
-              width='600'
-            />
-          </Link>
+          </CatalogCard>
         ))}
       </div>
     </section>
@@ -81,19 +71,10 @@ function Products({ locale = 'en' }: { locale?: Locale }) {
   const intl = getIntl(locale);
   return (
     <section className='block' id='products'>
-      <div className='heading'>
-        <h2>{intl.formatMessage({ id: 'nav.products' })}</h2>
-      </div>
+      <SectionHeading title={intl.formatMessage({ id: 'nav.products' })} />
       <div className='products'>
         {PRODUCTS.map((item) => (
-          <a key={item.href} className='card' href={localized(item.href, locale)}>
-            <Icon className='out' name='arrow' />
-            <Logo name={item.logo} />
-            <div>
-              <h3>{item.name}</h3>
-              <p>{intl.formatMessage({ id: item.summaryId })}</p>
-            </div>
-          </a>
+          <CatalogCard key={item.href} item={item} locale={locale} />
         ))}
       </div>
     </section>
@@ -105,8 +86,12 @@ function Sponsorship({ locale = 'en' }: { locale?: Locale }) {
   return (
     <section id='sponsors'>
       <div>
-        <h2>{intl.formatMessage({ id: 'home.support' })}</h2>
-        <p>{intl.formatMessage({ id: 'home.sponsorship' })}</p>
+        <Typography as='h2' variant='section'>
+          {intl.formatMessage({ id: 'home.support' })}
+        </Typography>
+        <Typography as='p' variant='lead'>
+          {intl.formatMessage({ id: 'home.sponsorship' })}
+        </Typography>
         <a className='btn' href='https://boosty.to/siberiacancode'>
           <Icon name='boosty' />
           {intl.formatMessage({ id: 'home.boosty' })}

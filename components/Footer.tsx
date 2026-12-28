@@ -6,12 +6,18 @@ import { PACKAGES } from '@/lib/catalog';
 import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 
+import { Typography } from './Typography';
+
+const year = new Date().getFullYear();
+
 export function Footer({ locale = 'en' }: { locale?: Locale }) {
   const intl = getIntl(locale);
   return (
     <footer>
       <div className='join'>
-        <h2>{intl.formatMessage({ id: 'footer.join' })}</h2>
+        <Typography as='h2' variant='community'>
+          {intl.formatMessage({ id: 'footer.join' })}
+        </Typography>
         <div className='actions'>
           <a className='btn primary' href='https://t.me/siberiacancode'>
             Telegram
@@ -29,10 +35,12 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           <a className='license' href='https://github.com/siberiacancode/core/blob/main/LICENSE'>
             {intl.formatMessage({ id: 'footer.license' })}
           </a>
-          <span>© {new Date().getFullYear()} siberiacancode</span>
+          <span>© {year} siberiacancode</span>
         </div>
         <div className='footer-list'>
-          <h2>{intl.formatMessage({ id: 'nav.packages' })}</h2>
+          <Typography as='h2' variant='caption'>
+            {intl.formatMessage({ id: 'nav.packages' })}
+          </Typography>
           {PACKAGES.map((item) => (
             <Link key={item.id} href={localized(item.href, locale)}>
               {item.id}
@@ -40,7 +48,9 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           ))}
         </div>
         <div className='footer-list'>
-          <h2>{intl.formatMessage({ id: 'footer.resources' })}</h2>
+          <Typography as='h2' variant='caption'>
+            {intl.formatMessage({ id: 'footer.resources' })}
+          </Typography>
           <Link href={localized('/docs/', locale)}>
             {intl.formatMessage({ id: 'nav.documentation' })}
           </Link>
@@ -54,7 +64,9 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           </a>
         </div>
         <div className='footer-list'>
-          <h2>{intl.formatMessage({ id: 'footer.contact' })}</h2>
+          <Typography as='h2' variant='caption'>
+            {intl.formatMessage({ id: 'footer.contact' })}
+          </Typography>
           <a href='https://github.com/siberiacancode'>GitHub</a>
           <a href='https://t.me/siberiacancode'>Telegram</a>
           <a href='mailto:siberiacancode@gmail.com'>{intl.formatMessage({ id: 'footer.email' })}</a>

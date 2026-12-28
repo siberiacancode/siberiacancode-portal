@@ -9,6 +9,7 @@ import { SITE_NAME } from '@/lib/site';
 
 import { Blog } from './Blog';
 import { Footer } from './Footer';
+import { Typography } from './Typography';
 
 export function blogMetadata(locale: Locale = 'en') {
   const { title, description } = blogInfo(locale);
@@ -36,13 +37,17 @@ export function BlogIndex({ locale = 'en' }: { locale?: Locale }) {
         <main id='main'>
           <section className='journal-intro'>
             <div className='row'>
-              <h1>{title}</h1>
+              <Typography as='h1' variant='display'>
+                {title}
+              </Typography>
               <a className='feed-link' href={localized('/blog/rss.xml', locale)}>
                 <Rss aria-hidden='true' />
                 RSS
               </a>
             </div>
-            <p>{description}</p>
+            <Typography as='p' variant='lead'>
+              {description}
+            </Typography>
           </section>
           <Blog archive />
         </main>

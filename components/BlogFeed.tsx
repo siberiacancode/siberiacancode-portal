@@ -9,6 +9,8 @@ import { localized } from '@/lib/locale';
 import videos from '@/lib/videos.json';
 
 import { Icon, Logo } from './Icon';
+import { SectionHeading } from './SectionHeading';
+import { Typography } from './Typography';
 
 type Article = ReturnType<typeof postInfo>;
 const clips = videos.map((video) => ({
@@ -41,7 +43,6 @@ function Meta({ item, showSource = false }: { item: Item; showSource?: boolean }
 
 function Cards({ items, compact = false }: { items: Item[]; compact?: boolean }) {
   const intl = useIntl();
-  const Title = compact ? 'div' : 'h3';
   return (
     <div className='posts'>
       {items.map((item) => (
@@ -53,12 +54,57 @@ function Cards({ items, compact = false }: { items: Item[]; compact?: boolean })
         >
           <Cover item={item} />
           <div className='post-info'>
-            <Title className='post-title'>{item.title}</Title>
+            <Typography as={compact ? 'div' : 'h3'} className='post-title' variant='post'>
+              {item.title}
+            </Typography>
             <Meta item={item} showSource={compact} />
           </div>
         </a>
       ))}
     </div>
+  );
+}
+
+function FeedCard({ item, featured = false }: { item: Item; featured?: boolean }) {
+  const { locale } = useIntl();
+  const content = (
+    <>
+      <Typography as={featured ? 'h2' : 'h3'} variant={featured ? 'featured' : 'video'}>
+        {item.title}
+      </Typography>
+      {item.description && (
+        <Typography as='p' variant='body'>
+          {item.description}
+        </Typography>
+      )}
+    </>
+  );
+
+  return (
+    <Link
+      className={featured ? 'highlight post' : 'archive-post'}
+      href={localized(item.href, locale)}
+      hrefLang={'id' in item ? 'ru' : 'en'}
+    >
+      <Cover item={item} />
+      {featured ? (
+        <>
+          <div className='row'>
+            <Meta item={item} />
+            <Icon name='arrow' />
+          </div>
+          {content}
+        </>
+      ) : (
+        <>
+          <div className='archive-info'>
+            <Meta item={item} />
+            {content}
+          </div>
+          <Icon name='arrow' />
+        </>
+      )}
+    </Link>
   );
 }
 
@@ -79,13 +125,13 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
   if (!compact && !archive) {
     return (
       <>
-        <div className='heading'>
-          <h2>{intl.formatMessage({ id: 'nav.blog' })}</h2>
-          <a className='more' href={localized('/blog/', intl.locale)}>
-            {intl.formatMessage({ id: 'blog.view' })}
-            <Icon name='arrow' />
-          </a>
-        </div>
+        <SectionHeading
+          action={{
+            href: localized('/blog/', intl.locale),
+            label: intl.formatMessage({ id: 'blog.view' })
+          }}
+          title={intl.formatMessage({ id: 'nav.blog' })}
+        />
         {articles.length > 0 && <Cards items={articles} />}
         <Cards items={clips.slice(0, 3)} />
       </>
@@ -143,43 +189,17 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
         <>
           <section aria-label='Featured' className='highlights'>
             {items.slice(0, 2).map((item) => (
-              <Link
-                key={item.href}
-                className='highlight post'
-                href={localized(item.href, intl.locale)}
-                hrefLang={'id' in item ? 'ru' : 'en'}
-              >
-                <Cover item={item} />
-                <div className='row'>
-                  <Meta item={item} />
-                  <Icon name='arrow' />
-                </div>
-                <h2>{item.title}</h2>
-                {item.description && <p>{item.description}</p>}
-              </Link>
+              <FeedCard featured key={item.href} item={item} />
             ))}
           </section>
           <section className='archive'>
-            <h2>
+            <Typography as='h2' variant='section'>
               {hasArticles
                 ? intl.formatMessage({ id: 'blog.more' })
                 : intl.formatMessage({ id: 'blog.moreVideos' })}
-            </h2>
+            </Typography>
             {items.slice(2).map((item) => (
-              <Link
-                key={item.href}
-                className='archive-post'
-                href={localized(item.href, intl.locale)}
-                hrefLang={'id' in item ? 'ru' : 'en'}
-              >
-                <Cover item={item} />
-                <div className='archive-info'>
-                  <Meta item={item} />
-                  <h3>{item.title}</h3>
-                  {item.description && <p>{item.description}</p>}
-                </div>
-                <Icon name='arrow' />
-              </Link>
+              <FeedCard key={item.href} item={item} />
             ))}
           </section>
         </>
