@@ -1,0 +1,85 @@
+---
+title: "v3"
+description: "Google reCAPTCHA v3 оценивает каждый запрос по действиям пользователя на сайте без дополнительных заданий. Используйте оценку, чтобы выбрать дальнейшее действие."
+---
+
+import { ReactDemo } from '@/components/recaptcha/ReactDemo';
+
+## Демо [#demo]
+
+<ReactDemo type='v3' />
+
+## Настройка провайдера [#provider-setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+export const App = () => (
+  // [!code word:"v3"]
+  <GoogleReCaptchaProvider type='v3' siteKey='your_site_key'>
+    ...
+  </GoogleReCaptchaProvider>
+);
+```
+
+## Использование [#usage]
+
+[Google ReCaptcha v3](https://developers.google.com/recaptcha/docs/v3) оценивает каждый запрос по действиям пользователя на сайте без дополнительных заданий. Используйте оценку, чтобы выбрать дальнейшее действие.
+
+```tsx twoslash
+import React from 'react';
+import { useGoogleReCaptcha } from '@google-recaptcha/react';
+
+const App = () => {
+  const googleReCaptcha = useGoogleReCaptcha();
+
+  const onVerify = async () => {
+    if (!googleReCaptcha.executeV3) {
+      console.log('Execute recaptcha not available');
+      return;
+    }
+
+    // [!code word:executeV3]
+    const token = await googleReCaptcha.executeV3('action');
+  };
+
+  return <button onClick={onVerify}>verify</button>;
+};
+```
+
+## Режим Enterprise [#enterprise-mode]
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+```tsx
+// [!code word:isEnterprise]
+<GoogleReCaptchaProvider type='v3' siteKey='your_enterprise_site_key' isEnterprise>
+  <App />
+</GoogleReCaptchaProvider>
+```
+
+После включения корпоративного режима вы можете использовать функцию `executeV3`, чтобы установить некоторые действия для лучшей оценки риска.
+
+```tsx twoslash
+import React from 'react';
+import { useGoogleReCaptcha } from '@google-recaptcha/react';
+
+const App = () => {
+  const googleReCaptcha = useGoogleReCaptcha();
+
+  const onVerify = async () => {
+    if (!googleReCaptcha.executeV3) {
+      console.log('Execute recaptcha not available');
+      return;
+    }
+
+    // [!code word:"action"]
+    const token = await googleReCaptcha.executeV3('action');
+  };
+
+  return <button onClick={onVerify}>verify</button>;
+};
+```

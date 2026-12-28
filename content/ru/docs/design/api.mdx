@@ -1,0 +1,65 @@
+---
+title: "API TypeScript"
+description: "Проверка данных Figma, просмотр страниц и генерация кода в скрипте."
+---
+
+## Генерировать код из слоя [#generate-code-from-a-layer]
+
+Используйте те же файлы проекта для создания компонента React в Node.js.
+
+```typescript
+import { createDesignProject, generateCode, validateDesign } from '@siberiacancode/design';
+import { readFile, writeFile } from 'node:fs/promises';
+
+const document = JSON.parse(await readFile('design/document.json', 'utf8'));
+const result = validateDesign(document);
+
+if (!result.valid) throw new Error(JSON.stringify(result.issues));
+
+const project = createDesignProject(result.file, result.meta);
+const page = project.pageScene('0:1');
+const layer = page.byId.get('1:6');
+
+if (!layer) throw new Error('Layer not found');
+
+const { files } = await generateCode(layer, { framework: 'react', styles: 'modules' });
+
+for (const [name, content] of Object.entries(files)) {
+  await writeFile(name, content, { flag: 'wx' });
+}
+```
+
+Передайте разобранные переменные и заливки изображениями через `validateDesign(document, variables, images)`. Для отсутствующих переменных используйте `undefined`.
+
+Замените ID из примера значениями из `project.pages` и `page.byId`. Запустите скрипт в новом каталоге или выберите свободные пути вывода. Если проект содержит изображения, сохраните полученные `assets` на диск или используйте [Экспорт CLI](/ru/docs/design/cli/).
+
+## Проверить проект [#inspect-a-project]
+
+| Функция                                        | Результат                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| `validateDesign(document, variables?, images?)` | `valid` и `issues`, плюс `file` и `meta` на успех           |
+| `createDesignProject(file, meta)`               | Проект со страницами, индексом компонентов и конструктором страниц    |
+| `project.pageScene(pageId, modes?)`             | Разрешенная сцена с корнями, границами, предупреждениями и картой `byId`      |
+| `generateCode(layer, options)`                  | Обещание с исходными файлами, активами изображений, кодом и предварительным просмотром HTML |
+
+Чтобы переопределить режимы переменных, передайте соответствие ID коллекций и режимов вторым аргументом `pageScene`.
+
+## Варианты генерации кода [#code-generation-options]
+
+Если у вас уже есть узел сцены, импортируйте `generateCode`, `generateSource` и `CodeOptions` из `@siberiacancode/design/codegen`. Для синхронной генерации кода используйте `generateSource`. Для предпросмотра со скомпилированными утилитами Tailwind используйте `generateCode`.
+
+```typescript
+import type { CodeOptions } from '@siberiacancode/design/codegen';
+
+const options: CodeOptions = {
+  framework: 'html',
+  styles: 'css',
+  layout: 'adaptive'
+};
+```
+
+Для HTML `styles` принимает `css` или `tailwind`. Для React и Vue используйте `modules` или `tailwind`. Закладка по умолчанию до `exact`.
+
+## Интеграция Vite [#vite-integration]
+
+Точка входа `@siberiacancode/design/vite` экспортирует `design(directory?, filename?, fonts?)`. Плагин предоставляет локальный JSON-эндпоинт, отслеживание файлов и модуль `virtual:designs` для собственного просмотрщика. Используйте его только на доверенном локальном сервере разработки, поскольку эндпоинт позволяет записывать комментарии. Для добавления готового просмотрщика используйте [React](/ru/docs/design/react/).

@@ -1,0 +1,23 @@
+{
+  "title": "Apicraft",
+  "pages": [
+    "---Начало работы---",
+    "index",
+    "cli",
+    "---Генерация---",
+    "configuration",
+    "naming",
+    "structure",
+    "parser",
+    "---Использование---",
+    "clients",
+    "plugins",
+    "requests",
+    "forms",
+    "responses",
+    "client-instances",
+    "custom-types",
+    "---Справочник---",
+    "types"
+  ]
+}

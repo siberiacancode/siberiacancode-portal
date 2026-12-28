@@ -1,0 +1,25 @@
+---
+title: "Обёртка запроса"
+description: "Оберните запрос в типизированную функцию с возможностью передать настройки конкретного вызова."
+---
+
+## Типизированные параметры [#typed-parameters]
+
+Определите параметры строки запроса один раз. Остальные настройки передавайте отдельно, чтобы вызывающий код мог задавать заголовки или отменять запрос.
+
+```typescript
+import fetches, { type FetchesRequestOptions } from '@siberiacancode/fetches';
+
+interface GetUsersParams {
+  limit: number;
+  page: number;
+}
+
+type User = { id: number; name: string };
+
+const getUsers = (params: GetUsersParams, config?: FetchesRequestOptions) =>
+  fetches.get<User[]>('/users', {
+    ...config,
+    query: { ...config?.query, ...params }
+  });
+```

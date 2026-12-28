@@ -1,0 +1,48 @@
+---
+title: "useGoogleReCaptchaProvider"
+description: "Composable для управления состоянием провайдера Google reCAPTCHA во Vue."
+---
+
+```ts
+const googleReCaptcha = useGoogleReCaptchaProvider({
+  type
+  siteKey
+  language
+  scriptProps
+  isEnterprise
+  host
+  theme
+  explicit
+  onLoad
+  onError
+});
+```
+
+## Параметры [#parameters]
+
+| Параметр      | Тип                                           | Обязательно | По умолчанию | Описание                                    |
+| -------------- | ---------------------------------------------- | -------- | ------- | ---------------------------------------------- |
+| `type`         | `'v2-checkbox' \| 'v2-invisible' \| 'v3'`      | Да      | -       | Тип reCAPTCHA для использования                   |
+| `siteKey`      | `string`                                       | Да      | -       | Ключ сайта Google reCAPTCHA                 |
+| `language`     | `string`                                       | -        | -       | Языковой код для виджета reCAPTCHA         |
+| `scriptProps`  | `GoogleReCaptcha.Script`                       | -        | -       | Дополнительные свойства для скрипта reCAPTCHA |
+| `isEnterprise` | `boolean`                                      | -        | `false` | Включить reCAPTCHA Enterprise            |
+| `host`         | `string`                                       | -        | -       | Пользовательский хост для скрипта reCAPTCHA           |
+| `theme`        | `'light' \| 'dark'`                            | -        | `light` | Тема виджета reCAPTCHA                  |
+| `explicit`     | `boolean \| ExplicitOptions`                   | -        | -       | Использование явного рендеринга              |
+| `onLoad`       | `(instance: GoogleReCaptcha.Instance) => void` | -        | -       | Обратная связь при загрузке reCAPTCHA              |
+| `onError`      | `() => void`                                   | -        | -       | Колбэк при событии, когда возникает ошибка                  |
+
+## Возвращаемое значение [#return-value]
+
+| Свойство             | Тип                                                                                                       | Описание                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `instance`           | `GoogleReCaptcha.Instance \| undefined`                                                                    | Экземпляр reCAPTCHA.                                                                        |
+| `isLoading`          | `boolean`                                                                                                  | Сценарий reCAPTCHA все еще загружается.                                                 |
+| `language`           | `string \| undefined`                                                                                      | Языковой код, используемый для reCAPTCHA.                                                          |
+| `siteKey`            | `string`                                                                                                   | Ключ сайта, используемый для reCAPTCHA.                                                               |
+| `executeV3`          | `(action: string) => Promise<string>`                                                                      | Выполняет проверку reCAPTCHA v3. Возвращает обещание, которое решается на токен проверки. |
+| `executeV2Invisible` | `(optWidgetId?: string) => Promise<void>`                                                                  | Исполняет невидимую проверку reCAPTCHA v2.                                                  |
+| `reset`              | `(optWidgetId?: string) => void`                                                                           | Сброс виджета reCAPTCHA.                                                                   |
+| `getResponse`        | `(optWidgetId?: string) => string`                                                                         | Получает текущий токен ответа reCAPTCHA.                                                     |
+| `render`             | `(container: string \| HTMLElement, parameters?: GoogleReCaptcha.Parameters, inherit?: boolean) => number` | Скриншоты из reCAPTCHA widget.                                                                  |

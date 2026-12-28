@@ -1,0 +1,28 @@
+---
+title: "injectGoogleReCaptchaScript"
+description: "Добавляет скрипт Google reCAPTCHA в документ."
+---
+
+```ts
+injectGoogleReCaptchaScript({
+  badge,
+  hl,
+  host,
+  isEnterprise,
+  render,
+  onload
+});
+```
+
+### Параметры [#parameters]
+
+Функция принимает объект конфигурации со следующими свойствами:
+
+| Имя           | Тип                                        | Обязательно | по умолчанию        | Описание                  |
+| -------------- | ------------------------------------------- | -------- | -------------- | ---------------------------- |
+| `badge`        | `'bottomright' \| 'bottomleft' \| 'inline'` | Да      | -              | Положение значка               |
+| `hl`           | `string`                                    | Нет       | -              | Языковой код                |
+| `host`         | `'google.com' \| 'recaptcha.net'`           | Нет       | `'google.com'` | Хост скрипта                  |
+| `isEnterprise` | `boolean`                                   | Нет       | `false`        | Используйте корпоративную версию       |
+| `render`       | `string`                                    | Да      | -              | Режим рендеринга для reCAPTCHA |
+| `onload`       | `() => void`                                | Да      | -              | Колбэк при событии, когда скрипт загружается   |

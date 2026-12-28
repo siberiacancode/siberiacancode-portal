@@ -295,16 +295,16 @@ const textLayer = ({ characters, style, color, box, role }, offsetX, offsetY) =>
   fills: [{ type: 'SOLID', color }]
 });
 
-async function ogFrame(page, path) {
-  const box = { x: 0, y: -750, width: 1200, height: 630 };
-  const name = `OG · ${path}`;
+async function ogFrame(page, path, ru = false) {
+  const box = { x: ru ? 1320 : 0, y: -750, width: 1200, height: 630 };
+  const name = `OG · ${ru ? '/ru' : ''}${path}`;
   if (path === '/design/' || path === '/apicraft/') {
     await page.setViewportSize({ width: box.width, height: box.height });
     await page.evaluate(async () => {
       document.documentElement.dataset.og = '';
       await document.fonts.ready;
     });
-    await page.screenshot({ path: `public${path.slice(0, -1)}-preview.png` });
+    await page.screenshot({ path: `public${path.slice(0, -1)}${ru ? '-ru' : ''}-preview.png` });
     const data = await page.evaluate(measure);
     await page.addStyleTag({
       content: 'body *:not(svg *){-webkit-text-fill-color:transparent!important}'
@@ -511,6 +511,11 @@ try {
     await capture(page, 'light', 1440, 0, 'Hover');
     await capture(page, 'dark', 1440, 0, 'Hover');
     board.children.push(await ogFrame(page, path));
+    const localized = await page.goto(new URL(`/ru${path}`, origin).href);
+    if (!localized.ok()) throw new Error(`Missing Russian preview for ${path}`);
+    await page.waitForSelector('h1');
+    await page.waitForLoadState('networkidle');
+    board.children.push(await ogFrame(page, path, true));
     await page.close();
     process.stdout.write(`${name}: ${board.children.length} frames\n`);
   }

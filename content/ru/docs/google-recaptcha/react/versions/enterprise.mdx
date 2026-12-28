@@ -1,0 +1,66 @@
+---
+title: "Enterprise"
+description: "Режим Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса."
+---
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+## Настройка провайдера [#provider-setup]
+
+Чтобы использовать функции Enterprise, необходимо включить флаг `isEnterprise` в провайдере:
+
+```tsx
+import React from 'react';
+import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+export const App = () => (
+  // [!code word:isEnterprise]
+  <GoogleReCaptchaProvider type='v3 | v2-checkbox' siteKey='your_enterprise_site_key' isEnterprise>
+    ...
+  </GoogleReCaptchaProvider>
+);
+```
+
+## Использование [#usage]
+
+### V3 Enterprise
+
+Корпоративный режим улучшает v3 reCAPTCHA с дополнительными возможностями оценки рисков и детальной аналитикой.
+
+```tsx twoslash
+import React from 'react';
+import { useGoogleReCaptcha } from '@google-recaptcha/react';
+
+const App = () => {
+  const googleReCaptcha = useGoogleReCaptcha();
+
+  const onVerify = async () => {
+    if (!googleReCaptcha.executeV3) {
+      console.log('Execute recaptcha not available');
+      return;
+    }
+
+    // [!code word:"action"]
+    const token = await googleReCaptcha.executeV3('action');
+  };
+
+  return <button onClick={onVerify}>verify</button>;
+};
+```
+
+### V2 Checkbox Enterprise
+
+Корпоративный режим v2 Checkbox обеспечивает повышенную безопасность и аналитику:
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaCheckbox } from '@google-recaptcha/react';
+
+const App = () => (
+  <GoogleReCaptchaCheckbox
+    // [!code word:"some action"]
+    action='some action'
+    onChange={(token) => console.log(token)}
+  />
+);
+```

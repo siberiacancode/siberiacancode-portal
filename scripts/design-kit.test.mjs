@@ -12,6 +12,12 @@ function child(frame, name) {
 for (const page of document.children.filter((page) =>
   ['Apicraft', 'Blog', 'Design', 'Documentation', 'Home'].includes(page.name)
 )) {
+  it(`keeps the English layouts and both OG languages on ${page.name}`, () => {
+    const previews = page.children.filter((layer) => layer.name.startsWith('OG'));
+    expect(previews).toHaveLength(2);
+    expect(previews[1].name).toBe(previews[0].name.replace('OG · /', 'OG · /ru/'));
+    expect(page.children).toHaveLength(6);
+  });
   for (const screen of page.children.filter((layer) => !layer.name.startsWith('OG'))) {
     it(`groups ${page.name} · ${screen.name} by page region`, () => {
       expect(screen.children.every((layer) => layer.type === 'FRAME')).toBe(true);

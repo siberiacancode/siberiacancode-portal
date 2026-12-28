@@ -1,0 +1,113 @@
+---
+title: "fetches"
+description: "Генерация типизированных запросов с fetches."
+---
+
+## Использование [#usage]
+
+Сохраните это как `apicraft.config.ts` рядом с [api.yaml](/ru/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'fetches' }
+]);
+```
+
+Запустите `npx apicraft generate`. Затем вызовите `GET /users/alice` из приложения.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({
+  path: { username: 'alice' },
+  config: { context: { source: 'profile' } }
+});
+
+console.log(response.options.context?.source); // profile
+console.log(response.data);   // { name: 'Alice' }
+```
+
+## Параметры [#parameters]
+
+| Аргумент | Как это использует fetches |
+| --- | --- |
+| `path` | Заменяет параметры URL. Эта конечная точка требует `username`. |
+| `query` | Добавляет параметры поиска в URL. |
+| `headers` | Отправляет заголовки, заявленные операцией. |
+| `body` | Передаёт тело запроса. |
+| `config` | Необязательный `FetchesRequestOptions`, применяется последним. Например, `{ context: { source: 'profile' } }`. |
+
+От операции зависит, какие [поля запроса](/ru/docs/apicraft/requests/) доступны. [nameBy](/ru/docs/apicraft/naming/) задаёт имя функции, а [groupBy](/ru/docs/apicraft/structure/) — путь импорта или класс.
+
+## Держите запрос метаданных локальным [#keep-request-metadata-local]
+
+Передавайте данные для сервера через `query`. Для локальной информации, например названия экрана, с которого отправлен запрос, используйте `config.context`.
+
+```text
+instance.call('GET', '/users/alice', options)
+├─ HTTP request  → GET /users/alice
+└─ Response
+   ├─ data            → { name: 'Alice' }
+   ├─ options.context → { source: 'profile' }
+   └─ headers         → Headers
+```
+
+При записи fetches получает `body`, `query` и `headers` под теми же именами. Перед вызовом клиента Apicraft обрабатывает [сериализация формы](/ru/docs/apicraft/forms/).
+
+## Парсировать результат [#parse-the-result]
+
+Задайте `config.parse` для отдельного запроса или `parse` для общего клиента ([общий экземпляр](#custom-runtime-instance)). Доступные форматы см. в разделе [fetches response parsing (ответный анализ)](/ru/docs/fetches/response-parse/). Если разбор меняет структуру тела, обновите [Тип ответа](/ru/docs/apicraft/custom-types/).
+
+## Собственный экземпляр клиента [#custom-runtime-instance]
+
+Добавьте именованный экспорт `instance` в `src/http.ts` вне каталога генерации.
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+export const instance = fetches.create({
+  baseURL: 'https://example.org/api',
+  headers: { 'X-Tenant': 'north' }
+});
+```
+
+В `apicraft.config.ts` замените `instance: 'fetches'` на настройку ниже и повторите генерацию.
+
+```ts
+instance: { name: 'fetches', runtimeInstancePath: './src/http.ts' }
+```
+
+Теперь функция вызывает `instance.call()` у вашего клиента. Тот же запрос отправляется на `https://example.org/api/users/alice`.
+
+## Типы Runtime [#runtime-types]
+
+Чтобы получить ID запроса вместе с `response.data`, добавьте перехватчик и его тип в `src/http.ts`.
+
+```ts
+instance.interceptors.response.use(response =>
+  Object.assign(response, { requestId: response.headers.get('x-request-id') })
+);
+
+export type ApicraftApiResponse<Response> = Response & {
+  requestId: string | null;
+};
+```
+
+Повторите генерацию клиента. Теперь TypeScript учитывает новую структуру.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+console.log(response.requestId); // 'req-42' if the server sent x-request-id: req-42
+```
+
+| Экспорт из `src/http.ts` | Описание |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Успешный `response.data` по статусу |
+| `ApicraftApiError<Body, Status>` | Тело HTTP-ошибки в `error.response.data` |
+| `ApicraftApiResponse<Response>` | Весь ответ на запрос, включая пользовательские метаданные |
+
+Экспортируйте только те [переопределения](/ru/docs/apicraft/custom-types/), которые реализованы в коде. Сами по себе псевдонимы типов не меняют данные HTTP. Исходные сигнатуры приведены в разделе [Типы клиентов](/ru/docs/apicraft/types/#client-types).

@@ -1,0 +1,83 @@
+---
+title: "Формы и загрузка файлов"
+description: "Отправляйте файлы multipart и поля в кодировке URL в типизированном теле запроса."
+---
+
+Для axios, fetches и ofetch Apicraft выбирает сериализатор по медиатипу запроса в OpenAPI. Передавайте обычные объекты в `body`. Для JSON тело запроса остаётся прежним.
+
+## Загрузить файл [#upload-a-file]
+
+Добавьте эту запись под `paths` в [Спецификация пользователей](/ru/docs/apicraft/) и регенерируйте.
+
+```yaml
+  /avatar:
+    post:
+      operationId: uploadAvatar
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '204': { description: Uploaded }
+```
+
+```ts
+import { uploadAvatar } from './generated/api';
+
+export async function upload(file: File) {
+  await uploadAvatar({ body: { file } });
+}
+```
+
+Сгенерированная функция вызывает `toFormData`. В двоичное поле можно передать `Blob` или `File`. Позвольте клиенту задать разделитель частей multipart.
+
+## URL-кодированные поля [#url-encoded-fields]
+
+Добавить вторую операцию под `paths`.
+
+```yaml
+  /search:
+    post:
+      operationId: searchUsers
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [term]
+              properties:
+                term: { type: string }
+                tags: { type: array, items: { type: string } }
+      responses:
+        '204': { description: Search accepted }
+```
+
+```ts
+import { searchUsers } from './generated/api';
+
+await searchUsers({ body: { term: 'Alice Smith', tags: ['staff', 'admin'] } });
+```
+
+Генератор вызывает `toURLSearchParams`. Это производит `term=Alice+Smith&tags=staff&tags=admin`.
+
+## Правила сериализации [#serialization-rules]
+
+Обе функции экспортируются из `@siberiacancode/apicraft` и обрабатывают поля по одним правилам.
+
+| Ввод | Результат |
+| --- | --- |
+| `null`, `undefined` | Пропускается |
+| `false`, `0`, пустая строка | Сохраняются как строки |
+| `Date` | Временная метка ISO |
+| `{ user: { name: 'Ada' } }` | `user[name]` |
+| `{ ids: [1, 2] }` | Два поля `ids` |
+| `{ users: [{ id: 1 }] }` | `users[0][id]` |
+| `Blob` или `File` | Двоичное поле multipart. При URL-кодировании возникает `TypeError`. |
+
+Циклические ссылки и неподдерживаемые типы полей вызывают `TypeError`. Если сервер ожидает другой формат вложенных ключей, проверьте результат сериализации перед отправкой.

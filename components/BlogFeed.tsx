@@ -5,6 +5,7 @@ import { useIntl } from 'react-intl';
 
 import type { postInfo } from '@/lib/blog';
 
+import { localized } from '@/lib/locale';
 import videos from '@/lib/videos.json';
 
 import { Icon, Logo } from './Icon';
@@ -39,11 +40,17 @@ function Meta({ item, showSource = false }: { item: Item; showSource?: boolean }
 }
 
 function Cards({ items, compact = false }: { items: Item[]; compact?: boolean }) {
+  const intl = useIntl();
   const Title = compact ? 'div' : 'h3';
   return (
     <div className='posts'>
       {items.map((item) => (
-        <a key={item.href} className='post' href={item.href} hrefLang={'id' in item ? 'ru' : 'en'}>
+        <a
+          key={item.href}
+          className='post'
+          href={localized(item.href, intl.locale)}
+          hrefLang={'id' in item ? 'ru' : 'en'}
+        >
           <Cover item={item} />
           <div className='post-info'>
             <Title className='post-title'>{item.title}</Title>
@@ -74,7 +81,7 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
       <>
         <div className='heading'>
           <h2>{intl.formatMessage({ id: 'nav.blog' })}</h2>
-          <a className='more' href='/blog/'>
+          <a className='more' href={localized('/blog/', intl.locale)}>
             {intl.formatMessage({ id: 'blog.view' })}
             <Icon name='arrow' />
           </a>
@@ -119,8 +126,12 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
           )}
           {(!archive || channel) && (
             <a
+              href={
+                channel
+                  ? 'https://www.youtube.com/@siberiacancode/videos'
+                  : localized('/blog/', intl.locale)
+              }
               className='more'
-              href={channel ? 'https://www.youtube.com/@siberiacancode/videos' : '/blog/'}
             >
               {channel ? 'YouTube' : intl.formatMessage({ id: 'blog.view' })}
               <Icon name='arrow' />
@@ -135,7 +146,7 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
               <Link
                 key={item.href}
                 className='highlight post'
-                href={item.href}
+                href={localized(item.href, intl.locale)}
                 hrefLang={'id' in item ? 'ru' : 'en'}
               >
                 <Cover item={item} />
@@ -158,7 +169,7 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
               <Link
                 key={item.href}
                 className='archive-post'
-                href={item.href}
+                href={localized(item.href, intl.locale)}
                 hrefLang={'id' in item ? 'ru' : 'en'}
               >
                 <Cover item={item} />

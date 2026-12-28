@@ -1,0 +1,21 @@
+---
+title: "Fetches"
+description: "Легкий и гибкий HTTP-клиент для выполнения запросов API."
+---
+
+## Установка [#installation]
+
+```package-install
+npm install @siberiacancode/fetches
+```
+
+## Использование [#usage]
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+type User = { id: number; name: string };
+const response = await fetches.get<User[]>('/users');
+```
+
+Результат разбора находится в `response.data`. Метаданные HTTP доступны в `response.status` и `response.headers`.

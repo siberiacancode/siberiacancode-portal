@@ -1,0 +1,28 @@
+---
+title: "Установка"
+description: "Установите и настройте Google reCAPTCHA для React."
+---
+
+Пакет для React содержит хуки, компоненты и провайдеры для всех версий reCAPTCHA, включая [v3](/ru/docs/google-recaptcha/react/versions/v3/), [v2-invisible](/ru/docs/google-recaptcha/react/versions/v2-invisible/) и [v2-checkbox](/ru/docs/google-recaptcha/react/versions/v2-checkbox/).
+
+## Установка [#installation]
+
+Установите пакет React с помощью предпочтительного диспетчера пакетов:
+
+```package-install
+npm install @google-recaptcha/react
+```
+
+## Настройка [#setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```tsx
+import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+export const App = () => (
+  <GoogleReCaptchaProvider type='v3' siteKey='your_site_key'>
+    ...
+  </GoogleReCaptchaProvider>
+);
+```

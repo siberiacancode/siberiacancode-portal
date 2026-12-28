@@ -1,0 +1,27 @@
+---
+title: "Собственный экземпляр"
+description: "Создайте HTTP-клиент с общими заголовками, настройками и перехватчиками."
+---
+
+## Создать клиента [#create-a-client]
+
+Используйте один экземпляр для запросов с общим базовым URL и заголовками. Перехватчик запросов может менять настройки перед каждым вызовом.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: 'https://api.example.com',
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
+
+api.interceptors.request.use(
+  (config) => {
+    config.headers = { ...config.headers, Accept: 'application/json' };
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+```

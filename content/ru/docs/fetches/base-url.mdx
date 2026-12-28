@@ -1,0 +1,26 @@
+---
+title: "Базовый URL"
+description: "Базовый URL для всех запросов клиента Fetches."
+---
+
+## Настройки клиента по умолчанию [#client-defaults]
+
+Вы можете установить базовый URL при создании нового экземпляра:
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: '/api'
+});
+
+await api.get('/users'); // /api/users
+```
+
+## URL отдельного запроса [#per-request-url]
+
+Вы можете переопределить базовый URL для отдельных запросов, используя опцию `baseURL`:
+
+```typescript
+await api.get('/users', { baseURL: '/admin' });
+```

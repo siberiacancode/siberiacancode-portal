@@ -1,0 +1,32 @@
+---
+title: "Design"
+description: "Изучайте слои Figma локально, публикуйте интерактивные макеты и экспортируйте выделенные элементы в HTML, React или Vue."
+---
+
+## Установка [#installation]
+
+```package-install
+npm install @siberiacancode/design
+```
+
+## Откройте свой первый дизайн [#open-your-first-design]
+
+Сохраните [ответ API Figma](https://developers.figma.com/docs/rest-api/file-endpoints/) в файл `design/document.json`. Чтобы включить иконки и иллюстрации, добавьте к запросу `geometry=paths`.
+
+```bash
+npx core-design ui design --open
+```
+
+Выберите фрейм на холсте. В **Design** проверьте размеры и цвета, в **Variables** переключите режим переменных, а в **Code** просмотрите и скачайте компонент.
+
+## Выберите рабочий процесс [#choose-a-workflow]
+
+| Цель                                   | Начните здесь                                   |
+| -------------------------------------- | -------------------------------------------- |
+| Загрузить изображения, переменные и локальные шрифты | [Файлы проекта](/ru/docs/design/project-files/) |
+| Просмотрите дизайн и оставьте комментарии     | [Просмотрщик](/ru/docs/design/viewer/)               |
+| Встроить просмотрщик в приложение   | [React](/ru/docs/design/react/)                 |
+| Опубликовать отдельный сайт              | [Статический сайт](/ru/docs/design/static-site/)     |
+| Превратите один слой в исходные файлы       | [экспорт](/ru/docs/design/export/)               |
+| Автоматизировать передачу макета ИИ-агенту   | [CLI](/ru/docs/design/cli/)                     |
+| Проверить документ в TypeScript       | [API](/ru/docs/design/api/)                     |

@@ -1,0 +1,44 @@
+---
+title: "Обзор"
+description: "Выберите, как генерируемые запросы отправляют данные и получают ответы."
+---
+
+Задайте `instance` в [apicraft.config.ts](/ru/docs/apicraft/configuration/#instance). Все три клиента принимают одинаковые аргументы операций. От клиента зависят способ отправки HTTP-запроса и результат.
+
+```text
+getUserByName({ path: { username: 'alice' } })
+├─ axios      → instance.request(...)   → response.data
+├─ fetches    → instance.call(...)      → response.data
+└─ ofetch
+   ├─ default → instance(...)           → user
+   └─ raw     → instance.raw(...)       → response._data
+```
+
+| Клиент | Выберите его, когда вам нужно | Параметры отдельного запроса |
+| --- | --- | --- |
+| [axios](/ru/docs/apicraft/clients/axios/) | Перехватчики axios, тайм-ауты или адаптеры | `Partial<AxiosRequestConfig>` |
+| [fetches](/ru/docs/apicraft/clients/fetches/) | Контекст запроса, колбэки или собственный парсер | `FetchesRequestOptions` |
+| [ofetch](/ru/docs/apicraft/clients/ofetch/) | Прямой доступ к разобранному телу ответа | `FetchOptions` |
+| [ofetch в режиме raw](/ru/docs/apicraft/clients/ofetch/#raw-responses) | Статус и заголовки рядом с телом | `FetchOptions` |
+
+## Сгенерированные файлы [#generated-files]
+
+При стандартном значении [автономная компоновка](/ru/docs/apicraft/structure/#standalone) настройка `instance: 'axios'` создаёт следующие файлы.
+
+```text
+generated/api/
+├─ types.gen.ts     User, GetUserByNameData, GetUserByNameResponses
+├─ instance.gen.ts  Creates the client or imports your instance
+├─ requests.gen.ts  getUserByName(params)
+└─ index.ts         Public exports
+```
+
+Пропустите `instance` для генерации типов без HTTP-клиента. Добавьте [плагины](/ru/docs/apicraft/plugins/) для генерации хуков, тестовых данных или валидаторов.
+
+## Общие настройки [#shared-settings]
+
+- [Параметры запроса](/ru/docs/apicraft/requests/) описывает путь, параметры запроса, заголовки и тело.
+- [именование](/ru/docs/apicraft/naming/) и [файловая структура](/ru/docs/apicraft/structure/) определяют способ импорта запросов.
+- [Собственный экземпляр](/ru/docs/apicraft/client-instances/) подключает готовый клиент.
+- [Пользовательские типы](/ru/docs/apicraft/custom-types/) описывает преобразованные данные.
+- [Справочник TypeScript](/ru/docs/apicraft/types/#client-types) перечисляет обобщённые типы каждого клиента.

@@ -1,0 +1,87 @@
+---
+title: "Запросы"
+description: "Параметры пути, строки запроса, заголовки и тело сгенерированного запроса."
+---
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+## Параметры [#parameters]
+
+Передайте в функцию запроса один объект. Его поля соответствуют операции в OpenAPI. Apicraft соберёт URL автоматически.
+
+| Поле | Источник | Пример |
+| --- | --- | --- |
+| `path` | Параметры пути | `{ username: 'alice' }` |
+| `query` | Параметры запросов | `{ page: 2 }` |
+| `headers` | Параметры заголовка | `{ 'X-Tenant': 'north' }` |
+| `body` | Тело запроса | `{ name: 'Alice' }` |
+| `config` | [Клиентские опции](/ru/docs/apicraft/clients/) | `{ signal: controller.signal }` |
+
+Если хотя бы один параметр обязателен, функция требует аргумент. Если все поля необязательны, функцию можно вызвать без аргументов. Передавайте данные в сгенерированных полях. Настройки клиента могут заменить сериализованное тело или заголовки.
+
+## Отправить типизированный запрос [#send-a-typed-request]
+
+Расширяйте [Спецификация пользователей](/ru/docs/apicraft/) следующими операциями. Поместите `patch` рядом с `get` под `/users/{username}`. Поместите `/health` рядом с `/users/{username}`. Восстановите по умолчанию [именование](/ru/docs/apicraft/naming/) и [файловая структура](/ru/docs/apicraft/structure/).
+
+```yaml
+    patch:
+      operationId: updateUser
+      parameters:
+        - { in: path, name: username, required: true, schema: { type: string } }
+        - { in: query, name: notify, schema: { type: boolean } }
+        - { in: header, name: X-Tenant, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/User' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '204': { description: Saved without a response body }
+  /health:
+    get:
+      operationId: health
+      responses:
+        '204': { description: Healthy }
+```
+
+Обязательные поля — `path.username`, `headers['X-Tenant']` и `body.name`. Объект `query` и его поле `notify` необязательны. Опечатка в заголовке или пропуск обязательного поля вызовут ошибку TypeScript.
+
+```ts
+import { updateUser, health, type UpdateUserRequestParams } from './generated/api';
+
+const params = {
+  path: { username: 'alice' },
+  query: { notify: false },
+  headers: { 'X-Tenant': 'north' },
+  body: { name: 'Alice Smith' },
+  config: { signal: new AbortController().signal }
+} satisfies UpdateUserRequestParams;
+
+const saved = await updateUser(params);
+await health();
+```
+
+В axios и fetches при `saved.status === 200` вы получите `User` в `saved.data`. У ответа 204 нет тела. По умолчанию ofetch возвращает `User | void` напрямую. [ofetch в режиме raw](/ru/docs/apicraft/clients/ofetch/#raw-responses) сохраняет статус и необязательное поле `_data`.
+
+## Как аргументы доходят до клиента [#how-arguments-reach-the-client]
+
+| Аргумент | axios | fetches | ofetch |
+| --- | --- | --- | --- |
+| `path` | Интерполируется в `url` | Подставляется в путь | Интерполируется в URL |
+| `query` | `params` | `query` | `query` |
+| `headers` | `headers` | `headers` | `headers` |
+| `body` | `data` | `body` | `body` |
+| `config` | Применяется последним к параметрам запроса | Применяется последним к параметрам вызова | Передаётся в параметры fetch |
+
+Значения пути подставляются напрямую. Кодируйте зарезервированные символы, если значение должно занимать один сегмент URL. На этом этапе объект `config.headers` заменяет `headers` операции. Передавайте все объявленные заголовки вместе, чтобы не потерять обязательное значение.
+
+См. [Справочник TypeScript](/ru/docs/apicraft/types/) для точных параметров и типов результатов.

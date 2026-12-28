@@ -1,0 +1,25 @@
+---
+title: "Fastify"
+description: "Типизация обработчиков маршрутов на существующем сервере Fastify."
+---
+
+Установите `plugins: ['fastify']` в [ваша конфигурация](/ru/docs/apicraft/configuration/) и запустите `npx apicraft generate`. [Примеры пользователей](/ru/docs/apicraft/#example-specification) добавляет `getUserByName` к `RouteHandlers` в `fastify.gen.ts`.
+
+```ts
+import Fastify from 'fastify';
+import type { RouteHandlers } from './generated/api/fastify.gen';
+
+const app = Fastify();
+const getUser: RouteHandlers['getUserByName'] = async (request, reply) => {
+  const { username } = request.params;
+  return reply.code(200).send({ name: username });
+};
+
+app.get('/users/:username', getUser);
+```
+
+`GET /users/alice` возвращает `{ "name": "alice" }`. Типы параметров и ответа обработчика берутся из операции.
+
+## Параметры и результат [#parameters-and-result]
+
+`request.params.username` — строка. Статус, переданный в `reply.code()`, определяет тип тела ответа. Плагин генерирует типы. Зарегистрируйте маршруты, настройте валидацию и аутентификацию на сервере. Для операции [пример загрузки файла](/ru/docs/apicraft/forms/) тело запроса доступно в `RouteHandlers['uploadAvatar']`. Перед чтением файлов настройте разбор multipart на сервере.

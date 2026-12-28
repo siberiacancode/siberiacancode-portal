@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from 'next';
 
-import { intl } from './intl';
+import type { Locale } from '@/lib/locale';
+
+import { getIntl } from './intl';
 import { absoluteUrl, directoryUrl, SITE_NAME, SITE_URL } from './site';
 
-export const HOME_PREVIEW = {
-  title: intl.formatMessage({ id: 'preview.title' }),
-  description: intl.formatMessage({ id: 'preview.description' })
-};
+export function homePreview(locale: Locale) {
+  const intl = getIntl(locale);
+  return {
+    title: intl.formatMessage({ id: 'preview.title' }),
+    description: intl.formatMessage({ id: 'preview.description' })
+  };
+}
 
 export const viewport: Viewport = {
   colorScheme: 'dark light',
@@ -23,11 +28,23 @@ interface Preview {
   title: string;
 }
 
-export function pageMetadata({ title, description, path, image }: Preview): Metadata {
-  const url = absoluteUrl(directoryUrl(path));
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  locale = 'en'
+}: Preview & { locale?: Locale }): Metadata {
+  const en = absoluteUrl(directoryUrl(path));
+  const ru = absoluteUrl(`/ru${directoryUrl(path)}`);
+  const url = locale === 'ru' ? ru : en;
   const card = {
     type: image.endsWith('.jpg') ? 'image/jpeg' : 'image/png',
-    url: absoluteUrl(image),
+    url: absoluteUrl(
+      locale === 'ru'
+        ? image.replace('/og/', '/og/ru/').replace('-preview.png', '-ru-preview.png')
+        : image
+    ),
     width: 1200,
     height: 630,
     alt: title
@@ -35,7 +52,7 @@ export function pageMetadata({ title, description, path, image }: Preview): Meta
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: { en, ru } },
     openGraph: {
       type:
         path === '/' || path === '/blog/' || ['/apicraft/', '/design/'].includes(path)
@@ -45,14 +62,15 @@ export function pageMetadata({ title, description, path, image }: Preview): Meta
       siteName: SITE_NAME,
       title,
       description,
-      locale: 'en_US',
+      locale: locale === 'ru' ? 'ru_RU' : 'en_US',
       images: [card]
     },
     twitter: { card: 'summary_large_image', title, description, images: [card] }
   };
 }
 
-export function siteMetadata(): Metadata {
+export function siteMetadata(locale: Locale = 'en'): Metadata {
+  const intl = getIntl(locale);
   return {
     metadataBase: new URL(SITE_URL),
     applicationName: SITE_NAME,
@@ -67,7 +85,8 @@ export function siteMetadata(): Metadata {
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
     },
     ...pageMetadata({
-      title: `${SITE_NAME} — ${HOME_PREVIEW.title}`,
+      locale,
+      title: `${SITE_NAME} — ${intl.formatMessage({ id: 'preview.title' })}`,
       description: intl.formatMessage({ id: 'home.description' }),
       path: '/',
       image: '/og/home.png'

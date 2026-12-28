@@ -1,0 +1,28 @@
+---
+title: "GoogleReCaptchaCheckbox"
+description: "Компонент Checkbox для Google reCAPTCHA v2 в приложениях Vue"
+---
+
+```vue
+<GoogleReCaptchaCheckbox site-key id size theme language action @change @error @expired @update />
+```
+
+## Пропсы [#props]
+
+| Проп       | Тип                    | Обязательно | По умолчанию | Описание                                  |
+| ---------- | ----------------------- | -------- | ------- | -------------------------------------------- |
+| `siteKey`  | `string`                | -        | -       | Ключ сайта для виджета reCAPTCHA        |
+| `id`       | `string`                | Да      | -       | Уникальный идентификатор контейнера чекбокса |
+| `size`     | `'normal' \| 'compact'` | -        | -       | Размер виджета reCAPTCHA                 |
+| `theme`    | `'light' \| 'dark'`     | -        | -       | Тема виджета reCAPTCHA                |
+| `language` | `string`                | -        | -       | Языковой код для виджета reCAPTCHA       |
+| `action`   | `string`                | -        | -       | Оригинальное название: The reCAPTCHA                |
+
+## События [#events]
+
+| Событие          | Полезная нагрузка  | Описание                                   |
+| -------------- | -------- | --------------------------------------------- |
+| `change`       | `string` | Издано, когда пользователь завершает задачу |
+| `error`        | -        | Срабатывает, когда возникает ошибка                  |
+| `expired`      | -        | Издано, когда вызов истекает            |
+| `update:token` | `string` | Издано, когда токен обновляется             |

@@ -1,0 +1,47 @@
+---
+title: "Именование"
+description: "Настройте имена запросов и хуков Apicraft с помощью nameBy."
+---
+
+[пример спецификации](/ru/docs/apicraft/#example-specification) определяет `GET /users/{username}` с `operationId: getUserByName`. Изменение `nameBy` изменяет функцию, которую вы импортируете.
+
+| `nameBy` | Функция | Хук TanStack Query |
+| --- | --- | --- |
+| `'operationId'` (по умолчанию) | `getUserByName` | `useGetUserByNameQuery` |
+| `'path'` | `getUserByUsername` | `useGetUserByUsernameQuery` |
+
+## Используйте идентификаторы операций [#use-operation-ids]
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+Генератор преобразует имена с разделителями в camelCase, поэтому `get_user_by_name` тоже станет `getUserByName`. Используйте уникальные идентификаторы. В этом режиме отсутствие ID операции останавливает генерацию.
+
+## Используйте пути [#use-paths]
+
+Установите `nameBy` в [apicraft.config.ts](/ru/docs/apicraft/configuration/) и регенерируйте.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios', nameBy: 'path' }
+]);
+```
+
+```ts
+import { getUserByUsername } from './generated/api';
+
+await getUserByUsername({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+Имя начинается с метода HTTP. Для параметра пути добавляются `By` и имя параметра. В этом примере генератор убирает конечный `s` из `users` перед `ByUsername`.
+
+## Связанные типы [#related-types]
+
+При именовании по пути обёртка экспортирует `GetUserByUsernameRequestParams` и `GetUserByUsernameRequestError`. Тип входных данных OpenAPI остаётся `GetUserByNameData`. Разницу между типами обёртки и схемы объясняет раздел [Справочник TypeScript](/ru/docs/apicraft/types/).
+
+Используйте [groupBy](/ru/docs/apicraft/structure/), чтобы изменить место работы.

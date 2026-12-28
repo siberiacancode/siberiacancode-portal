@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { AGENTS } from '@/lib/catalog';
+import { localized } from '@/lib/locale';
 import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
@@ -91,7 +92,9 @@ export function Skills() {
               {intl.formatMessage(
                 { id: 'skills.description' },
                 {
-                  link: (chunks) => <Link href='/docs/skills/'>{chunks}</Link>
+                  link: (chunks) => (
+                    <Link href={localized('/docs/skills/', intl.locale)}>{chunks}</Link>
+                  )
                 }
               )}
             </p>

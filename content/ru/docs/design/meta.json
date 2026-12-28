@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "---Начало работы---",
+    "index",
+    "project-files",
+    "viewer",
+    "---Руководства---",
+    "react",
+    "static-site",
+    "export",
+    "---Справочник---",
+    "cli",
+    "api"
+  ]
+}

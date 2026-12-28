@@ -1,0 +1,38 @@
+---
+title: "Снимки"
+description: "Сделайте снимок и покажите его рядом с видео в реальном времени."
+---
+
+## Сделать фото [#take-a-photo]
+
+Передайте функцию рендеринга в `Webcam`. Она получает текущий видеоэлемент и две вспомогательные функции. Вызовите `getSnapshot` в обработчике кнопки, чтобы пользователь сам выбрал момент съёмки.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { Webcam } from '@webcam/react';
+
+export function Camera() {
+  const [photo, setPhoto] = useState<string>();
+
+  return (
+    <>
+      <Webcam mirrored>
+        {({ getSnapshot }) => (
+          <button onClick={() => setPhoto(getSnapshot({ format: 'image/jpeg', quality: 0.8 }))}>
+            Take photo
+          </button>
+        )}
+      </Webcam>
+      {photo && <img src={photo} alt='Last snapshot' />}
+    </>
+  );
+}
+```
+
+## Работа с холстом [#work-with-the-canvas]
+
+Для прямого доступа к пикселям используйте `getCanvas({ width: 640, height: 480 })`. Пока нет первого кадра, обе функции могут вернуть `undefined`. Проверьте результат перед рисованием или сохранением изображения.
+
+См. [Варианты захвата кадров](/ru/docs/webcam/utilities/#capture-a-frame) для поддерживаемых форматов и размеров.

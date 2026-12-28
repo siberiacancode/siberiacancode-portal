@@ -1,0 +1,98 @@
+---
+title: "Nuxt.js"
+description: "Интеграция Google reCAPTCHA с Nuxt.js."
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ## Установка [#installation]
+
+    Установите необходимый пакет с помощью предпочтительного менеджера пакетов:
+
+    ```package-install
+    npm install @google-recaptcha/vue
+    ```
+
+    <Callout>
+      Пакет содержит компоненты и composables для подключения reCAPTCHA в браузере.
+    </Callout>
+
+  </Step>
+
+  <Step>
+    ## Создайте плагин [#create-plugin]
+
+    Создайте плагин Nuxt для инициализации reCAPTCHA:
+
+    ```ts title="plugins/google-recaptcha.ts"
+    import { googleReCaptcha } from '@google-recaptcha/vue'
+
+    export default defineNuxtPlugin((nuxtApp) => {
+      nuxtApp.vueApp.use(googleReCaptcha, {
+        type: 'v3',
+        siteKey: 'your_site_key'
+      })
+    })
+    ```
+
+  </Step>
+
+  <Step>
+    ## Используйте reCAPTCHA в компонентах [#use-recaptcha-in-your-components]
+
+    ```vue
+    <template>
+      <form @submit.prevent="onSubmit">
+        ...
+        <button type="submit">Submit</button>
+      </form>
+    </template>
+
+    <script setup>
+    import { useGoogleReCaptcha } from '@google-recaptcha/vue'
+
+    const googleReCaptcha = useGoogleReCaptcha()
+
+    const onSubmit = async () => {
+      const token = await googleReCaptcha.executeV3('action')
+      ...
+    }
+    </script>
+    ```
+
+  </Step>
+</Steps>
+
+## Оптимизируйте загрузку скрипта [#optimize-script-loading]
+
+Для предварительной загрузки скрипта reCAPTCHA используйте `useHead` из Nuxt вместе с функцией из Core. Плагин `googleReCaptcha` обнаружит уже загруженный скрипт и не добавит повторный тег.
+
+```ts title="plugins/google-recaptcha.ts"
+import { googleReCaptcha } from '@google-recaptcha/vue';
+import { generateGoogleReCaptchaScriptSrc } from '@google-recaptcha/core';
+
+export default defineNuxtPlugin((nuxtApp) => {
+  const scriptSrc = generateGoogleReCaptchaScriptSrc({
+    isEnterprise: false,
+    render: 'your_site_key',
+    hl: 'en'
+  });
+
+  useHead({
+    script: [
+      {
+        src: scriptSrc,
+        async: true,
+        defer: true
+      }
+    ]
+  });
+
+  nuxtApp.vueApp.use(googleReCaptcha, {
+    type: 'v3',
+    siteKey: 'your_site_key'
+  });
+});
+```

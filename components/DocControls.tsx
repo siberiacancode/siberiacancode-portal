@@ -4,6 +4,7 @@ import { Boxes, Layers, Package, Sparkles } from 'lucide-react';
 import { useIntl } from 'react-intl';
 
 import { FRAMEWORKS, PACKAGES } from '@/lib/catalog';
+import { localized } from '@/lib/locale';
 
 import { Icon } from './Icon';
 import { ReactIcon, VueIcon } from './recaptcha';
@@ -52,13 +53,17 @@ export function DocSelectors({ framework }: DocSelectorsProps) {
       <SidebarTabsDropdown
         aria-label={intl.formatMessage({ id: 'docs.choosePackage' })}
         className='doc-picker'
-        options={documents}
+        options={documents.map((item) => ({ ...item, url: localized(item.url, intl.locale) }))}
       />
       {framework && (
         <SidebarTabsDropdown
+          options={frameworks.map((item) => ({
+            ...item,
+            title: intl.locale === 'ru' && item.title === 'Overview' ? 'Обзор' : item.title,
+            url: localized(item.url, intl.locale)
+          }))}
           aria-label={intl.formatMessage({ id: 'docs.chooseFramework' })}
           className='doc-picker'
-          options={frameworks}
         />
       )}
     </div>

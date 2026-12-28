@@ -1,0 +1,46 @@
+---
+title: "Хуки React"
+description: "Управляйте видеоэлементом и его потоком через собственный интерфейс."
+---
+
+## UseWebcam
+
+Вызовите `useWebcam(options)` и привяжите полученный ref к элементу video. Если целевой элемент уже есть, используйте `useWebcam(target, options)`.
+
+```tsx
+'use client';
+
+import { useWebcam } from '@webcam/react';
+
+export function CameraControls() {
+  const camera = useWebcam({ frontCamera: true });
+
+  return (
+    <>
+      <video ref={camera.ref} autoPlay muted playsInline />
+      <button onClick={() => camera.start()}>Start</button>
+      <button onClick={() => camera.stop()}>Stop</button>
+    </>
+  );
+}
+```
+
+Варианты включают в себя [Настройки и события камеры компонента](/ru/docs/webcam/component/), а также дополнительный существующий поток.
+
+- `stream` удерживает текущий `MediaStream`, когда он доступен.
+- `start(constraints?)` запрашивает поток и возвращает промис с потоком или `undefined`.
+- `apply(constraints)` обновляет ограничения дорожки и возвращает промис с логическим значением.
+- `stop()` останавливает поток.
+
+## UseAnimationFrame
+
+С помощью `useAnimationFrame(callback, active?)` вызовите колбэк с временной меткой кадра. Хук возвращает функции управления `request` и `cancel`.
+
+```tsx
+import { useAnimationFrame } from '@webcam/react';
+
+function FrameTimer({ active }: { active: boolean }) {
+  useAnimationFrame((time) => console.log(time), active);
+  return null;
+}
+```

@@ -1,0 +1,37 @@
+---
+title: "Zod"
+description: "Проверьте данные запроса и ответа с помощью Zod."
+---
+
+В проекте с использованием Zod установите `plugins: ['zod']` в [ваша конфигурация](/ru/docs/apicraft/configuration/) и запустите `npx apicraft generate`. [Схема пользователя](/ru/docs/apicraft/#example-specification) производит `zUser`.
+
+```ts
+import { zUser } from './generated/api/zod.gen';
+
+console.log(zUser.parse({ name: 'Alice' })); // { name: 'Alice' }
+console.log(zUser.safeParse({ name: 42 }).success); // false
+```
+
+## Проверка вызова API [#validate-an-api-call]
+
+Импортируйте валидаторы напрямую из `zod.gen.ts`. Для примера также включите `instance: 'axios'`. Проверьте запрос перед вызовом клиента, а тело ответа — после получения.
+
+```ts
+import { getUserByName } from './generated/api';
+import { zGetUserByNameData, zGetUserByNameResponse } from './generated/api/zod.gen';
+
+const request = zGetUserByNameData.parse({ path: { username: 'alice' } });
+const response = await getUserByName(request);
+const result = zGetUserByNameResponse.safeParse(response.data);
+
+if (result.success) console.log(result.data.name);
+else console.error(result.error.issues);
+```
+
+## Выберите схему [#choose-a-schema]
+
+- `zUser` проверяет названную модель независимо от запроса.
+- `zGetUserByNameData` проверяет аргументы OpenAPI. Параметры клиента `config` добавляйте после разбора.
+- `zGetUserByNameResponse` проверяет тело успешного ответа. Передавайте в эту схему только успешные ответы.
+
+Для стандартного режима ofetch передайте тело напрямую, для другого режима — `response._data` из [ofetch в режиме raw](/ru/docs/apicraft/clients/ofetch/). Некорректный запрос вызовет исключение до отправки. Безопасный разбор вернёт список ошибок валидации при неожиданной структуре данных.

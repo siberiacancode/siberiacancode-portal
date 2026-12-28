@@ -1,0 +1,88 @@
+---
+title: "GoogleReCaptchaProvider"
+description: "Провайдер Google reCAPTCHA для приложений Vue."
+---
+
+```vue
+<GoogleReCaptchaProvider
+  type
+  siteKey
+  language
+  scriptProps
+  isEnterprise
+  host
+  theme
+  explicit
+  @load
+  @error
+>
+ ...
+</GoogleReCaptchaProvider>
+```
+
+## Пропсы [#props]
+
+### Общие пропсы [#common-props]
+
+| Проп           | Тип                                      | Обязательно | По умолчанию | Описание                                    |
+| -------------- | ----------------------------------------- | -------- | ------- | ---------------------------------------------- |
+| `type`         | `'v2-checkbox' \| 'v2-invisible' \| 'v3'` | Да      | -       | Тип reCAPTCHA для использования                   |
+| `siteKey`      | `string`                                  | Да      | -       | Ключ сайта Google reCAPTCHA                 |
+| `language`     | `string`                                  | -        | -       | Языковой код для виджета reCAPTCHA         |
+| `scriptProps`  | `GoogleReCaptcha.Script`                  | -        | -       | Дополнительные свойства для скрипта reCAPTCHA |
+| `isEnterprise` | `boolean`                                 | -        | `false` | Включить reCAPTCHA Enterprise            |
+| `host`         | `string`                                  | -        | -       | Пользовательский хост для скрипта reCAPTCHA           |
+| `theme`        | `'light' \| 'dark'`                       | -        | `light` | Тема виджета reCAPTCHA                  |
+
+### Пропсы v3 [#v3-props]
+
+| Проп                       | Тип                                        | Обязательно | По умолчанию | Описание                                  |
+| -------------------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------- |
+| `explicit.badge`           | `'bottomright' \| 'bottomleft' \| 'inline'` | -        | -       | Расположение значка reCAPTCHA              |
+| `explicit.tabIndex`        | `number`                                    | -        | -       | Индекс вкладок для виджета reCAPTCHA           |
+| `explicit.callback`        | `(token: string) => void`                   | -        | -       | Колбэк при событии, когда проверка успешна     |
+| `explicit.errorCallback`   | `() => void`                                | -        | -       | Колбэк при событии, когда reCAPTCHA сталкивается с ошибкой  |
+| `explicit.expiredCallback` | `() => void`                                | -        | -       | Колбэк при событии, когда истекает ответ reCAPTCHA |
+
+### Пропсы v2 Checkbox [#v2-checkbox-props]
+
+| Проп                       | Тип                      | Обязательно | По умолчанию | Описание                                  |
+| -------------------------- | ------------------------- | -------- | ------- | -------------------------------------------- |
+| `explicit.container`       | `string`                  | Да      | -       | Идентификатор контейнера для виджета reCAPTCHA        |
+| `explicit.action`          | `string`                  | -        | -       | Оригинальное название: The reCAPTCHA                |
+| `explicit.size`            | `'normal' \| 'compact'`   | -        | -       | Размер виджета reCAPTCHA                 |
+| `explicit.tabIndex`        | `number`                  | -        | -       | Индекс вкладок для виджета reCAPTCHA           |
+| `explicit.callback`        | `(token: string) => void` | -        | -       | Колбэк при событии, когда проверка успешна     |
+| `explicit.errorCallback`   | `() => void`              | -        | -       | Колбэк при событии, когда reCAPTCHA сталкивается с ошибкой  |
+| `explicit.expiredCallback` | `() => void`              | -        | -       | Колбэк при событии, когда истекает ответ reCAPTCHA |
+
+### Пропсы v2 Invisible [#v2-invisible-props]
+
+| Проп                       | Тип                                        | Обязательно | По умолчанию | Описание                                  |
+| -------------------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------- |
+| `explicit.badge`           | `'bottomright' \| 'bottomleft' \| 'inline'` | -        | -       | Расположение значка reCAPTCHA              |
+| `explicit.tabIndex`        | `number`                                    | -        | -       | Индекс вкладок для виджета reCAPTCHA           |
+| `explicit.callback`        | `(token: string) => void`                   | -        | -       | Колбэк при событии, когда проверка успешна     |
+| `explicit.errorCallback`   | `() => void`                                | -        | -       | Колбэк при событии, когда reCAPTCHA сталкивается с ошибкой  |
+| `explicit.expiredCallback` | `() => void`                                | -        | -       | Колбэк при событии, когда истекает ответ reCAPTCHA |
+
+## События [#events]
+
+| Событие   | Полезная нагрузка                    | Описание                          |
+| ------- | -------------------------- | ------------------------------------ |
+| `load`  | `GoogleReCaptcha.Instance` | Выпускается при загрузке reCAPTCHA |
+| `error` | -                          | Срабатывает, когда возникает ошибка         |
+
+## Значения provide/inject [#provideinject-values]
+
+| Свойство             | Тип                                                                                                       | Описание                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `instance`           | `GoogleReCaptcha.Instance \| undefined`                                                                    | Экземпляр reCAPTCHA.                                                                        |
+| `isLoading`          | `boolean`                                                                                                  | Сценарий reCAPTCHA все еще загружается.                                                 |
+| `language`           | `string \| undefined`                                                                                      | Языковой код, используемый для reCAPTCHA.                                                          |
+| `siteKey`            | `string`                                                                                                   | Ключ сайта, используемый для reCAPTCHA.                                                               |
+| `executeV3`          | `(action: string) => Promise<string>`                                                                      | Выполняет проверку reCAPTCHA v3. Возвращает обещание, которое решается на токен проверки. |
+| `executeV2Invisible` | `(optWidgetId?: string) => Promise<void>`                                                                  | Исполняет невидимую проверку reCAPTCHA v2.                                                  |
+| `reset`              | `(optWidgetId?: string) => void`                                                                           | Сброс виджета reCAPTCHA.                                                                   |
+| `getResponse`        | `(optWidgetId?: string) => string`                                                                         | Получает текущий токен ответа reCAPTCHA.                                                     |
+| `render`             | `(container: string \| HTMLElement, parameters?: GoogleReCaptcha.Parameters, inherit?: boolean) => number` | Скриншоты из reCAPTCHA widget.                                                                  |

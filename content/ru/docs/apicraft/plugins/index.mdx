@@ -1,0 +1,60 @@
+---
+title: "Обзор"
+description: "Выберите, что генерировать вместе с вашими типами API."
+---
+
+Каждый плагин добавляет свои файлы в тот же [OpenAPI документ](/ru/docs/apicraft/#example-specification). Выберите нужный приложению результат.
+
+```text
+api.yaml
+├─ Models and operation types
+│  └─ typescript → types.gen.ts    → User
+├─ Client operations
+│  └─ tanstack   → hooks.gen.ts    → useGetUserByNameQuery
+├─ Test data
+│  └─ faker      → fakers.gen.ts   → createUserFake
+├─ Runtime validation
+│  ├─ zod        → zod.gen.ts      → zUser
+│  └─ valibot    → valibot.gen.ts  → vUser
+└─ Server routes
+   └─ fastify    → fastify.gen.ts  → RouteHandlers
+```
+
+[TypeScript](/ru/docs/apicraft/plugins/typescript/) запускается автоматически. [TanStack Query](/ru/docs/apicraft/plugins/tanstack/) вызывает функции, которые генерирует [HTTP клиент](/ru/docs/apicraft/clients/). Плагины [Faker](/ru/docs/apicraft/plugins/faker/), [Zod](/ru/docs/apicraft/plugins/zod/), [Valibot](/ru/docs/apicraft/plugins/valibot/) и [Fastify](/ru/docs/apicraft/plugins/fastify/) могут работать без клиента.
+
+## Комбинировать плагины [#combine-plugins]
+
+Используйте [Спецификация пользователей](/ru/docs/apicraft/) и сохраните его как `apicraft.config.ts`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/api',
+    instance: 'axios',
+    plugins: ['tanstack', 'faker', 'zod']
+  }
+]);
+```
+
+Эта конфигурация создаёт запросы axios, хуки React Query, фабрики Faker и схемы Zod. После изменения настроек или спецификации запустите `npx apicraft generate`.
+
+## Используйте выходы вместе [#use-the-outputs-together]
+
+Проверьте структуру сгенерированной фикстуры без запуска API.
+
+```ts
+import { createUserFake } from './generated/api';
+import { zUser } from './generated/api/zod.gen';
+
+const user = createUserFake({ name: 'Alice' });
+console.log(zUser.parse(user)); // { name: 'Alice' }
+```
+
+Faker создаёт объект. Zod проверяет его при вызове `parse`. Сгенерированный HTTP-клиент не запускает валидаторы автоматически.
+
+[CLI](/ru/docs/apicraft/cli/#dependencies) проверяет зависимости клиента, React Query и Faker. Примеры с Zod, Valibot и Fastify рассчитаны на проекты, где эти библиотеки уже установлены.
+
+Только `typescript` и `faker` принимают объекты конфигурации плагинов. Остальные плагины задаются строковыми идентификаторами.

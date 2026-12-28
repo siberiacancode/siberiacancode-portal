@@ -1,0 +1,43 @@
+---
+title: "Явный рендеринг"
+description: "Настройка явного рендеринга reCAPTCHA."
+---
+
+## Что такое явный рендеринг? [#what-is-explicit-rendering]
+
+При явном рендеринге вы сами задаёте место и время появления виджета reCAPTCHA.
+
+## Базовая конфигурация [#basic-configuration]
+
+### V2 Checkbox
+
+Для v2 Checkbox укажите контейнер, в котором появится виджет.
+
+```ts
+import { injectGoogleReCaptchaScript } from '@google-recaptcha/core';
+
+const container = document.createElement('div');
+container.id = 'recaptcha-container';
+document.body.appendChild(container);
+
+injectGoogleReCaptchaScript({
+  render: 'explicit',
+  container: 'recaptcha-container',
+  onload: () => console.log('onload')
+});
+```
+
+### V3 и v2 Невидимые [#v3-and-v2-invisible]
+
+Для v3 и v2 Invisible можно настроить расположение значка.
+
+```ts
+import { injectGoogleReCaptchaScript } from '@google-recaptcha/core';
+
+injectGoogleReCaptchaScript({
+  render: 'explicit',
+  badge: 'inline',
+  container: 'badge-container',
+  onload: () => console.log('onload')
+});
+```

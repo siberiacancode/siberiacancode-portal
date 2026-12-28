@@ -1,0 +1,22 @@
+---
+title: "useGoogleReCaptcha"
+description: "Хук для доступа к reCAPTCHA в компонентах React."
+---
+
+```tsx
+const googleReCaptcha = useGoogleReCaptcha();
+```
+
+## Значения [#values]
+
+| Свойство             | Тип                                                                                                        | Описание                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `instance`           | `ReCaptchaInstance \| null`                                                                                 | Экземпляр reCAPTCHA.                                                                                  |
+| `isLoading`          | `boolean`                                                                                                   | Сценарий reCAPTCHA все еще загружается.                                                           |
+| `language`           | `string`                                                                                                    | Языковой код, используемый для reCAPTCHA.                                                                    |
+| `siteKey`            | `string`                                                                                                    | Ключ сайта, используемый для reCAPTCHA.                                                                         |
+| `executeV3`          | `(action?: string) => Promise<string>`                                                                      | Выполняет проверку reCAPTCHA v3. Возвращает обещание, которое решается на токен проверки.           |
+| `executeV2Invisible` | `(widgetId?: number \| string) => Promise<void>` | Начинается проверка. Получите токен через `explicit.callback` или `GoogleReCaptchaBadge` `onChange`. |
+| `reset`              | `() => void`                                                                                                | Сброс виджета reCAPTCHA.                                                                             |
+| `getResponse`        | `() => string`                                                                                              | Получает текущий токен ответа reCAPTCHA.                                                               |
+| `render`             | `(container: Container, parameters?: GoogleReCaptcha.Parameters, inherit?: boolean) => number \| undefined` | Отображает виджет reCAPTCHA и возвращает его идентификатор виджета.                                                  |

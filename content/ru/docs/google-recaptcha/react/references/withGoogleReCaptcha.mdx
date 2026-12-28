@@ -1,0 +1,22 @@
+---
+title: "withGoogleReCaptcha"
+description: "Компонент высшего порядка для доступа к reCAPTCHA в классовых компонентах."
+---
+
+```tsx
+const WithGoogleReCaptchaComponent = withGoogleReCaptcha(Component);
+```
+
+## Передаваемые пропсы [#injected-props]
+
+| Свойство             | Тип                                   | Описание                                                                                              |
+| -------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `instance`           | `ReCaptchaInstance \| null`            | Экземпляр reCAPTCHA.                                                                                  |
+| `isLoading`          | `boolean`                              | Сценарий reCAPTCHA все еще загружается.                                                           |
+| `language`           | `string`                               | Языковой код, используемый для reCAPTCHA.                                                                    |
+| `siteKey`            | `string`                               | Ключ сайта, используемый для reCAPTCHA.                                                                         |
+| `executeV3`          | `(action?: string) => Promise<string>` | Выполняет проверку reCAPTCHA v3. Возвращает обещание, которое решается на токен проверки.           |
+| `executeV2Invisible` | `(widgetId?: number \| string) => Promise<void>` | Начинается проверка. Получите токен через `explicit.callback` или `GoogleReCaptchaBadge` `onChange`. |
+| `reset`              | `() => void`                           | Сброс виджета reCAPTCHA.                                                                             |
+| `getResponse`        | `() => string`                         | Получает текущий токен ответа reCAPTCHA.                                                               |
+| `render`             | `() => void`                           | Скриншоты из reCAPTCHA widget.                                                                            |

@@ -1,0 +1,38 @@
+---
+title: "Установка"
+description: "Установите и настройте основной пакет для интеграции Google reCAPTCHA"
+---
+
+Пакет Core содержит базовые утилиты и типы Google reCAPTCHA. На нём построены интеграции для React и Vue. Он позволяет управлять скриптом и видимостью значка.
+
+## Установка [#installation]
+
+Установите пакет Core с помощью предпочтительного менеджера пакетов:
+
+```package-install
+npm install @google-recaptcha/core
+```
+
+## Особенности [#features]
+
+- **Управление скриптами** — загрузка, проверка и удаление скриптов reCAPTCHA.
+- **Управление значком** — управление видимостью значка reCAPTCHA.
+- **Определения типов** — типы TypeScript для интеграции reCAPTCHA.
+- **Поддержка Enterprise** — встроенная поддержка Google reCAPTCHA Enterprise.
+- **Независимость от фреймворка** — совместимость с любым JavaScript-фреймворком.
+
+## Базовое использование [#basic-usage]
+
+Вот простой пример использования базового пакета для загрузки reCAPTCHA:
+
+```ts
+import { checkGoogleReCaptchaInjected, injectGoogleReCaptchaScript } from '@google-recaptcha/core';
+
+if (checkGoogleReCaptchaInjected()) return;
+
+injectGoogleReCaptchaScript({
+  render: 'explicit',
+  onload: () => console.log('reCAPTCHA loaded'),
+  siteKey: 'your_site_key'
+});
+```

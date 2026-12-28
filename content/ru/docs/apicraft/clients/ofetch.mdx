@@ -1,0 +1,119 @@
+---
+title: "ofetch"
+description: "Генерация типизированных запросов с ofetch."
+---
+
+## Использование [#usage]
+
+Сохраните это как `apicraft.config.ts` рядом с [api.yaml](/ru/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'ofetch' }
+]);
+```
+
+Запустите `npx apicraft generate`. Затем вызовите `GET /users/alice` из приложения.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const user = await getUserByName({
+  path: { username: 'alice' },
+  config: { retry: 0 }
+});
+
+console.log(user); // { name: 'Alice' }
+```
+
+## Параметры [#parameters]
+
+| Аргумент | Как это использует ofetch |
+| --- | --- |
+| `path` | Заменяет параметры URL. Эта конечная точка требует `username`. |
+| `query` | Добавляет параметры поиска в URL. |
+| `headers` | Отправляет заголовки, заявленные операцией. |
+| `body` | Передаёт тело запроса. |
+| `config` | Необязательный `FetchOptions`, применяется последним. Например, `{ retry: 0 }`. |
+
+От операции зависит, какие [поля запроса](/ru/docs/apicraft/requests/) доступны. [nameBy](/ru/docs/apicraft/naming/) задаёт имя функции, а [groupBy](/ru/docs/apicraft/structure/) — путь импорта или класс.
+
+## Исходные ответы [#raw-responses]
+
+Выберите возвращаемое значение при генерации. Оба режима принимают одинаковые параметры запроса.
+
+| `instance` | Сгенерированный вызов | Результат |
+| --- | --- | --- |
+| `'ofetch'` или `{ name: 'ofetch', raw: false }` | `instance(...)` | Тело после разбора |
+| `{ name: 'ofetch', raw: true }` | `instance.raw(...)` | Статус, заголовки, `ok` и дополнительный `_data` |
+
+Для режима raw замените `instance` в конфигурации выше и повторите генерацию.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+console.log(response.status); // 200
+console.log(response._data);  // { name: 'Alice' }
+const next = response.headers.get('link');
+```
+
+В режиме body выводятся только типы тел успешных ответов. По умолчанию оба режима отклоняют запросы при HTTP-ошибках. Если задан `config.ignoreResponseError: true`, используйте режим raw, чтобы различать успешные ответы и ошибки по статусу.
+
+## Собственный экземпляр клиента [#custom-runtime-instance]
+
+Добавьте именованный экспорт `instance` в `src/http.ts` вне каталога генерации.
+
+```ts
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from 'ofetch';
+import { ofetch } from 'ofetch';
+
+interface Instance extends $Fetch {
+  <Data>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<Data>;
+}
+
+export const instance: Instance = ofetch.create({
+  baseURL: 'https://example.org/api',
+  retry: 0
+});
+```
+
+В `apicraft.config.ts` замените `instance: 'ofetch'` на настройку ниже и повторите генерацию.
+
+```ts
+instance: { name: 'ofetch', runtimeInstancePath: './src/http.ts' }
+```
+
+Дополнительная сигнатура вызова сохраняет тип тела JSON в стандартном режиме. Расширение `$Fetch` также сохраняет `.raw()`. Оба режима отправляют запрос на `https://example.org/api/users/alice`.
+
+Для режима raw используйте `instance: { name: 'ofetch', raw: true, runtimeInstancePath: './src/http.ts' }`.
+
+## Типы Runtime [#runtime-types]
+
+Допустим, API-шлюз оборачивает ответы со статусом 200 в `{ result: ... }`, а спецификация описывает только внутреннюю модель. Добавьте следующий тип в `src/http.ts`.
+
+```ts
+export type ApicraftApiData<Data, Status> =
+  Status extends 200 ? { result: Data } : Data;
+```
+
+Повторите генерацию клиента. Теперь TypeScript учитывает новую структуру.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const user = await getUserByName({ path: { username: 'alice' } });
+console.log(user.result.name); // Alice in body mode
+```
+
+С помощью `raw: true` проверьте `response.status === 200` и прочитайте `response._data?.result.name`.
+
+| Экспорт из `src/http.ts` | Описание |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Успешное тело в обоих режимах |
+| `ApicraftApiError<Body, Status>` | Тело HTTP-ошибки в `error.data` |
+| `ApicraftApiResponse<Response>` | Разобранное тело по умолчанию, полный ответ в режиме raw |
+
+Экспортируйте только те [переопределения](/ru/docs/apicraft/custom-types/), которые реализованы в коде. Сами по себе псевдонимы типов не меняют данные HTTP. Исходные сигнатуры приведены в разделе [Типы клиентов](/ru/docs/apicraft/types/#client-types).

@@ -1688,3 +1688,17 @@
     padding: 6px 8px;
   }
 }
+
+.language-switch {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px;
+}
+html:lang(ru) .hero h1 {
+  font-size: min(5.55vw, 78px);
+}
+@media (max-width: 760px) {
+  html:lang(ru) .hero h1 {
+    font-size: clamp(30px, 9vw, 58px);
+  }
+}

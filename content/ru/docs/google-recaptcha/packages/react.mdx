@@ -1,0 +1,92 @@
+---
+title: "React"
+description: "Хуки и компоненты Google reCAPTCHA для React."
+---
+
+[Откройте руководство по установке и ссылку на API](/ru/docs/google-recaptcha/react/)
+
+Пакет для React содержит хуки, компоненты и провайдеры для всех версий reCAPTCHA, включая v3, v2-invisible и v2-checkbox.
+
+## Установка [#installation]
+
+Установите пакет React с помощью предпочтительного диспетчера пакетов:
+
+```package-install
+npm install @google-recaptcha/react
+```
+
+## Настройка провайдера [#provider-setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```tsx
+import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+export const App = () => (
+  <GoogleReCaptchaProvider type='v3' siteKey='your_site_key'>
+    ...
+  </GoogleReCaptchaProvider>
+);
+```
+
+### V3
+
+[Google ReCaptcha v3](https://developers.google.com/recaptcha/docs/v3) оценивает каждый запрос по действиям пользователя на сайте без дополнительных заданий. Используйте оценку, чтобы выбрать дальнейшее действие.
+
+```tsx
+import { useGoogleReCaptcha } from '@google-recaptcha/react';
+
+const App = () => {
+  const googleReCaptcha = useGoogleReCaptcha();
+
+  const onVerify = async () => {
+    if (!googleReCaptcha.executeV3) {
+      console.log('Execute recaptcha not available');
+      return;
+    }
+
+    // [!code word:executeV3]
+    const token = await googleReCaptcha.executeV3('action');
+    ...
+  };
+
+  return <button onClick={onVerify}>verify</button>;
+};
+```
+
+### V2 невидимый [#v2-invisible]
+
+Для запуска проверки вызовите `googleReCaptcha.executeV2Invisible()`. Получите токен через `explicit.callback` провайдера или `onChange` компонента `GoogleReCaptchaBadge`. См. [v2 Invisible пример](/ru/docs/google-recaptcha/react/versions/v2-invisible/).
+
+### V2 Checkbox [#v2-checkbox]
+
+При взаимодействии с [Google ReCaptcha v2 Checkbox](https://developers.google.com/recaptcha/docs/display) сервис анализирует поведение пользователя, чтобы отличить человека от бота. При подозрительной активности Google может предложить дополнительное задание, например выбрать изображения или решить головоломку.
+
+```tsx
+import { GoogleReCaptchaCheckbox } from '@google-recaptcha/react';
+
+const App = () => <GoogleReCaptchaCheckbox onChange={(token) => console.log(token)} />;
+```
+
+## Режим Enterprise [#enterprise-mode]
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+```tsx
+// [!code word:isEnterprise]
+<GoogleReCaptchaProvider type='v3' siteKey='your_enterprise_site_key' isEnterprise>
+  <App />
+</GoogleReCaptchaProvider>
+```
+
+Корпоративный режим поддерживает некоторые действия для лучшей оценки риска и предоставляет подробную аналитику взаимодействия с пользователем.
+
+```ts
+const googleReCaptcha = useGoogleReCaptcha();
+
+const onClick = async () => {
+  // [!code word:'action']
+  const token = await googleReCaptcha.executeV3('action');
+  ...
+};
+```

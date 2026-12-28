@@ -1,0 +1,39 @@
+---
+title: "Valibot"
+description: "Проверьте данные запроса и ответа с помощью Valibot."
+---
+
+В проекте с использованием Valibot устанавливают `plugins: ['valibot']` в [ваша конфигурация](/ru/docs/apicraft/configuration/) и запускают `npx apicraft generate`. [Схема пользователя](/ru/docs/apicraft/#example-specification) производит `vUser`.
+
+```ts
+import * as v from 'valibot';
+import { vUser } from './generated/api/valibot.gen';
+
+console.log(v.parse(vUser, { name: 'Alice' })); // { name: 'Alice' }
+console.log(v.safeParse(vUser, { name: 42 }).success); // false
+```
+
+## Проверка вызова API [#validate-an-api-call]
+
+Импортируйте валидаторы напрямую из `valibot.gen.ts`. Для примера также включите `instance: 'axios'`. Проверьте запрос перед вызовом клиента, а тело ответа — после получения.
+
+```ts
+import * as v from 'valibot';
+import { getUserByName } from './generated/api';
+import { vGetUserByNameData, vGetUserByNameResponse } from './generated/api/valibot.gen';
+
+const request = v.parse(vGetUserByNameData, { path: { username: 'alice' } });
+const response = await getUserByName(request);
+const result = v.safeParse(vGetUserByNameResponse, response.data);
+
+if (result.success) console.log(result.output.name);
+else console.error(result.issues);
+```
+
+## Выберите схему [#choose-a-schema]
+
+- `vUser` проверяет названную модель независимо от запроса.
+- `vGetUserByNameData` проверяет аргументы OpenAPI. Параметры клиента `config` добавляйте после разбора.
+- `vGetUserByNameResponse` проверяет тело успешного ответа. Передавайте в эту схему только успешные ответы.
+
+Для стандартного режима ofetch передайте тело напрямую, для другого режима — `response._data` из [ofetch в режиме raw](/ru/docs/apicraft/clients/ofetch/). Некорректный запрос вызовет исключение до отправки. Безопасный разбор вернёт список ошибок валидации при неожиданной структуре данных.

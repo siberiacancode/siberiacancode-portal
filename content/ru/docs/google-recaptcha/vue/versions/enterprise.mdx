@@ -1,0 +1,94 @@
+---
+title: "Enterprise"
+description: "Режим Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса."
+---
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+## Настройка провайдера [#provider-setup]
+
+Чтобы использовать функции Enterprise, необходимо включить флаг `isEnterprise` в провайдере:
+
+```vue tab="Plugin"
+<script setup>
+import { createApp } from 'vue';
+import { googleReCaptcha } from '@google-recaptcha/vue';
+
+const app = createApp(App);
+
+app.use(googleReCaptcha, {
+  type: 'v3 | v2-checkbox',
+  siteKey: 'your_enterprise_site_key',
+  isEnterprise: true
+});
+</script>
+```
+
+```vue tab="Component"
+<script setup>
+import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+</script>
+
+<template>
+  <GoogleReCaptchaProvider type="v3 | v2-checkbox" siteKey="your_enterprise_site_key" isEnterprise>
+    <slot />
+  </GoogleReCaptchaProvider>
+</template>
+```
+
+```vue tab="Composable"
+<script setup>
+import { useGoogleReCaptchaProvider } from '@google-recaptcha/vue';
+
+useGoogleReCaptchaProvider({
+  type: 'v3 | v2-checkbox',
+  siteKey: 'your_enterprise_site_key',
+  isEnterprise: true
+});
+</script>
+```
+
+## Использование [#usage]
+
+### V3 Enterprise
+
+Корпоративный режим улучшает v3 reCAPTCHA с дополнительными возможностями оценки рисков и детальной аналитикой.
+
+```vue
+<script setup>
+import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+const googleReCaptcha = useGoogleReCaptcha();
+
+const onVerify = async () => {
+  if (!googleReCaptcha.executeV3) {
+    console.log('Execute recaptcha not available');
+    return;
+  }
+
+  // [!code word:"action"]
+  const token = await googleReCaptcha.executeV3('action');
+};
+</script>
+
+<template>
+  <button @click="onVerify">verify</button>
+</template>
+```
+
+### V2 Checkbox Enterprise
+
+Корпоративный режим v2 Checkbox обеспечивает повышенную безопасность и аналитику:
+
+```vue
+<script setup>
+import { GoogleReCaptchaCheckbox } from "@google-recaptcha/vue";
+
+const onChange = (token) => console.log(token);
+</script>
+
+<template>
+  <GoogleReCaptchaCheckbox // [!code word:"some action"] action="some action"
+  @change="onChange" />
+</template>
+```

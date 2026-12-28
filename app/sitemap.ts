@@ -15,5 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[...posts, ...source.getPages()].map((page) => ({
       url: absoluteUrl(directoryUrl(page.url))
     }))
-  ];
+  ].flatMap((entry) => [entry, { url: absoluteUrl(`/ru${new URL(entry.url).pathname}`) }]);
 }

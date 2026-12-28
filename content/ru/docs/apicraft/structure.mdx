@@ -1,0 +1,74 @@
+---
+title: "Структура файлов"
+description: "Настройте groupBy для генерации отдельных функций, групп файлов или класса."
+---
+
+Для [Примеры пользователей](/ru/docs/apicraft/#example-specification) измените `groupBy` в [ваша конфигурация](/ru/docs/apicraft/configuration/) и запустите `npx apicraft generate`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios', groupBy: 'tags' }
+]);
+```
+
+## Standalone
+
+По умолчанию все запросы помещаются в один файл.
+
+```text
+generated/api/
+  index.ts
+  types.gen.ts
+  instance.gen.ts
+  requests.gen.ts
+```
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } }); // GET /users/alice
+```
+
+## Tags
+
+Добавьте `tags: [Users]` рядом с `operationId`. Apicraft группирует операции по первому тегу. Операции без тегов попадают в `default`.
+
+```text
+requests/users/getUserByName.gen.ts
+```
+
+## Paths
+
+Каждый сегмент URL становится папкой. Метод HTTP называет файл.
+
+```text
+requests/users/{username}/get.gen.ts
+```
+
+Если включён `output.indexFile`, один и тот же импорт работает для `tags` и `paths`. Меняется только расположение файлов. При группировке [Плагин TanStack Query](/ru/docs/apicraft/plugins/tanstack/) также разбивает хуки по отдельным файлам.
+
+## Class
+
+`instance.gen.ts` экспортирует класс `ApiInstance` и готовый экземпляр `instance`. Запросы становятся методами.
+
+```ts
+import { ApiInstance, instance } from './generated/api';
+
+await instance.getUserByName({ path: { username: 'alice' } });
+
+const api = new ApiInstance({ baseURL: 'https://example.org' });
+await api.getUserByName({ path: { username: 'alice' } });
+// GET https://example.org/users/alice
+```
+
+| Клиент | Параметры конструктора |
+| --- | --- |
+| axios | `CreateAxiosDefaults` |
+| fetches | `FetchesParams` |
+| ofetch | `FetchOptions` |
+
+Если подключён [собственный экземпляр](/ru/docs/apicraft/client-instances/), используйте `new ApiInstance()` без аргументов. Все обёртки используют ваш клиент. Хуки обращаются к экспортированному экземпляру `instance`.
+
+[Именование запросов](/ru/docs/apicraft/naming/) независимо от компоновки.

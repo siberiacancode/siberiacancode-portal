@@ -1,0 +1,173 @@
+---
+title: "Резервный вариант"
+description: "Переключение между двумя версиями reCAPTCHA при неудачной проверке, например с v3 на v2."
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ## Добавьте провайдер [#add-the-provider]
+
+    Для работы нужен `GoogleReCaptchaProvider`. Во Vue его можно настроить через компонент, composable или плагин.
+
+    ```vue tab="Component"
+    <template>
+      <GoogleReCaptchaProvider type="v3" siteKey="your_site_key">
+        <slot />
+      </GoogleReCaptchaProvider>
+    </template>
+
+    <script setup>
+    import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+    </script>
+    ```
+
+    ```vue tab="Composable"
+    <script setup>
+    import { useGoogleReCaptchaProvider } from '@google-recaptcha/vue';
+
+    useGoogleReCaptchaProvider({
+      type: 'v3',
+      siteKey: 'your_site_key'
+    });
+    </script>
+    ```
+
+    ```vue tab="Plugin"
+    <script setup>
+    import { createApp } from 'vue';
+    import { googleReCaptcha } from '@google-recaptcha/vue';
+
+    const app = createApp(App);
+
+    app.use(googleReCaptcha, {
+      type: 'v3',
+      siteKey: 'your_site_key'
+    });
+    </script>
+    ```
+
+  </Step>
+
+  <Step>
+    ## Создайте компонент проверки [#create-verification-component]
+
+    Компонент отправляет токен reCAPTCHA на сервер для проверки.
+
+    ```vue tab="Composable"
+    <script setup>
+    import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+    const googleReCaptcha = useGoogleReCaptcha();
+
+    const onVerify = async () => {
+      if (!googleReCaptcha.executeV3) {
+        console.log('Execute recaptcha not available');
+        return;
+      }
+
+      // [!code word:executeV3]
+      const token = await googleReCaptcha.executeV3('action');
+    };
+    </script>
+
+    <template>
+      <button @click="onVerify">verify</button>
+    </template>
+    ```
+
+    ```vue tab="Component"
+    <script setup>
+    import { GoogleReCaptchaV3 } from '@google-recaptcha/vue';
+
+    const onVerify = (token) => {
+      ...
+    };
+    </script>
+
+    <template>
+      <GoogleReCaptchaV3 action="custom_action" @verify="onVerify" />
+    </template>
+    ```
+
+  </Step>
+
+  <Step>
+    ## Покажите резервный компонент [#show-the-fallback-component]
+
+    Получив токен, проверьте его на сервере. Если проверка не прошла, запустите другую версию reCAPTCHA с собственным `siteKey`.
+
+    ```vue tab="Composable"
+    <script setup>
+    import { ref } from 'vue';
+    import { GoogleReCaptchaCheckbox, useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+    const showFallback = ref(false);
+    const googleReCaptcha = useGoogleReCaptcha();
+
+    const onVerify = async () => {
+      if (!googleReCaptcha.executeV3) {
+        console.log('Execute recaptcha not available');
+        return;
+      }
+
+      // [!code word:executeV3]
+      const token = await googleReCaptcha.executeV3('action');
+
+      try {
+        // your request with token
+        const response = await fetch('/api/verify', {
+          method: 'POST',
+          body: JSON.stringify({ token })
+        });
+        // ...
+      } catch {
+        showFallback.value = true;
+      }
+    };
+    </script>
+
+    <template>
+      <button @click="onVerify">verify</button>
+      <GoogleReCaptchaCheckbox
+        v-if="showFallback"
+        siteKey="your_v2_site_key"
+        @change="(token) => console.log(token)"
+      />
+    </template>
+    ```
+
+    ```vue tab="Component"
+    <script setup>
+    import { ref } from 'vue';
+    import { GoogleReCaptchaCheckbox, GoogleReCaptchaV3 } from '@google-recaptcha/vue';
+
+    const showFallback = ref(false);
+
+    const onVerify = async (token) => {
+      try {
+        // your request with token
+        const response = await fetch('/api/verify', {
+          method: 'POST',
+          body: JSON.stringify({ token })
+        });
+        // ...
+      } catch {
+        showFallback.value = true;
+      }
+    };
+    </script>
+
+    <template>
+      <GoogleReCaptchaV3 action="custom_action" @verify="onVerify" />
+      <GoogleReCaptchaCheckbox
+        v-if="showFallback"
+        siteKey="your_v2_site_key"
+        @change="(token) => console.log(token)"
+      />
+    </template>
+    ```
+
+  </Step>
+</Steps>

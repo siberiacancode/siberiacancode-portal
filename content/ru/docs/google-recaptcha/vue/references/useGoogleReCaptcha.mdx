@@ -1,0 +1,32 @@
+---
+title: "useGoogleReCaptcha"
+description: "Composable для доступа к Google reCAPTCHA во Vue."
+---
+
+```ts
+const {
+  instance,
+  isLoading,
+  language,
+  siteKey,
+  executeV3,
+  executeV2Invisible,
+  reset,
+  getResponse,
+  render
+} = useGoogleReCaptcha();
+```
+
+## Возвращаемое значение [#return-value]
+
+| Свойство             | Тип                                                                                                       | Описание                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `instance`           | `GoogleReCaptcha.Instance \| undefined`                                                                    | Экземпляр reCAPTCHA.                                                                        |
+| `isLoading`          | `boolean`                                                                                                  | Сценарий reCAPTCHA все еще загружается.                                                 |
+| `language`           | `string \| undefined`                                                                                      | Языковой код, используемый для reCAPTCHA.                                                          |
+| `siteKey`            | `string`                                                                                                   | Ключ сайта, используемый для reCAPTCHA.                                                               |
+| `executeV3`          | `(action: string) => Promise<string>`                                                                      | Выполняет проверку reCAPTCHA v3. Возвращает обещание, которое решается на токен проверки. |
+| `executeV2Invisible` | `(optWidgetId?: string) => Promise<void>`                                                                  | Исполняет невидимую проверку reCAPTCHA v2.                                                  |
+| `reset`              | `(optWidgetId?: string) => void`                                                                           | Сброс виджета reCAPTCHA.                                                                   |
+| `getResponse`        | `(optWidgetId?: string) => string`                                                                         | Получает текущий токен ответа reCAPTCHA.                                                     |
+| `render`             | `(container: string \| HTMLElement, parameters?: GoogleReCaptcha.Parameters, inherit?: boolean) => number` | Скриншоты из reCAPTCHA widget.                                                                  |

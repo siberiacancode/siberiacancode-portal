@@ -1,0 +1,104 @@
+---
+title: "Резервный вариант"
+description: "Переключение между двумя версиями reCAPTCHA при неудачной проверке, например с v3 на v2."
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ## Добавьте провайдер [#add-the-provider]
+
+    Сначала подключите основной провайдер reCAPTCHA. В примерах проверка начинается с v3.
+
+    ```tsx
+    import React from 'react';
+    import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+    export const App = () => (
+      <GoogleReCaptchaProvider type='v3' siteKey='your_site_key'>
+        ...
+      </GoogleReCaptchaProvider>
+    );
+    ```
+
+  </Step>
+
+  <Step>
+    ## Создайте компонент проверки [#create-verification-component]
+
+    Компонент отправляет токен reCAPTCHA на сервер для проверки.
+
+    ```tsx twoslash
+    import React from "react";
+    import { useGoogleReCaptcha } from "@google-recaptcha/react";
+
+    const App = () => {
+      const googleReCaptcha = useGoogleReCaptcha();
+
+      const onVerify = async () => {
+        if (!googleReCaptcha.executeV3) {
+          console.log("Execute recaptcha not available");
+          return;
+        }
+
+        // [!code word:"action"]
+        const token = await googleReCaptcha.executeV3("action");
+      };
+
+      return <button onClick={onVerify}>verify</button>;
+    };
+    ```
+
+  </Step>
+
+  <Step>
+    ## Покажите резервный компонент [#show-the-fallback-component]
+
+    Получив токен, проверьте его на сервере. Если проверка не прошла, запустите другую версию reCAPTCHA с собственным `siteKey`.
+
+    ```tsx twoslash
+    import React from "react";
+    import { useDisclosure } from "@siberiacancode/reactuse"; // [!code highlight]
+    import { GoogleReCaptchaCheckbox, useGoogleReCaptcha } from "@google-recaptcha/react"; // [!code highlight]
+
+    const App = () => {
+      const googleReCaptcha = useGoogleReCaptcha();
+      const fallbackRecaptcha = useDisclosure(); // [!code highlight]
+
+      const onVerify = async () => {
+        if (!googleReCaptcha.executeV3) {
+          console.log("Execute recaptcha not available");
+          return;
+        }
+
+        try {
+          // [!code word:"action"]
+          const token = await googleReCaptcha.executeV3("action");
+          // your request with token
+          const response = await fetch("/api/verify", {
+            method: "POST",
+            body: JSON.stringify({ token })
+          });
+          // ...
+        } catch {
+          fallbackRecaptcha.open();
+        }
+      };
+
+      return (
+        <>
+          <button onClick={onVerify}>verify</button>
+          {fallbackRecaptcha.opened && (
+            <GoogleReCaptchaCheckbox
+              // [!code word:"your_v2_site_key"]
+              onChange={(token) => console.log(token)}
+            />
+          )}
+        </>
+      );
+    };
+    ```
+
+  </Step>
+</Steps>

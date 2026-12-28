@@ -1,0 +1,110 @@
+---
+title: "Конфигурация"
+description: "Задайте источник, каталог вывода и настройки каждого API."
+---
+
+Экспортируйте массив из `apicraft.config.ts`. Каждый элемент описывает один API. Обязательны только `input` и `output`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/api',
+    instance: 'axios',
+    plugins: ['tanstack']
+  }
+]);
+```
+
+Запустите `npx apicraft generate`. В этом примере создаются типы, запросы axios и хуки React Query. Чтобы получить только типы, уберите `instance` и `plugins`.
+
+## Настройки [#options]
+
+| Параметр | По умолчанию | Цель |
+| --- | --- | --- |
+| [input](#input) | Обязательно | Прочитайте документ OpenAPI |
+| [output](#output) | Обязательно | Выберите, где писать файлы |
+| [baseUrl](#baseurl) | Нет префикса | Переместите префикс общего пути в клиент |
+| [instance](#instance) | Нет | Генерировать HTTP-запросы |
+| [nameBy](/ru/docs/apicraft/naming/) | `'operationId'` | Выберите имена функций |
+| [groupBy](/ru/docs/apicraft/structure/) | `'standalone'` | Выберите файлы или класс |
+| [плагины](/ru/docs/apicraft/plugins/) | TypeScript | Генерировать хуки, фикстуры или схемы |
+| [парсер](/ru/docs/apicraft/parser/) | Нет пользовательских настроек | Фильтр и преобразование спецификации |
+
+## Input
+
+Укажите файл YAML или JSON, URL либо объект, в котором `path` содержит источник или уже разобранный документ.
+
+```ts
+const input = {
+  path: 'https://example.org/openapi.json',
+  fetch: { headers: { Authorization: 'Bearer ' + process.env.API_TOKEN } }
+};
+```
+
+Передайте `input` в конфигурации. Для проверки изменений используйте [input.watch](/ru/docs/apicraft/cli/#watch-an-input). Источник можно также определить при генерации с помощью синхронной или асинхронной функции.
+
+```ts
+const input = async () => {
+  const response = await fetch('https://example.org/openapi.json', {
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` }
+  });
+  if (!response.ok) throw new Error(`OpenAPI download failed: ${response.status}`);
+  return response.json();
+};
+```
+
+## Output
+
+Укажите путь к папке или объект настроек. Выделите для каждой конфигурации отдельную папку.
+
+```ts
+const output = { path: './generated/api', clean: true, indexFile: true };
+```
+
+Включайте `clean` только для каталога генерации. Перед записью генератор удалит его содержимое.
+
+| Параметр | Цель |
+| --- | --- |
+| `indexFile` | Создайте индекс, который реэкспортирует файлы. Держите его включенным для импорта из каталога. |
+| `case` | Выберите `camelCase`, `PascalCase`, `snake_case` или `preserve`. |
+| `format` | Запустите `prettier` или `biome` или укажите `false` для отключения. |
+| `lint` | Запустите `eslint`, `oxlint` или `biome` или укажите `false` для отключения. |
+
+## BaseUrl
+
+Используйте `baseUrl: '/api'`, если пути в спецификации начинаются с `/api`. Apicraft уберёт префикс из запросов и задаст его на уровне клиента.
+
+| Этап | Значение |
+| --- | --- |
+| OpenAPI путь | `/api/users/{username}` |
+| Путь генерируемого запроса | `/users/{username}` |
+| Сгенерированный клиент `baseURL` | `/api` |
+| Запрос данных Alice | `/api/users/alice` |
+
+Если вы подключаете [собственный экземпляр](/ru/docs/apicraft/client-instances/), задайте хост и префикс самостоятельно. Например, укажите `baseURL: 'https://example.org/api'`. URL в `input` нужен только для загрузки спецификации.
+
+## Instance
+
+Выберите [axios](/ru/docs/apicraft/clients/axios/), [fetches](/ru/docs/apicraft/clients/fetches/) или [ofetch](/ru/docs/apicraft/clients/ofetch/). Используйте объект для клиентских опций.
+
+```ts
+const instance = { name: 'ofetch', raw: true } as const;
+```
+
+`raw` открывает доступ к статусу и заголовкам в ofetch. Все три клиента поддерживают [runtimeInstancePath](/ru/docs/apicraft/client-instances/) для подключения готового экземпляра.
+
+## Несколько API [#multiple-apis]
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './users.yaml', output: './generated/users', instance: 'axios' },
+  { input: './orders.yaml', output: './generated/orders', instance: 'fetches' }
+]);
+```
+
+CLI обрабатывает записи в порядке. Запросы импорта из соответствующего каталога вывода.

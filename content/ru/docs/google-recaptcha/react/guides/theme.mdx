@@ -1,0 +1,33 @@
+---
+title: "Тема"
+description: "Узнайте, как настроить внешний вид виджетов reCAPTCHA"
+---
+
+В настройках провайдера можно выбрать тему light или dark для v3, v2 Invisible и v2 Checkbox.
+
+```tsx
+<GoogleReCaptchaProvider
+  type='v3'
+  siteKey='your_site_key'
+  theme='dark | light' //[!code highlight]
+>
+  {children}
+</GoogleReCaptchaProvider>
+```
+
+### Настройка значка [#badge-customization]
+
+Для v2 невидимый и v3, настроить положение значка и размер:
+
+```tsx
+<GoogleReCaptchaProvider
+  type='v3 | v2-invisible'
+  siteKey='your_site_key'
+  explicit={{
+    badge: 'bottomright | bottomleft | inline', //[!code highlight]
+    size: 'normal | compact' //[!code highlight]
+  }}
+>
+  {children}
+</GoogleReCaptchaProvider>
+```

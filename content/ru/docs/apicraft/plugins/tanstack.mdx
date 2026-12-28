@@ -1,0 +1,86 @@
+---
+title: "TanStack Query"
+description: "Генерация хуков запросов, Suspense и мутаций для React."
+---
+
+Добавьте `plugins: ['tanstack']` в [пример с axios](/ru/docs/apicraft/#generate-a-client) и запустите `npx apicraft generate`. Разместите компонент внутри `QueryClientProvider`.
+
+```tsx
+import { useGetUserByNameQuery } from './generated/api';
+
+export function UserName() {
+  const { data } = useGetUserByNameQuery({
+    request: { path: { username: 'alice' } },
+    params: { staleTime: 60_000 }
+  });
+
+  return data?.status === 200 ? <span>{data.data.name}</span> : null;
+}
+```
+
+Компонент покажет **Alice** после успешного запроса `GET /users/alice`. Результат считается актуальным одну минуту.
+
+## Выберите сгенерированного помощника [#choose-a-generated-helper]
+
+```text
+getUserByName
+├─ Render in React    → useGetUserByNameQuery
+├─ Suspend on load    → useGetUserByNameSuspenseQuery
+├─ Prefetch           → getUserByNameQueryOptions
+├─ Invalidate a group → getUserByNameQueryKey
+└─ Trigger manually   → useGetUserByNameMutation
+```
+
+Для каждой операции генератор создаёт функции для запросов, Suspense и мутаций. Используйте запросы для чтения с кешированием, а мутации для записи.
+
+## Параметры и результат [#parameters-and-result]
+
+- `request` содержит [HTTP аргументы](/ru/docs/apicraft/requests/). В `params` передаются параметры React Query, например `enabled`, `staleTime` и `select`.
+- `data` зависит от того, какой выбран [Результат клиента](/ru/docs/apicraft/clients/). axios и fetches возвращают полный ответ, ofetch по умолчанию возвращает тело.
+- `error` включает объявленный тип HTTP-ошибки и `DefaultError` из React Query. Функции запросов принимают `TData` и `TError`.
+
+Хук учитывает [имя](/ru/docs/apicraft/naming/) и [файловая структура](/ru/docs/apicraft/structure/) запроса. В режиме классов используется экспортированный `instance`.
+
+## Префект и недействительность [#prefetch-and-invalidate]
+
+```ts
+import type { QueryClient } from '@tanstack/react-query';
+import { getUserByNameQueryKey, getUserByNameQueryOptions } from './generated/api';
+
+export async function preload(client: QueryClient, username: string) {
+  const options = getUserByNameQueryOptions({ request: { path: { username } } });
+  await client.prefetchQuery(options);
+  return client.getQueryData(options.queryKey);
+}
+
+export function invalidateUsers(client: QueryClient) {
+  return client.invalidateQueries({ queryKey: [getUserByNameQueryKey] });
+}
+```
+
+Ключ начинается с идентификатора операции и включает значения пути, строки запроса и тела. Заголовки и настройки клиента в него не входят. При смене аккаунта очистите или изолируйте кеш.
+
+Например, ключ запроса для Alice — `['getUserByNameQueryKey', { username: 'alice' }]`. Чтобы обновить данные только для Alice, инвалидируйте этот ключ. Для всех пользователей используйте `[getUserByNameQueryKey]`.
+
+## Suspense
+
+Вызовите `useGetUserByNameSuspenseQuery({ request: { path: { username } } })` внутри Suspense. Ключ совпадает с ключом обычного запроса. Для повторного использования настроек Suspense применяйте `getUserByNameSuspenseQueryOptions`.
+
+## Мутации [#mutations]
+
+Добавьте [Операция загрузки аватара](/ru/docs/apicraft/forms/) и повторите генерацию. Передайте поля запроса в `mutate` или `mutateAsync`. Поля конкретного вызова заменяют значения по умолчанию из `request` на верхнем уровне.
+
+```tsx
+import { useUploadAvatarMutation } from './generated/api';
+
+export function Upload({ file }: { file: File }) {
+  const upload = useUploadAvatarMutation({ params: { retry: false } });
+  return (
+    <button disabled={upload.isPending} onClick={() => upload.mutate({ body: { file } })}>
+      Upload
+    </button>
+  );
+}
+```
+
+После успешной загрузки `upload.isSuccess` становится `true`. Операция [Пример конечной точки](/ru/docs/apicraft/forms/) возвращает статус 204 без тела. Хуки мутаций принимают `TError` и `TContext`.

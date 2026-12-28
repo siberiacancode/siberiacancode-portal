@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "---Начало работы---",
+    "index",
+    "snapshots",
+    "---Справочник API---",
+    "component",
+    "hooks",
+    "utilities"
+  ]
+}

@@ -1,0 +1,60 @@
+---
+title: "v2 Invisible"
+description: "Запустите проверку по нажатию кнопки и получите токен в колбэке. Google может показать дополнительное задание."
+---
+
+import { ReactDemo } from '@/components/recaptcha/ReactDemo';
+
+## Демо [#demo]
+
+<ReactDemo type='v2-invisible' />
+
+## Использование [#usage]
+
+Вызовите `googleReCaptcha.executeV2Invisible()` для запуска проверки. Тип результата — `Promise<void>`. Перед передачей токена в колбэк виджета Google может показать задание.
+
+Задайте для `explicit.container` ID элемента внутри провайдера. В примере `onToken` получает токен через `explicit.callback`. Из этого обработчика отправьте токен на сервер для проверки.
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaProvider, useGoogleReCaptcha } from '@google-recaptcha/react';
+
+function VerifyButton() {
+  const googleReCaptcha = useGoogleReCaptcha();
+
+  const onVerify = async () => {
+    if (!googleReCaptcha.instance || !googleReCaptcha.executeV2Invisible) return;
+
+    try {
+      await googleReCaptcha.executeV2Invisible();
+    } catch (error) {
+      console.error('Verification failed', error);
+    }
+  };
+
+  return (
+    <button
+      type='button'
+      disabled={googleReCaptcha.isLoading || !googleReCaptcha.instance}
+      onClick={onVerify}
+    >
+      Verify
+    </button>
+  );
+}
+
+export function App({ onToken }: { onToken: (token: string) => void }) {
+  return (
+    <GoogleReCaptchaProvider
+      type='v2-invisible'
+      siteKey='your_site_key'
+      explicit={{ container: 'recaptcha', callback: onToken }}
+    >
+      <div id='recaptcha' />
+      <VerifyButton />
+    </GoogleReCaptchaProvider>
+  );
+}
+```
+
+Если вы используете [GoogleReCaptchaBadge](/ru/docs/google-recaptcha/react/references/GoogleReCaptchaBadge/) вместо контейнера, передайте обработчик токенов в его реквизит `onChange`.

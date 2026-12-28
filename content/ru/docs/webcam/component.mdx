@@ -1,0 +1,40 @@
+---
+title: "Компонент Webcam"
+description: "Предпросмотр видео с камеры или из готового MediaStream."
+---
+
+## Пропсы [#props]
+
+`Webcam` принимает пропсы элемента video, в том числе `muted`, `playsInline` и `onLoadedMetadata`. Чтобы получить доступ к элементу, передайте ref.
+
+| Проп                   | Тип                               | Цель                                           |
+| ---------------------- | ---------------------------------- | ------------------------------------------------- |
+| `stream`               | `MediaStream`                      | Отображение существующего потока.                       |
+| `mirrored`             | `boolean`                          | Переверните предварительный просмотр горизонтально.                    |
+| `frontCamera`          | `boolean`                          | Запросите переднюю камеру.                         |
+| `mainCamera`           | `boolean` или ярлыки камеры | Выберите главное устройство по его маркировке.              |
+| `cameraResolutionType` | `HD`, `FHD`, `QHD`, `UHD`          | Выберите предварительное разрешение.                       |
+| `cameraResolutionMode` | `ideal`, `exact`, `min`, `max`     | Укажите, как предустановка ограничивает трек.      |
+| `videoConstraints`     | `MediaTrackConstraints`            | Установите дополнительные ограничения видео.                 |
+| `audioConstraints`     | `MediaTrackConstraints`            | Настройте звуковую дорожку.                        |
+| `requestTimeLimit`     | `number`                           | Установите лимит времени в миллисекундах для запроса. |
+
+## События [#events]
+
+- `onRequest()` запускается, когда компонент запрашивает поток.
+- `onStart(stream)` принимает активный поток.
+- `onStop(stream?)` сообщает о остановленном потоке.
+- `onError(error)` получает ошибку, если запрос не выполняется.
+
+```tsx
+<Webcam
+  frontCamera
+  cameraResolutionType='HD'
+  cameraResolutionMode='ideal'
+  onError={(error) => console.error(error.message)}
+/>
+```
+
+## Дочерние элементы [#children]
+
+Передайте React-элемент или функцию с аргументами `element`, `getCanvas` и `getSnapshot`. Полный пример см. в разделе [Снимки](/ru/docs/webcam/snapshots/).

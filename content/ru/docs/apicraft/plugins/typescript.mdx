@@ -1,0 +1,53 @@
+---
+title: "TypeScript"
+description: "Генерация моделей и типов операций по OpenAPI."
+---
+
+Apicraft по умолчанию включает TypeScript. Запустите `npx apicraft generate` с конфигурацией [Спецификация пользователей](/ru/docs/apicraft/#example-specification).
+
+```ts
+import type { User, GetUserByNameResponses } from './generated/api';
+
+const user: User = { name: 'Alice' };
+type Found = GetUserByNameResponses[200]; // User
+```
+
+## Генерируемые типы [#generated-types]
+
+Схема `User` дает эту декларацию в `types.gen.ts`.
+
+```ts
+export type User = { name: string };
+```
+
+`GetUserByNameResponse` объединяет тела успешных ответов, а `GetUserByNameError` — тела ошибок. Для выбора конкретного статуса используйте карты с именами во множественном числе. Все сгенерированные типы перечислены в разделе [Справочник TypeScript](/ru/docs/apicraft/types/).
+
+## Выполняйте операцию через сгенерированные файлы [#follow-an-operation-through-the-generated-files]
+
+```text
+getUserByName
+├─ Input      → GetUserByNameData
+├─ Success
+│  ├─ By status → GetUserByNameResponses
+│  └─ Any body  → GetUserByNameResponse
+└─ Error
+   ├─ By status → GetUserByNameErrors
+   └─ Any body  → GetUserByNameError
+```
+
+Когда подключён [клиент](/ru/docs/apicraft/clients/), тип `GetUserByNameRequestParams` адаптирует входные данные для вызова, убирая `url` и добавляя `config`. Фактический результат клиента описывает `Awaited<ReturnType<typeof getUserByName>>`.
+
+## Настройки [#options]
+
+Для родных TypeScript enums установите `plugins: [{ name: 'typescript', enums: 'typescript' }]` в [ваша конфигурация](/ru/docs/apicraft/configuration/).
+
+| Параметр | Цель |
+| --- | --- |
+| `enums` | Булевый, `javascript`, `typescript`, `typescript-const` или объект с `enabled`, `mode`, `case` и `constantsIgnoreNull` |
+| `case` | `camelCase`, `PascalCase`, `snake_case` или `preserve` |
+| `definitions`, `requests`, `responses`, `errors`, `webhooks` | Настройка имен по категориям с использованием строки имен, функции или объекта с `name` и `case` |
+| `responses.response`, `errors.error`, `webhooks.payload` | Наименование единственного тела или типа полезной нагрузки |
+| `output` | Установите имя файла сгенерированного типа |
+| `exportFromIndex` | Настройка на `false`, чтобы исключить типы из выходного индекса |
+
+Плагины запросов Apicraft опираются на стандартные имена типов и путь к файлу. Сохраните эти настройки при генерации запросов. После переименования типов проверьте типизацию проекта. Для проверки данных во время выполнения добавьте [Zod](/ru/docs/apicraft/plugins/zod/) или [Valibot](/ru/docs/apicraft/plugins/valibot/).

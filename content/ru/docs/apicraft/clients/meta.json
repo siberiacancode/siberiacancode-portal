@@ -1,0 +1,4 @@
+{
+  "title": "Клиенты",
+  "pages": ["index", "axios", "fetches", "ofetch"]
+}

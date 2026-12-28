@@ -1,0 +1,24 @@
+---
+title: "Глобальная обработка ошибок"
+description: "Обрабатывайте ошибки запросов в одном месте с помощью перехватчиков ответов."
+---
+
+## Перехватчики ответов [#response-interceptors]
+
+Вы можете справиться с ошибками по всему миру, установив перехватчики ответа.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: '/api'
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error(error);
+    return Promise.reject(error);
+  }
+);
+```

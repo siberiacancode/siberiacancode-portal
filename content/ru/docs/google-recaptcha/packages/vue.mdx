@@ -1,0 +1,177 @@
+---
+title: "Vue"
+description: "Компоненты и composables Google reCAPTCHA для Vue."
+---
+
+[Откройте руководство по установке и ссылку на API](/ru/docs/google-recaptcha/vue/)
+
+Пакет для Vue 3 содержит composables, компоненты и провайдеры для Vue Composition API. Поддерживаются все версии reCAPTCHA, включая v3, v2-invisible и v2-checkbox.
+
+## Установка [#installation]
+
+Установите пакет Vue с помощью предпочтительного диспетчера пакетов:
+
+```package-install
+npm install @google-recaptcha/vue
+```
+
+## Настройка провайдера [#provider-setup]
+
+Выберите подходящий для приложения способ подключения reCAPTCHA во Vue — **Plugin**, **Provider Component** или **Composable**.
+
+```ts tab="Plugin" title="main.ts"
+import { createApp } from 'vue';
+import { googleReCaptcha } from '@google-recaptcha/vue';
+
+import App from './App.vue';
+
+const app = createApp(App);
+
+app.use(googleReCaptcha, {
+  type: 'v3',
+  siteKey: 'your_site_key'
+});
+app.mount('#app');
+```
+
+```vue tab="Provider Component"
+<template>
+  <GoogleReCaptchaProvider type="v3" site-key="your_site_key">
+    <slot />
+  </GoogleReCaptchaProvider>
+</template>
+
+<script setup>
+import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+</script>
+```
+
+```vue tab="Composable"
+<script setup>
+import { useGoogleReCaptchaProvider } from '@google-recaptcha/vue';
+
+useGoogleReCaptchaProvider({
+  type: 'v3',
+  siteKey: 'your_site_key'
+});
+</script>
+```
+
+## Примеры использования [#usage-examples]
+
+### V3
+
+[Google ReCaptcha v3](https://developers.google.com/recaptcha/docs/v3) оценивает каждый запрос по действиям пользователя на сайте без дополнительных заданий. Используйте оценку, чтобы выбрать дальнейшее действие.
+
+```vue tab="Composable"
+<script setup>
+import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+const googleReCaptcha = useGoogleReCaptcha();
+
+const onVerify = async () => {
+  if (!googleReCaptcha.executeV3) {
+    console.log('Execute recaptcha not available');
+    return;
+  }
+
+  // [!code word:executeV3]
+  const token = await googleReCaptcha.executeV3('action');
+  ...
+};
+</script>
+
+<template>
+  <button @click="onVerify">Verify</button>
+</template>
+```
+
+```vue tab="Component"
+<script setup>
+import { GoogleReCaptchaV3 } from '@google-recaptcha/vue';
+
+const token = ref('');
+</script>
+
+<template>
+  <GoogleReCaptchaV3 v-model="token">
+    <button>Verify</button>
+  </GoogleReCaptchaV3>
+</template>
+```
+
+### V2 невидимый [#v2-invisible]
+
+[Google ReCaptcha v2 невидимый](https://developers.google.com/recaptcha/docs/display) работает в фоне без ввода кодов и решения головоломок. Сервис анализирует поведение посетителя, чтобы отличить человека от бота.
+
+```vue
+<script setup>
+import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+const googleReCaptcha = useGoogleReCaptcha();
+
+const onVerify = async () => {
+  if (!googleReCaptcha.executeV2Invisible) {
+    console.log('Execute recaptcha not available');
+    return;
+  }
+
+  // [!code word:executeV2Invisible()]
+  const token = await googleReCaptcha.executeV2Invisible();
+  ...
+};
+</script>
+
+<template>
+  <button @click="onVerify">Verify</button>
+</template>
+```
+
+### V2 Checkbox [#v2-checkbox]
+
+При взаимодействии с [Google ReCaptcha v2 Checkbox](https://developers.google.com/recaptcha/docs/display) сервис анализирует поведение пользователя, чтобы отличить человека от бота. При подозрительной активности Google может предложить дополнительное задание, например выбрать изображения или решить головоломку.
+
+```vue
+<script setup>
+import { GoogleReCaptchaCheckbox } from '@google-recaptcha/vue';
+
+const onChange = (token) => console.log(token);
+</script>
+
+<template>
+  <GoogleReCaptchaCheckbox @change="onChange" />
+</template>
+```
+
+## Режим Enterprise [#enterprise-mode]
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+```vue
+<script setup>
+import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+</script>
+
+<template>
+  <!-- [!code word:is-enterprise] -->
+  <GoogleReCaptchaProvider type="v3" site-key="your_enterprise_site_key" is-enterprise>
+    ...
+  </GoogleReCaptchaProvider>
+</template>
+```
+
+Корпоративный режим поддерживает некоторые действия для лучшей оценки риска и предоставляет подробную аналитику взаимодействия с пользователем.
+
+```vue
+<script setup>
+import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+const googleReCaptcha = useGoogleReCaptcha();
+
+  const onClick = async () => {
+    // [!code word:'action']
+    const token = await googleReCaptcha.executeV3('action');
+    ...
+  };
+</script>
+```

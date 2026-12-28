@@ -1,0 +1,69 @@
+---
+title: "Явный рендеринг"
+description: "Настройка явного рендеринга reCAPTCHA."
+---
+
+## Что такое явный и зачем он вам нужен? [#what-is-explicit-and-why-do-you-need-it]
+
+Параметр `explicit` определяет, как и где появляется виджет reCAPTCHA. По умолчанию виджет отображается автоматически. С помощью `explicit` можно управлять рендерингом вручную.
+
+## Конфигурирование эксплицитно для всех типов reCAPTCHA [#configuring-explicit-for-all-recaptcha-types]
+
+Параметр `explicit` доступен для v2-checkbox, v2-invisible и v3. Типы описаны в интерфейсах провайдера.
+
+- `GoogleReCaptchaV2CheckBoxProviderProps` - для v2-checkbox
+- `GoogleReCaptchaV2InvisibleProviderProps` - для v2-невидимого
+- `GoogleReCaptchaV3ProviderProps` - для v3
+
+## V2 Checkbox
+
+Для v2-checkbox параметр `explicit` по умолчанию равен `true`. Поместите компонент `GoogleReCaptchaCheckbox` туда, где должен появиться виджет.
+
+```tsx
+<GoogleReCaptchaProvider type='v2-checkbox' siteKey='your_site_key'>
+  <GoogleReCaptchaCheckbox />
+</GoogleReCaptchaProvider>
+```
+
+Вместо [Компонент `GoogleReCaptchaCheckbox`](/ru/docs/google-recaptcha/react/references/GoogleReCaptchaCheckbox/) можно настроить виджет напрямую через `explicit` [параметр](/ru/docs/google-recaptcha/react/references/GoogleReCaptchaProvider/#v2-checkbox-props). Это даёт больше контроля над рендерингом.
+
+```tsx
+<GoogleReCaptchaProvider
+  type='v2-checkbox'
+  siteKey='your_site_key'
+  explicit={{
+    container: 'container',
+    callback: (token) => console.log('Token:', token)
+  }}
+>
+  <div id='container' />
+</GoogleReCaptchaProvider>
+```
+
+## V3 и v2 Невидимые [#v3-and-v2-invisible]
+
+Для v3 и v2-invisible настройте значок через `explicit` [объект](/ru/docs/google-recaptcha/react/references/GoogleReCaptchaProvider/#v3-props) либо используйте `explicit: true` вместе с `GoogleReCaptchaBadge` для ручного размещения. Положение и размер значка задаются в объекте `explicit`.
+
+```tsx
+<GoogleReCaptchaProvider
+  type='v3 | v2-invisible'
+  siteKey='your_site_key'
+  explicit={{
+    container: 'container',
+    badge: 'bottomleft',
+    size: 'compact'
+  }}
+>
+  <div id='container' />
+</GoogleReCaptchaProvider>
+```
+
+### Явный рендеринг [#using-explicit]
+
+По умолчанию значок reCAPTCHA появляется в правом нижнем углу. Чтобы изменить расположение, используйте `explicit: true` и [Компонент `GoogleReCaptchaBadge`](/ru/docs/google-recaptcha/react/references/GoogleReCaptchaBadge/).
+
+```tsx
+<GoogleReCaptchaProvider type='v3 | v2-invisible' siteKey='your_site_key' explicit>
+  <GoogleReCaptchaBadge />
+</GoogleReCaptchaProvider>
+```

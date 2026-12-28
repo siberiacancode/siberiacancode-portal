@@ -1,0 +1,67 @@
+---
+title: "Парсер и фильтры"
+description: "Отберите операции и переиспользуемые компоненты перед генерацией клиента."
+---
+
+## Выберите тег [#select-a-tag]
+
+Добавьте `tags: [Users]` рядом с `operationId: getUserByName` в [Спецификация пользователей](/ru/docs/apicraft/). Оставьте [загрузка операции](/ru/docs/apicraft/forms/) без тега. Конфигурация сохранит поиск пользователя и связанную модель, исключив загрузку файла.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/users',
+    parser: { filters: { tags: { include: ['Users'] } } },
+    instance: 'axios',
+    nameBy: 'operationId',
+    groupBy: 'standalone'
+  }
+]);
+```
+
+Запустите `npx apicraft generate` и проверьте наличие в `generated/users/types.gen.ts` функции `GetUserByNameData`. Все плагины этой конфигурации получают отфильтрованную спецификацию.
+
+## Фильтр по операции или компоненту [#filter-by-operation-or-component]
+
+Используйте массивы `include` и `exclude`. В пределах категории исключения имеют приоритет. Сопоставляйте метод и исходный путь до удаления префикса `baseUrl`.
+
+```ts
+const parser = {
+  filters: {
+    operations: { include: ['GET /users/{username}'], exclude: ['POST /avatar'] },
+    deprecated: false,
+    orphans: true
+  }
+};
+```
+
+| Фильтр | Значения |
+| --- | --- |
+| `operations` | HTTP-метод и путь, такие как `GET /users/{username}` |
+| `tags` | Теги операций |
+| `schemas`, `parameters`, `requestBodies`, `responses` | Названия в соответствующей коллекции компонентов OpenAPI |
+| `deprecated` | Настройка `false` для пропуска устаревших ресурсов |
+| `orphans` | Настроен на `true`, чтобы сохранить нессылочные компоненты, полезные для [Faker](/ru/docs/apicraft/plugins/faker/) |
+| `preserveOrder` | Сохраняйте порядок ключей при переписывании ввода |
+
+## Трансформация моделей [#transform-models]
+
+Используйте `parser.transforms`, чтобы изменить модель до поколения TypeScript.
+
+```ts
+const parser = {
+  transforms: {
+    enums: { enabled: true, mode: 'root' as const },
+    readWrite: { enabled: true }
+  }
+};
+```
+
+Выберите `root` для общих перечислений или `inline`, чтобы определять их по месту использования. С помощью `readWrite` разделите входные и выходные типы для свойств с пометками `readOnly` и `writeOnly`. Синтаксис перечислений задаётся через [Плагин TypeScript](/ru/docs/apicraft/plugins/typescript/).
+
+## Валидация [#validation]
+
+Задайте для `parser.validate_EXPERIMENTAL` значение `'warn'` для вывода диагностики или `'strict'` для остановки генерации при ошибках проверки спецификации. Для проверки HTTP-данных во время выполнения используйте [Zod](/ru/docs/apicraft/plugins/zod/) или [Valibot](/ru/docs/apicraft/plugins/valibot/).

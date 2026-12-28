@@ -1,0 +1,76 @@
+---
+title: "Vite"
+description: "Интеграция Google reCAPTCHA с Vite."
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ## Установка [#installation]
+
+    Установите необходимый пакет с помощью предпочтительного менеджера пакетов:
+
+    ```package-install
+    npm install @google-recaptcha/react
+    ```
+
+  </Step>
+
+  <Step>
+    ## Настройка провайдера [#provider-setup]
+
+    Оберните приложение `GoogleReCaptchaProvider` в корневой компонент:
+
+    ```tsx
+    // src/main.tsx
+    import React from 'react';
+    import ReactDOM from 'react-dom/client';
+    import { GoogleReCaptchaProvider } from '@google-recaptcha/react'; // [!code highlight]
+
+    import App from './App';
+
+    ReactDOM.createRoot(document.getElementById('root')!).render(
+      <React.StrictMode>
+        <GoogleReCaptchaProvider
+          type="v3"
+          siteKey="your_site_key"
+        >
+          <App />
+        </GoogleReCaptchaProvider>
+      </React.StrictMode>
+    );
+    ```
+
+  </Step>
+
+  <Step>
+    ## Использование в клиентском компоненте [#client-component-usage]
+
+    Создайте компонент для использования reCAPTCHA:
+
+    ```tsx
+    import type { FormEvent } from 'react';
+    import { useGoogleReCaptcha } from '@google-recaptcha/react';
+
+    export const Form = () => {
+      const googleReCaptcha = useGoogleReCaptcha();
+
+      const onSubmit = async (event: FormEvent) => {
+        event.preventDefault();
+
+        const token = await googleReCaptcha.executeV3('action');
+        ...
+      };
+
+      return (
+        <form onSubmit={onSubmit}>
+          ...
+          <button type="submit">Submit</button>
+        </form>
+      );
+    }
+    ```
+
+  </Step>
+</Steps>

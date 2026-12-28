@@ -1,0 +1,76 @@
+---
+title: "Собственный экземпляр"
+description: "Настройте общий базовый URL, заголовки и перехватчики для сгенерированных запросов."
+---
+
+Импортируйте готовый HTTP-клиент через `runtimeInstancePath`. В этом примере все запросы идут на `https://example.org/api` с одинаковым тайм-аутом.
+
+## 1. Экспортируйте клиент [#1-export-your-client]
+
+Создайте `src/http.ts` вне каталога генерации и добавьте именованный экспорт `instance`.
+
+```ts
+import axios from 'axios';
+
+export const instance = axios.create({
+  baseURL: 'https://example.org/api',
+  timeout: 5000
+});
+```
+
+## 2. Подключите его к Apicraft [#2-connect-it-to-apicraft]
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated/api',
+    instance: { name: 'axios', runtimeInstancePath: './src/http.ts' }
+  }
+]);
+```
+
+Укажите путь относительно каталога запуска `npx apicraft generate`. Если в спецификации уже есть `/api`, задайте для [baseUrl](/ru/docs/apicraft/configuration/#baseurl) значение `'/api'`, чтобы префикс не дублировался.
+
+## 3.Вызов генерируемой функции [#3-call-the-generated-function]
+
+```ts
+import { getUserByName } from './generated/api';
+
+await getUserByName({ path: { username: 'alice' } });
+// GET https://example.org/api/users/alice
+```
+
+## Fetches
+
+Замените `instance.name` на `'fetches'`, а содержимое `src/http.ts` — на код ниже. Задайте общие заголовки один раз для всех запросов.
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+export const instance = fetches.create({
+  baseURL: 'https://example.org/api',
+  headers: { 'X-Tenant': 'north' }
+});
+```
+
+## Ofetch
+
+Замените `instance.name` на `'ofetch'` и экспортируйте клиент ofetch.
+
+```ts
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from 'ofetch';
+import { ofetch } from 'ofetch';
+
+interface Instance extends $Fetch {
+  <Data>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<Data>;
+}
+
+export const instance: Instance = ofetch.create({ baseURL: 'https://example.org/api' });
+```
+
+Для [Необработанные ответы](/ru/docs/apicraft/clients/ofetch/#raw-responses) укажите `raw: true` вместе с `name` и `runtimeInstancePath`. Клиент должен реализовать `.raw()`.
+
+Если клиент преобразует данные, [Охарактеризуйте новые типы](/ru/docs/apicraft/custom-types/) в том же файле.

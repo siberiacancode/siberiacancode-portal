@@ -1,0 +1,70 @@
+---
+title: "checkGoogleReCaptchaInjected"
+description: "Проверяет, подключён ли к документу скрипт Google reCAPTCHA."
+---
+
+## Импорт [#import]
+
+```ts
+import { checkGoogleReCaptchaInjected } from '@google-recaptcha/core';
+```
+
+## Использование [#usage]
+
+```ts
+checkGoogleReCaptchaInjected();
+```
+
+## Возвращаемое значение [#return]
+
+Возвращает `true`, если скрипт reCAPTCHA уже подключён, иначе `false`.
+
+## Примеры [#examples]
+
+### Базовый [#basic]
+
+```ts
+if (checkGoogleReCaptchaInjected()) {
+  console.log('Script already loaded');
+}
+```
+
+### С загрузкой скрипта [#with-script-loading]
+
+```ts
+if (!checkGoogleReCaptchaInjected()) {
+  injectGoogleReCaptchaScript({
+    render: 'explicit',
+    onload: () => console.log('Script loaded')
+  });
+}
+```
+
+### С очисткой [#with-cleanup]
+
+```ts
+if (checkGoogleReCaptchaInjected()) {
+  removeGoogleReCaptchaScript();
+}
+```
+
+## Подробности [#details]
+
+### Проверка наличия скрипта [#script-detection]
+
+Проверка на:
+
+- Теги сценариев с источником reCAPTCHA
+- Исключая статические ресурсы
+- Стандартные и корпоративные версии
+
+### Производительность [#performance]
+
+- Синхронная операция
+- Поиск в DOM
+- Нет сетевых запросов
+
+## Смотрите также [#see-also]
+
+- [`injectGoogleReCaptchaScript`](/ru/docs/google-recaptcha/core/references/injectGoogleReCaptchaScript/)
+- [`removeGoogleReCaptchaScript`](/ru/docs/google-recaptcha/core/references/removeGoogleReCaptchaScript/)

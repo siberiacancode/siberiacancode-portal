@@ -1,0 +1,134 @@
+---
+title: "axios"
+description: "Генерация типизированных запросов с axios."
+---
+
+## Использование [#usage]
+
+Сохраните это как `apicraft.config.ts` рядом с [api.yaml](/ru/docs/apicraft/#example-specification).
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios' }
+]);
+```
+
+Запустите `npx apicraft generate`. Затем вызовите `GET /users/alice` из приложения.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({
+  path: { username: 'alice' },
+  config: { timeout: 5000 }
+});
+
+console.log(response.status); // 200
+console.log(response.data);   // { name: 'Alice' }
+```
+
+## Параметры [#parameters]
+
+| Аргумент | Как это использует axios |
+| --- | --- |
+| `path` | Заменяет параметры URL. Эта конечная точка требует `username`. |
+| `query` | Передаётся в axios как `params`. |
+| `headers` | Отправляет заголовки, заявленные операцией. |
+| `body` | Передаётся в axios как `data`. |
+| `config` | Необязательный `Partial<AxiosRequestConfig>`, применяется последним. Например, `{ timeout: 5000 }`. |
+
+От операции зависит, какие [поля запроса](/ru/docs/apicraft/requests/) доступны. [nameBy](/ru/docs/apicraft/naming/) задаёт имя функции, а [groupBy](/ru/docs/apicraft/structure/) — путь импорта или класс.
+
+## Как Apicraft создает запрос axios [#how-apicraft-builds-an-axios-request]
+
+[операция обновления](/ru/docs/apicraft/requests/#send-a-typed-request) принимает параметры пути и строки запроса, заголовок и тело в формате JSON. Используйте имена из OpenAPI.
+
+```ts
+import { updateUser } from './generated/api';
+
+const response = await updateUser({
+  path: { username: 'alice' },
+  query: { notify: true },
+  headers: { 'X-Tenant': 'north' },
+  body: { name: 'Alice Smith' }
+});
+
+if (response.status === 200) console.log(response.data.name); // Alice Smith
+```
+
+```text
+updateUser(params)
+└─ instance.request
+   ├─ method   PATCH
+   ├─ url      /users/alice
+   ├─ params   { notify: true }
+   ├─ headers  { 'X-Tenant': 'north' }
+   └─ data     { name: 'Alice Smith' }
+```
+
+Генератор передаёт `query` как `params` в axios, а `body` — как `data`. Для [формы](/ru/docs/apicraft/forms/) тело сначала сериализуется. Настройки `config` применяются последними, поэтому в этом примере `config.headers` заменит сгенерированные заголовки.
+
+## Чтение результата [#read-the-result]
+
+Ответ содержит метаданные axios, в том числе `headers`, `statusText` и `config`. У операции обновления два варианта успешного ответа. Перед чтением тела проверьте `status`.
+
+```text
+response.status
+├─ 200 → response.data is User
+└─ 204 → no body
+```
+
+Подробнее о диапазонах статусов, отклонённых запросах и настройке обработки ошибок см. [Типы ответов](/ru/docs/apicraft/responses/) и `validateStatus`.
+
+## Собственный экземпляр клиента [#custom-runtime-instance]
+
+Добавьте именованный экспорт `instance` в `src/http.ts` вне каталога генерации.
+
+```ts
+import axios from 'axios';
+
+export const instance = axios.create({
+  baseURL: 'https://example.org/api',
+  timeout: 5000
+});
+```
+
+В `apicraft.config.ts` замените `instance: 'axios'` на настройку ниже и повторите генерацию.
+
+```ts
+instance: { name: 'axios', runtimeInstancePath: './src/http.ts' }
+```
+
+Теперь функция вызывает `instance.request()` у вашего клиента. Тот же запрос отправляется на `https://example.org/api/users/alice`.
+
+## Типы Runtime [#runtime-types]
+
+Чтобы обернуть тело успешного ответа, добавьте этот перехватчик и его тип в `src/http.ts`.
+
+```ts
+instance.interceptors.response.use(response => {
+  response.data = { result: response.data };
+  return response;
+});
+
+export type ApicraftApiData<Data, _Status> = { result: Data };
+```
+
+Повторите генерацию клиента. Теперь TypeScript учитывает новую структуру.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+if (response.status === 200) console.log(response.data.result.name); // Alice
+```
+
+| Экспорт из `src/http.ts` | Описание |
+| --- | --- |
+| `ApicraftApiData<Data, Status>` | Успешный `response.data` по статусу |
+| `ApicraftApiError<Body, Status>` | Тело HTTP-ошибки в `error.response?.data` |
+| `ApicraftApiResponse<Response>` | Весь ответ axios, включая пользовательские метаданные |
+
+Экспортируйте только те [переопределения](/ru/docs/apicraft/custom-types/), которые реализованы в коде. Сами по себе псевдонимы типов не меняют данные HTTP. Исходные сигнатуры приведены в разделе [Типы клиентов](/ru/docs/apicraft/types/#client-types).

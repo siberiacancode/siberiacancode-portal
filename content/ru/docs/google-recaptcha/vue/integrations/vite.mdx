@@ -1,0 +1,69 @@
+---
+title: "Vite"
+description: "Интеграция Google reCAPTCHA с Vite."
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ## Установка [#installation]
+
+    Установите необходимый пакет с помощью предпочтительного менеджера пакетов:
+
+    ```package-install
+    npm install @google-recaptcha/vue
+    ```
+
+  </Step>
+
+  <Step>
+    ## Настройка плагина [#plugin-setup]
+
+    Настройте плагин reCAPTCHA в вашем основном файле приложения:
+
+    ```ts title="src/main.ts"
+    import { createApp } from 'vue'
+    import { googleReCaptcha } from '@google-recaptcha/vue' // [!code highlight]
+
+    import App from './App.vue'
+
+    const app = createApp(App)
+
+    app.use(googleReCaptcha, {
+      type: 'v3',
+      siteKey: 'your_site_key'
+    })
+
+    app.mount('#app')
+    ```
+
+  </Step>
+
+  <Step>
+    ## Использование компонента [#component-usage]
+
+    Создайте компонент для использования reCAPTCHA:
+
+    ```vue
+    <template>
+      <form @submit.prevent="onSubmit">
+        ...
+        <button type="submit">Submit</button>
+      </form>
+    </template>
+
+    <script setup>
+    import { useGoogleReCaptcha } from '@google-recaptcha/vue'
+
+    const googleReCaptcha = useGoogleReCaptcha()
+
+    const onSubmit = async () => {
+      const token = await googleReCaptcha.executeV3('action')
+      ...
+    }
+    </script>
+    ```
+
+  </Step>
+</Steps>

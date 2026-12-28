@@ -1,0 +1,63 @@
+---
+title: "Пользовательские типы"
+description: "Опишите, как HTTP-клиент меняет тела ответов, ошибки и метаданные."
+---
+
+Допустим, перехватчик axios оборачивает каждое успешное тело ответа в `{ result: ... }`, а OpenAPI по-прежнему описывает исходный `User`. Экспортируйте `ApicraftApiData`, чтобы типы TypeScript соответствовали данным приложения.
+
+## Обёртка тела успешного ответа [#wrap-the-success-body]
+
+Используйте [пользовательская конфигурация](/ru/docs/apicraft/client-instances/) и поместите это в `src/http.ts`.
+
+```ts
+import axios from 'axios';
+
+export const instance = axios.create();
+
+instance.interceptors.response.use(response => {
+  response.data = { result: response.data };
+  return response;
+});
+
+export type ApicraftApiData<Data, Status> = { result: Data };
+```
+
+Снова запустите `npx apicraft generate`. Для статуса 200 исходный `{ name: 'Alice' }` теперь доступен в `result`.
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+if (response.status === 200) {
+  console.log(response.data.result.name); // Alice
+}
+```
+
+Перехватчик меняет значение, экспортируемый тип описывает это изменение. Если перехватчик обрабатывает только статус 201, используйте `Status extends 201 ? { result: Data } : Data`.
+
+## Опишите тело ошибки [#describe-an-error-body]
+
+Если ваш обработчик ошибок добавляет уведомление только для отсутствующих ресурсов, объявите о переопределении соответствия.
+
+```ts
+export type ApicraftApiError<Body, Status> =
+  Status extends 404 ? Body & { notification: string } : Body;
+```
+
+В примере Users у ответа 404 теперь есть `message` и `notification`. Остальные ошибки сохраняют исходную структуру.
+
+## Опишите весь ответ [#describe-the-whole-response]
+
+Если ваш клиент прикрепляет идентификатор запроса рядом с `status`, опишите его на самом ответе.
+
+```ts
+export type ApicraftApiResponse<Response> = Response & { requestId: string };
+```
+
+В axios и fetches читайте `response.requestId`. В ofetch обёртка по умолчанию получает разобранное тело, а в режиме raw — полный ответ.
+
+## Как Apicraft находит типы [#how-apicraft-finds-the-types]
+
+Экспортируйте только нужные переопределения. Apicraft читает псевдонимы типов и интерфейсы, экспортированные прямо из файла `.ts`. Реэкспорт из другого модуля пропускается. Сначала переопределяется тело для каждого объявленного статуса, затем применяется обёртка ответа.
+
+Если вы используете `ApicraftApiResponse<Data, Error>`, измените его на `ApicraftApiResponse<Response>` и переместите изменения, специфичные для тела, в два тела.

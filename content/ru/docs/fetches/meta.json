@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "---Начало работы---",
+    "index",
+    "---Руководства---",
+    "custom-instance",
+    "request-wrapper",
+    "response-parse",
+    "base-url",
+    "context",
+    "validate-status",
+    "global-error-handling"
+  ]
+}

@@ -1,15 +1,18 @@
 import { loader } from 'fumadocs-core/source';
 
+import type { Locale } from '@/lib/locale';
+
 import { blog } from '@/.source/server';
 
-import { intl } from './intl';
+import { getIntl, intl } from './intl';
 
 export const blogSource = loader({ baseUrl: '/blog', source: blog.toFumadocsSource() });
 export const posts = blogSource
   .getPages()
   .sort((a, b) => b.data.date.localeCompare(a.data.date) || a.url.localeCompare(b.url));
 
-export function blogInfo() {
+export function blogInfo(locale: Locale = 'en') {
+  const intl = getIntl(locale);
   return {
     title: intl.formatMessage({ id: 'nav.blog' }),
     description:

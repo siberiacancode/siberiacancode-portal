@@ -1,0 +1,28 @@
+---
+title: "generateGoogleReCaptchaScriptSrc"
+description: "Функция полезности для генерации URL-адреса источника сценария Google reCAPTCHA"
+---
+
+```ts
+const scriptSrc = generateGoogleReCaptchaScriptSrc({
+  host,
+  isEnterprise,
+  render,
+  hl,
+  badge
+});
+```
+
+## Параметры [#parameters]
+
+| Параметр      | Тип                                        | Обязательно | по умолчанию        | Описание                                        |
+| -------------- | ------------------------------------------- | -------- | -------------- | -------------------------------------------------- |
+| `host`         | `string`                                    | -        | `'google.com'` | хост для исходного текста URL                 |
+| `isEnterprise` | `boolean`                                   | -        | `false`        | Стоит ли использовать корпоративную версию reCAPTCHA |
+| `render`       | `string`                                    | Да      | -              | Параметр рендеринга для URL-адреса источника сценария     |
+| `hl`           | `string`                                    | -        | -              | Языковой код для виджета reCAPTCHA         |
+| `badge`        | `'bottomright' \| 'bottomleft' \| 'inline'` | -        | -              | Положение значка reCAPTCHA                |
+
+## Возвращаемое значение [#return]
+
+Возвращает строку, содержащую полный URL для скрипта Google reCAPTCHA.

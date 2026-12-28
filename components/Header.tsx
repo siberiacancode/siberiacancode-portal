@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { PACKAGES, PRODUCTS, SKILLS } from '@/lib/catalog';
+import { localized } from '@/lib/locale';
 
 import { Icon, Logo } from './Icon';
 
@@ -74,6 +75,26 @@ function useNavigation() {
 interface HeaderProps {
   blog: ReactNode;
 }
+export function LanguageSwitch() {
+  const { locale } = useIntl();
+  const path = usePathname();
+  const ru = locale === 'ru';
+  const href = ru ? path.slice(3) || '/' : `/ru${path}`;
+  return (
+    <a
+      aria-label={ru ? 'English' : 'Русский'}
+      className='language-switch'
+      href={href}
+      hrefLang={ru ? 'en' : 'ru'}
+      lang={ru ? 'en' : 'ru'}
+      onClick={(event) => {
+        event.currentTarget.href = href + location.search + location.hash;
+      }}
+    >
+      {ru ? 'EN' : 'RU'}
+    </a>
+  );
+}
 export function ThemeToggle() {
   const intl = useIntl();
   const theme = useTheme();
@@ -91,7 +112,7 @@ export function ThemeToggle() {
 
 export function Header({ blog }: HeaderProps) {
   const intl = useIntl();
-  const path = usePathname();
+  const path = usePathname().replace(/^\/ru(?=\/|$)/, '') || '/';
   const nav = useNavigation();
   const search = useSearchContext();
   if (path === '/design' || path.startsWith('/design/')) return null;
@@ -124,7 +145,11 @@ export function Header({ blog }: HeaderProps) {
   const docsLink = (
     <Menu.Item>
       <Menu.Link asChild>
-        <Link aria-current={isDocs ? 'location' : undefined} className='docs-link' href='/docs/'>
+        <Link
+          aria-current={isDocs ? 'location' : undefined}
+          className='docs-link'
+          href={localized('/docs/', intl.locale)}
+        >
           {intl.formatMessage({ id: 'nav.docs' })}
         </Link>
       </Menu.Link>
@@ -145,7 +170,7 @@ export function Header({ blog }: HeaderProps) {
             {intl.formatMessage({ id: 'nav.skip' })}
           </a>
         )}
-        <Link className='brand' href='/'>
+        <Link className='brand' href={localized('/', intl.locale)}>
           <Icon name='mount' />
           siberiacancode
         </Link>
@@ -181,7 +206,7 @@ export function Header({ blog }: HeaderProps) {
                   {group.items ? (
                     <>
                       <Menu.Link asChild>
-                        <Link href={group.href}>
+                        <Link href={localized(group.href, intl.locale)}>
                           {group.title}
                           <Icon name='arrow' />
                         </Link>
@@ -191,7 +216,7 @@ export function Header({ blog }: HeaderProps) {
                           const ItemLink = item.href.startsWith('https://') ? 'a' : Link;
                           return (
                             <Menu.Link asChild key={item.name}>
-                              <ItemLink href={item.href}>
+                              <ItemLink href={localized(item.href, intl.locale)}>
                                 {'logo' in item && <Logo name={item.logo} />}
                                 <div>
                                   {item.name}
@@ -240,6 +265,7 @@ export function Header({ blog }: HeaderProps) {
               </>
             )}
           </button>
+          <LanguageSwitch />
           <ThemeToggle />
           <a aria-label='GitHub' className='github' href='https://github.com/siberiacancode'>
             <Icon name='git' />

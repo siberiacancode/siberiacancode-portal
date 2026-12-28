@@ -1,0 +1,63 @@
+---
+title: "v2 Checkbox"
+description: "Google reCAPTCHA v2 Checkbox показывает флажок «Я не робот», чтобы отличить человека от бота."
+---
+
+import { ReactDemo } from '@/components/recaptcha/ReactDemo';
+
+## Демо [#demo]
+
+<ReactDemo type='v2-checkbox' />
+
+## Настройка провайдера [#provider-setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaProvider } from '@google-recaptcha/react';
+
+export const App = () => (
+  // [!code word:"v2-checkbox"]
+  <GoogleReCaptchaProvider type='v2-checkbox' siteKey='your_site_key'>
+    ...
+  </GoogleReCaptchaProvider>
+);
+```
+
+## Использование [#usage]
+
+При взаимодействии с [Google ReCaptcha v2 Checkbox](https://developers.google.com/recaptcha/docs/display) сервис анализирует поведение пользователя, чтобы отличить человека от бота. При подозрительной активности Google может предложить дополнительное задание, например выбрать изображения или решить головоломку.
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaCheckbox } from '@google-recaptcha/react';
+
+const App = () => <GoogleReCaptchaCheckbox onChange={(token) => console.log(token)} />;
+```
+
+## Режим Enterprise [#enterprise-mode]
+
+Google reCAPTCHA Enterprise предоставляет расширенные функции безопасности, расширенную аналитику и лучшие варианты настройки для бизнеса. Он предлагает улучшенное обнаружение ботов, подробный анализ рисков и поддержку корпоративного уровня.
+
+```tsx
+// [!code word:isEnterprise]
+<GoogleReCaptchaProvider type='v2-checkbox' siteKey='your_enterprise_site_key' isEnterprise>
+  <App />
+</GoogleReCaptchaProvider>
+```
+
+После включения корпоративного режима вы можете использовать компонент `GoogleReCaptchaCheckbox` для настройки действия флажка.
+
+```tsx twoslash
+import React from 'react';
+import { GoogleReCaptchaCheckbox } from '@google-recaptcha/react';
+
+const App = () => (
+  <GoogleReCaptchaCheckbox
+    // [!code word:"some action"]
+    action='some action'
+    onChange={(token) => console.log(token)}
+  />
+);
+```

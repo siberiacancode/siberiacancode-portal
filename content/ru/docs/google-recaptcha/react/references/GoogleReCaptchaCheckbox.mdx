@@ -1,0 +1,23 @@
+---
+title: "GoogleReCaptchaCheckbox"
+description: "Готовый компонент флажка reCAPTCHA v2 Checkbox."
+---
+
+```tsx
+<GoogleReCaptchaCheckbox action siteKey language size theme onChange onError onExpired />
+```
+
+## Возвращаемое значение [#return]
+
+| Проп        | Тип                      | Обязательно | по умолчанию    | Описание                                                                        |
+| ----------- | ------------------------- | -------- | ---------- | ---------------------------------------------------------------------------------- |
+| `action`    | `string`                  | -        | -          | [Название действия для аналитики](/ru/docs/google-recaptcha/react/versions/enterprise/) |
+| `siteKey`   | `string`                  | -        | -          | Ключ сайта для виджета reCAPTCHA                                              |
+| `language`  | `string`                  | -        | -          | Язык для виджета reCAPTCHA                                              |
+| `size`      | `'compact' \| 'normal'`   | -        | `'normal'` | Размер виджета                                                             |
+| `theme`     | `'light' \| 'dark'`       | -        | `'light'`  | Цветовая тема виджета                                                      |
+| `onChange`  | `(token: string) => void` | -        | -          | Функция обратного вызова при успешной верификации                                  |
+| `onError`   | `() => void`              | -        | -          | Функция обратного вызова, когда reCAPTCHA сталкивается с ошибкой                               |
+| `onExpired` | `() => void`              | -        | -          | Функция обратного вызова, когда истекает ответ reCAPTCHA                              |
+
+Компонент поддерживает стандартные пропсы `div` и расширяет их.

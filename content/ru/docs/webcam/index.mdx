@@ -1,0 +1,36 @@
+---
+title: "Webcam"
+description: "Компоненты и хуки React для просмотра видео и снимков с веб-камеры."
+---
+
+## Установка [#installation]
+
+```package-install
+npm install @webcam/react
+```
+
+## Первый пример [#first-example]
+
+Откройте страницу по HTTPS или на локальном хосте и разрешите доступ к камере.
+
+```tsx
+'use client';
+
+import { Webcam } from '@webcam/react';
+
+export function Preview() {
+  return <Webcam mirrored />;
+}
+```
+
+## Следующие шаги [#next-steps]
+
+- [Сделать снимок](/ru/docs/webcam/snapshots/)
+- [Настройка компонента Webcam](/ru/docs/webcam/component/)
+- [Используйте хуки React](/ru/docs/webcam/hooks/)
+- [Работа с медиа-коммунистами](/ru/docs/webcam/utilities/)
+
+## Ссылки [#links]
+
+- [Проектная документация](https://react-webcam-ultimate.vercel.app/en/react)
+- [Исходный код](https://github.com/siberiacancode/webcam)

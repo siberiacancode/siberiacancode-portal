@@ -1,7 +1,10 @@
 import Link from 'next/link';
 
+import type { Locale } from '@/lib/locale';
+
 import { PACKAGES, PRODUCTS } from '@/lib/catalog';
-import { intl } from '@/lib/intl';
+import { getIntl } from '@/lib/intl';
+import { localized } from '@/lib/locale';
 import { getReactUseStats } from '@/lib/reactuse';
 
 import { Blog } from './Blog';
@@ -11,7 +14,8 @@ import { Landscape } from './Landscape';
 import { Skills } from './Skills';
 import { Usage } from './Usage';
 
-function Hero() {
+function Hero({ locale = 'en' }: { locale?: Locale }) {
+  const intl = getIntl(locale);
   return (
     <section className='hero'>
       <div className='intro'>
@@ -22,7 +26,7 @@ function Hero() {
             {intl.formatMessage({ id: 'home.browse' })}
             <Icon name='down' />
           </a>
-          <Link className='btn' href='/docs/'>
+          <Link className='btn' href={localized('/docs/', locale)}>
             <Icon name='book' />
             {intl.formatMessage({ id: 'nav.documentation' })}
           </Link>
@@ -33,7 +37,8 @@ function Hero() {
   );
 }
 
-async function Packages() {
+async function Packages({ locale = 'en' }: { locale?: Locale }) {
+  const intl = getIntl(locale);
   const stats = await getReactUseStats(AbortSignal.timeout(5000));
   return (
     <section className='block' id='packages'>
@@ -46,7 +51,11 @@ async function Packages() {
       </div>
       <div className='bento'>
         {PACKAGES.map((item) => (
-          <Link key={item.id} className='card' href={'landing' in item ? item.landing : item.href}>
+          <Link
+            key={item.id}
+            className='card'
+            href={localized('landing' in item ? item.landing : item.href, locale)}
+          >
             <Logo name={item.logo} />
             {item.id === 'reactuse' && <Usage initial={stats} />}
             <div>
@@ -68,7 +77,8 @@ async function Packages() {
   );
 }
 
-function Products() {
+function Products({ locale = 'en' }: { locale?: Locale }) {
+  const intl = getIntl(locale);
   return (
     <section className='block' id='products'>
       <div className='heading'>
@@ -76,7 +86,7 @@ function Products() {
       </div>
       <div className='products'>
         {PRODUCTS.map((item) => (
-          <a key={item.href} className='card' href={item.href}>
+          <a key={item.href} className='card' href={localized(item.href, locale)}>
             <Icon className='out' name='arrow' />
             <Logo name={item.logo} />
             <div>
@@ -90,7 +100,8 @@ function Products() {
   );
 }
 
-function Sponsorship() {
+function Sponsorship({ locale = 'en' }: { locale?: Locale }) {
+  const intl = getIntl(locale);
   return (
     <section id='sponsors'>
       <div>
@@ -110,22 +121,22 @@ function Sponsorship() {
   );
 }
 
-export function Landing() {
+export function Landing({ locale = 'en' }: { locale?: Locale }) {
   return (
     <div className='site'>
       <div className='frame'>
         <main id='main'>
-          <Hero />
+          <Hero locale={locale} />
           <div aria-hidden='true' className='ribbon' />
-          <Packages />
+          <Packages locale={locale} />
           <Skills />
-          <Products />
+          <Products locale={locale} />
           <section className='block' id='blog'>
             <Blog />
           </section>
-          <Sponsorship />
+          <Sponsorship locale={locale} />
         </main>
-        <Footer />
+        <Footer locale={locale} />
       </div>
     </div>
   );

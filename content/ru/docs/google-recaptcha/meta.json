@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "---Начало работы---",
+    "index",
+    "---Пакеты---",
+    "packages/core",
+    "packages/react",
+    "packages/vue",
+    "core",
+    "react",
+    "vue"
+  ]
+}

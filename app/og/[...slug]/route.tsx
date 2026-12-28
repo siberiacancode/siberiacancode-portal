@@ -7,31 +7,37 @@ import process from 'node:process';
 import type { FileRouteProps } from '@/lib/doc-files';
 
 import { blogInfo, posts } from '@/lib/blog';
-import { HOME_PREVIEW } from '@/lib/metadata';
+import { homePreview } from '@/lib/metadata';
 import { SITE_NAME } from '@/lib/site';
-import { source } from '@/lib/source';
+import { russianSource, source } from '@/lib/source';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 const cards = new Map([
-  ...[...source.getPages(), ...posts].map(
+  ...[...source.getPages(), ...russianSource.getPages(), ...posts].map(
     ({ url, data }) => [`${url}.png`, { title: data.title, description: data.description }] as const
   ),
   ['/blog.png', blogInfo()],
-  ['/home.png', HOME_PREVIEW]
+  ['/home.png', homePreview('en')],
+  ['/ru/home.png', homePreview('ru')],
+  ['/ru/blog.png', blogInfo('ru')]
 ]);
 
 export const generateStaticParams = () =>
   Array.from(cards.keys(), (path) => ({ slug: path.slice(1).split('/') }));
 
-async function readFont(weight: 400 | 600) {
-  const file = weight === 600 ? 'geist-semibold.otf' : 'geist-regular.otf';
+async function readFont(weight: 400 | 600, cyrillic = false) {
+  const file = cyrillic
+    ? `inter-cyrillic-${weight}.ttf`
+    : weight === 600
+      ? 'geist-semibold.otf'
+      : 'geist-regular.otf';
   const data = await readFile(join(process.cwd(), 'app/og/fonts', file));
-  return { name: 'Geist', data, weight };
+  return { name: cyrillic ? 'Inter' : 'Geist', data, weight };
 }
 
-const fonts = Promise.all([readFont(400), readFont(600)]);
+const fonts = Promise.all([readFont(400), readFont(600), readFont(400, true), readFont(600, true)]);
 
 function Mark({ width, height }: { width: number; height: number }) {
   return (
@@ -48,7 +54,8 @@ function Mark({ width, height }: { width: number; height: number }) {
   );
 }
 
-async function homeImage() {
+async function homeImage(ru: boolean) {
+  const preview = homePreview(ru ? 'ru' : 'en');
   const background = await readFile(join(process.cwd(), 'app/og/mountains.jpg'), 'base64');
   return new ImageResponse(
     <div
@@ -84,14 +91,14 @@ async function homeImage() {
       </div>
       <div
         style={{
-          width: 460,
-          fontSize: 90,
+          width: ru ? 660 : 460,
+          fontSize: ru ? 76 : 90,
           fontWeight: 600,
           letterSpacing: '-0.055em',
           lineHeight: 1
         }}
       >
-        {HOME_PREVIEW.title}
+        {preview.title}
       </div>
       <div
         style={{
@@ -103,7 +110,7 @@ async function homeImage() {
           color: '#ddd'
         }}
       >
-        {HOME_PREVIEW.description}
+        {preview.description}
       </div>
     </div>,
     { width: 1200, height: 630, fonts: await fonts }
@@ -124,7 +131,7 @@ function titleLines(title: string) {
 export async function GET(_request: Request, { params }: FileRouteProps) {
   const path = `/${(await params).slug.join('/')}`;
   const card = cards.get(path) ?? notFound();
-  if (path === '/home.png') return homeImage();
+  if (path.endsWith('/home.png')) return homeImage(path.startsWith('/ru/'));
   const { title, description } = card;
   const lines = titleLines(title);
   const fontSize = Math.min(

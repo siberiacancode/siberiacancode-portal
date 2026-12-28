@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "index",
+    "---Версии---",
+    "versions/v3",
+    "versions/v2-checkbox",
+    "versions/v2-invisible",
+    "versions/enterprise",
+    "---Интеграции---",
+    "integrations/nuxt",
+    "integrations/vite",
+    "---Руководства---",
+    "guides/explicit",
+    "guides/fallback",
+    "guides/theme",
+    "guides/hide-badge",
+    "---Справочник---",
+    "references/GoogleReCaptchaProvider",
+    "references/GoogleReCaptchaCheckbox",
+    "references/GoogleReCaptchaBadge",
+    "references/GoogleReCaptchaV3",
+    "references/useGoogleReCaptcha",
+    "references/useGoogleReCaptchaProvider",
+    "references/generateGoogleReCaptchaScriptSrc",
+    "references/generateGoogleReCaptchaHiddenBadgeStyles"
+  ]
+}

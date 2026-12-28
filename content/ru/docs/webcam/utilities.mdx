@@ -1,0 +1,47 @@
+---
+title: "Утилиты для работы с медиа"
+description: "Работа с камерами и видеокадрами вне компонентов React."
+---
+
+## Обнаружение устройств [#discover-devices]
+
+`canGetUserMedia()` проверяет поддержку в браузере. `getDevices()` возвращает промис с массивом медиаустройств.
+
+```ts
+import { canGetUserMedia, getDevices } from '@webcam/react';
+
+if (canGetUserMedia()) {
+  const devices = await getDevices();
+  const cameras = devices.filter((device) => device.kind === 'videoinput');
+}
+```
+
+## Управление потоками [#manage-streams]
+
+- `getMediaStreamConstraints({ constraints, options })` создает ограничения браузера с помощью настроек камеры.
+- `getMediaStream(params?, timeLimitMs?)` запрашивает поток.
+- `applyMediaStreamConstraints(stream, constraints)` обновляет существующие треки.
+- `stopMediaStream(streamOrTrack)` выпускает поток или один трек.
+
+```ts
+import { getMediaStream, stopMediaStream } from '@webcam/react';
+
+const stream = await getMediaStream({ constraints: { video: true, audio: false } });
+video.srcObject = stream;
+
+// When the preview closes
+stopMediaStream(stream);
+video.srcObject = null;
+```
+
+## Захват кадра [#capture-a-frame]
+
+`getVideoFrameCanvas(video, options)` возвращает canvas, а `getWebcamSnapshot(video, options)` — data URL изображения. Если кадр ещё недоступен, обе функции могут вернуть `undefined`.
+
+| Параметр                  | Применяется для | Значения                                  |
+| ----------------------- | ---------- | --------------------------------------- |
+| `width`, `height`       | Оба       | Размеры выхода в пикселях             |
+| `mirrored`              | Оба       | булевый                                 |
+| `imageSmoothingEnabled` | Оба       | булевый                                 |
+| `format`                | Снимок   | `image/webp`, `image/png`, `image/jpeg` |
+| `quality`               | Снимок   | Число от 0 до 1                      |

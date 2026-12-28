@@ -1,0 +1,55 @@
+---
+title: "Установка"
+description: "Установите и настройте Google reCAPTCHA для Vue."
+---
+
+Пакет для Vue содержит composables, компоненты и плагины для всех версий reCAPTCHA, включая [v3](/ru/docs/google-recaptcha/vue/versions/v3/), [v2-invisible](/ru/docs/google-recaptcha/vue/versions/v2-invisible/) и [v2-checkbox](/ru/docs/google-recaptcha/vue/versions/v2-checkbox/).
+
+## Установка [#installation]
+
+Установите пакет Vue с помощью предпочтительного диспетчера пакетов:
+
+```package-install
+npm install @google-recaptcha/vue
+```
+
+## Настройка [#setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```vue tab="Plugin"
+<script setup>
+import { createApp } from 'vue';
+import { googleReCaptcha } from '@google-recaptcha/vue';
+
+const app = createApp(App);
+
+app.use(googleReCaptcha, {
+  type: 'v3',
+  siteKey: 'your_site_key'
+});
+</script>
+```
+
+```vue tab="Component"
+<template>
+  <GoogleReCaptchaProvider type="v3" siteKey="your_site_key">
+    <slot />
+  </GoogleReCaptchaProvider>
+</template>
+
+<script setup>
+import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+</script>
+```
+
+```vue tab="Composable"
+<script setup>
+import { useGoogleReCaptchaProvider } from '@google-recaptcha/vue';
+
+useGoogleReCaptchaProvider({
+  type: 'v3',
+  siteKey: 'your_site_key'
+});
+</script>
+```

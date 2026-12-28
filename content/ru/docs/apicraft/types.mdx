@@ -1,0 +1,87 @@
+---
+title: "Справочник TypeScript"
+description: "Типы аргументов запроса, результатов и HTTP-ошибок сгенерированных операций."
+---
+
+## От операции к функции [#from-an-operation-to-a-function]
+
+[Примеры пользователей](/ru/docs/apicraft/) требует имя пользователя, возвращает `User` при статусе 200 и сообщение при статусе 404. [Плагин TypeScript](/ru/docs/apicraft/plugins/typescript/) генерирует типы OpenAPI. При выборе варианта [клиент](/ru/docs/apicraft/clients/) добавляются функции и типы конкретного клиента.
+
+| экспорт | Значение |
+| --- | --- |
+| `User` | Названа схема с `name: string` |
+| `GetUserByNameData` | OpenAPI вход, включая шаблон URL |
+| `GetUserByNameRequestParams` | Аргументация с клиентом `config` и без `url` |
+| `GetUserByNameResponses` | Карта успеха по статусу, здесь `{ 200: User }` |
+| `GetUserByNameResponse` | Соединение органов успеха, здесь `User` |
+| `GetUserByNameErrors` | Карта ошибок `{ 404: { message: string } }` |
+| `GetUserByNameError` | Соединение тел ошибок |
+| `GetUserByNameRequestError` | Ошибка клиента с объявленным телом ошибки |
+
+Последний тип создаётся только для операций с известными ответами об ошибках. У операции только со статусом 204 нет псевдонима типа ошибки запроса. Сетевые ошибки всё равно возможны.
+
+## Определить параметры и результаты [#infer-parameters-and-results]
+
+Используйте подпись функции, когда обёртка должна следовать выбранному клиенту, сырому режиму или [Типы пользовательских ответов](/ru/docs/apicraft/custom-types/).
+
+```ts
+import { getUserByName } from './generated/api';
+
+type Params = Parameters<typeof getUserByName>[0];
+type Result = Awaited<ReturnType<typeof getUserByName>>;
+
+export function loadUser(username: string, config?: Params['config']): Promise<Result> {
+  return getUserByName({ path: { username }, config });
+}
+```
+
+Для операции без обязательного ввода тип аргумента включает `void`. Используйте `NonNullable<Parameters<typeof health>[0]>`, когда вам нужна форма объекта для [эндпоинт проверки состояния](/ru/docs/apicraft/requests/#send-a-typed-request).
+
+## Выберите тело по статусу [#select-a-body-by-status]
+
+```ts
+import type {
+  GetUserByNameErrors,
+  GetUserByNameResponses
+} from './generated/api';
+import type { ApicraftResponse } from '@siberiacancode/apicraft';
+
+type Found = GetUserByNameResponses[200];
+type Missing = GetUserByNameErrors[404];
+type Result = ApicraftResponse<GetUserByNameResponses & GetUserByNameErrors>;
+
+export function describe(response: Result) {
+  if (response.status === 404) return response.data.message;
+  return response.data.name;
+}
+```
+
+`ApicraftStatusMap` задаёт ограничение для карт статусов. `ApicraftResponse<Map>` строит объединение пар `{ status, data }`. Точные коды имеют приоритет над диапазонами и `default`. Для пустой карты результат — `status: number` и `data: unknown`.
+
+## Типы клиентов [#client-types]
+
+Импортируйте эти обобщённые типы из `@siberiacancode/apicraft`. Здесь `D` — входные данные операции, `S` — карта успешных ответов, `E` — карта ошибок.
+
+| Клиент | Параметры | Возвращаемое значение | HTTP-отказ |
+| --- | --- | --- | --- |
+| [axios](/ru/docs/apicraft/clients/axios/) | `AxiosRequestParams<D>` | `ApicraftAxiosResponse<S, E>` | `ApicraftAxiosError<E>` |
+| [fetches](/ru/docs/apicraft/clients/fetches/) | `FetchesRequestParams<D>` | `ApicraftFetchesResponse<S, E>` | `ApicraftFetchesError<E>` |
+| [ofetch](/ru/docs/apicraft/clients/ofetch/) | `OfetchRequestParams<D>` | `ApicraftOfetchData<S>` | `ApicraftOfetchError<E>` |
+| [ofetch в режиме raw](/ru/docs/apicraft/clients/ofetch/#raw-responses) | `OfetchRequestParams<D>` | `ApicraftOfetchResponse<S, E>` | `ApicraftOfetchError<E>` |
+
+## Обработка отказов [#handle-rejections]
+
+Тип промиса описывает успешный результат. Перехваченная ошибка изначально имеет тип `unknown`. Проверьте ошибку клиента и фактические данные перед использованием. Сгенерированные типы не проверяют ответы сервера.
+
+```ts
+import { getUserByName } from './generated/api';
+
+try {
+  await getUserByName({ path: { username: 'alice' } });
+} catch (error) {
+  if (error instanceof Error) console.error(error.message);
+  throw error;
+}
+```
+
+Если отсутствие пользователя ожидаемо, настройте [Обработка HTTP-статусов](/ru/docs/apicraft/responses/) для успешного завершения вызова и уточните тип по статусу. Для проверки данных во время выполнения используйте [Zod](/ru/docs/apicraft/plugins/zod/) или [Valibot](/ru/docs/apicraft/plugins/valibot/).

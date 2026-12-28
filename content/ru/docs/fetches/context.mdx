@@ -1,0 +1,16 @@
+---
+title: "Контекст"
+description: "Передавайте метаданные запроса между перехватчиками без отправки на сервер."
+---
+
+## Прикрепить метаданные [#attach-metadata]
+
+Библиотека поддерживает контекстную систему, которая позволяет передавать данные через весь жизненный цикл запроса.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.get('/users', { context: { source: 'users' } });
+
+console.log('response', response.options.context?.source); // 'users'
+```

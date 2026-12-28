@@ -1,0 +1,79 @@
+---
+title: "v2 Invisible"
+description: "Google reCAPTCHA v2 Invisible работает в фоне и помогает отличить человека от бота без дополнительных действий пользователя."
+---
+
+import { ReactDemo } from '@/components/recaptcha/ReactDemo';
+
+## Демо [#demo]
+
+<ReactDemo type='v2-invisible' />
+
+## Настройка провайдера [#provider-setup]
+
+Оберните приложение в `GoogleReCaptchaProvider`. Провайдер загружает скрипт reCAPTCHA и передаёт контекст дочерним компонентам.
+
+```vue tab="Component"
+<script setup>
+import { GoogleReCaptchaProvider } from '@google-recaptcha/vue';
+</script>
+
+<template>
+  <GoogleReCaptchaProvider type="v2-invisible" siteKey="your_site_key">
+    <slot />
+  </GoogleReCaptchaProvider>
+</template>
+```
+
+```vue tab="Composable"
+<script setup>
+import { useGoogleReCaptchaProvider } from '@google-recaptcha/vue';
+
+useGoogleReCaptchaProvider({
+  type: 'v2-invisible',
+  siteKey: 'your_site_key'
+});
+</script>
+```
+
+```vue tab="Plugin"
+<script setup>
+import { createApp } from 'vue';
+import { googleReCaptcha } from '@google-recaptcha/vue';
+
+const app = createApp(App);
+
+app.use(googleReCaptcha, {
+  type: 'v2-invisible',
+  siteKey: 'your_site_key'
+});
+</script>
+```
+
+## Использование [#usage]
+
+[Google ReCaptcha v2 невидимый](https://developers.google.com/recaptcha/docs/display) работает в фоне без ввода кодов и решения головоломок. Сервис анализирует поведение посетителя, чтобы отличить человека от бота.
+
+### Использование Composable [#using-composable]
+
+```vue
+<script setup>
+import { useGoogleReCaptcha } from '@google-recaptcha/vue';
+
+const googleReCaptcha = useGoogleReCaptcha();
+
+const onVerify = async () => {
+  if (!googleReCaptcha.executeV2Invisible) {
+    console.log('Execute recaptcha not available');
+    return;
+  }
+
+  // [!code word:executeV2Invisible]
+  const token = await googleReCaptcha.executeV2Invisible();
+};
+</script>
+
+<template>
+  <button @click="onVerify">verify</button>
+</template>
+```

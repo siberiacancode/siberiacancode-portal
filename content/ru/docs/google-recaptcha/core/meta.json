@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "index",
+    "---Руководства---",
+    "guides/explicit",
+    "guides/theme",
+    "guides/hide-badge",
+    "---Справочник---",
+    "references/injectGoogleReCaptchaScript",
+    "references/checkGoogleReCaptchaInjected",
+    "references/removeGoogleReCaptchaScript",
+    "references/generateGoogleReCaptchaScriptSrc",
+    "references/hideGoogleReCaptchaBadge",
+    "references/removeGoogleReCaptchaBadge",
+    "references/generateGoogleReCaptchaHiddenBadgeStyles",
+    "references/removeGoogleReCaptchaContainer"
+  ]
+}

@@ -1,0 +1,43 @@
+---
+title: "Google reCAPTCHA"
+description: "Подключите Google reCAPTCHA к приложению на React, Vue или чистом JavaScript."
+---
+
+import { PackageIcon } from 'lucide-react';
+import { ReactIcon, VueIcon } from '@/components/recaptcha';
+
+## Что такое Google reCAPTCHA? [#what-is-google-recaptcha]
+
+Google reCAPTCHA защищает сайт от спама и злоупотреблений. Пакет упрощает подключение сервиса и поддерживает основные фреймворки и версии reCAPTCHA.
+
+## Поддерживаемые версии reCAPTCHA [#supported-recaptcha-versions]
+
+- **V3** — фоновая проверка с оценкой риска от 0 до 1 для каждого запроса.
+- **V2 Invisible** — фоновый анализ без участия пользователя.
+- **V2 Checkbox** — флажок «Я не робот» с возможными дополнительными заданиями.
+- **Enterprise mode** — поддержка [Enterprise](https://cloud.google.com/recaptcha/docs/overview).
+
+## Поддержка фреймворков [#framework-support]
+
+<Cards>
+  <Card
+    title="Core"
+    href="/ru/docs/google-recaptcha/core/"
+    description="Базовые утилиты и типы для интеграции"
+    icon={<PackageIcon />}
+  />
+
+<Card
+  title='React'
+  href='/ru/docs/google-recaptcha/react/'
+  description='React — хуки и компоненты для интеграции'
+  icon={<ReactIcon />}
+/>
+
+  <Card
+    title="Vue"
+    href="/ru/docs/google-recaptcha/vue/"
+    description="Vue — хуки и компоненты для интеграции"
+    icon={<VueIcon />}
+  />
+</Cards>

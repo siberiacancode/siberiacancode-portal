@@ -1,0 +1,92 @@
+---
+title: "Faker"
+description: "Создавайте типизированные тестовые данные без вызовов API."
+---
+
+Установите `plugins: ['faker']` в [ваша конфигурация](/ru/docs/apicraft/configuration/) и запустите `npx apicraft generate`. [Схема пользователя](/ru/docs/apicraft/#example-specification) генерирует `createUserFake` в `fakers.gen.ts`.
+
+```ts
+import { createUserFake } from './generated/api';
+
+const user = createUserFake({ name: 'Alice' });
+console.log(user); // { name: 'Alice' }
+```
+
+## Параметры и результат [#parameters-and-result]
+
+`createUserFake()` возвращает `User` со случайным именем. Передайте `Partial<User>`, чтобы задать отдельные поля. Вложенные объекты объединяются, массивы заменяются целиком, а `undefined` сохраняет сгенерированное значение. Фабрики примитивов и массивов принимают полную замену.
+
+```ts
+const team = Array.from({ length: 3 }, () => createUserFake());
+console.log(team.length); // 3
+```
+
+## Выбор переопределения [#choose-an-override]
+
+```text
+createUserFake()
+├─ No argument      → Generate all fields
+├─ { name: 'Ada' }  → Fix name and generate the rest
+└─ { ...previous }  → Reuse values from an existing fixture
+```
+
+Для связанных фикстур создайте базовый объект и меняйте только важные для теста поля.
+
+```ts
+import { createUserFake } from './generated/api';
+
+const original = createUserFake({ name: 'Alice' });
+const edited = createUserFake({ ...original, name: 'Alicia' });
+console.log(original.name, edited.name); // Alice Alicia
+```
+
+## Используйте семенной экземпляр Faker [#use-a-seeded-faker-instance]
+
+Создайте `src/faker.ts` вне каталога генерации и добавьте именованный экспорт `faker`.
+
+```ts
+import { faker } from '@faker-js/faker';
+
+faker.seed(42);
+export { faker };
+```
+
+Замените вход плагина и регенерируйте.
+
+```ts
+plugins: [{ name: 'faker', runtimeInstancePath: './src/faker.ts' }]
+```
+
+Начальное значение фиксирует последовательность для конкретной версии Faker и порядка вызовов. Для независимых тестов сбрасывайте его перед каждым тестом.
+
+## Отсутствующие фабрики [#missing-factories]
+
+Перенесите встроенные модели ответов в `components.schemas` и ссылайтесь на них через `$ref`. Генератор пропускает схемы `never`, `null`, `tuple`, `undefined`, `unknown` и `void`, а также массивы таких элементов. Фабрики создают примеры данных. Для дополнительных ограничений проверяйте фикстуры валидатором.
+
+## Как выбираются значения [#how-values-are-chosen]
+
+Для примера Пользователей генерируемой подписью является `createUserFake(overrides?: Partial<User>): User`. Свойство под названием `name` использует `faker.person.fullName()`.
+
+| Схема | Поведение фабрики |
+| --- | --- |
+| Ссылка на другую модель | Вызывает фабрику этой модели |
+| Массив со схемой элементов | Создаёт один элемент |
+| Объект | Рекурсивно генерирует значения |
+| Enum | Использует первый поддерживаемый литерал |
+| Формат `date` или `date-time` | Недавняя дата, сериализованная как временная метка ISO |
+| `email`, `uuid`, `uri`, `url`, `password` | Использует соответствующий генератор Faker |
+| Обычная строка | Учитывает имя поля, например `username`, `avatar` или `city`, иначе возвращает случайное слово |
+| Число | Для координат и цен учитывает имя поля, иначе возвращает целое число |
+
+Для объединений генератор может выбрать первый вариант. Чтобы проверить остальные, переопределите фикстуру. Если протокол требует дату без времени, передайте строку с датой явно.
+
+## Слияние существующих светильников [#merge-existing-fixtures]
+
+Пакет экспортирует ту же функцию `deepMerge`, что используют сгенерированные фабрики объектов. Вложенные объекты объединяются рекурсивно, массивы заменяются целиком.
+
+```ts
+import { deepMerge } from '@siberiacancode/apicraft';
+
+const original = { name: 'Alice', tags: ['admin'] };
+const copy = deepMerge(original, { tags: ['reader'] });
+```

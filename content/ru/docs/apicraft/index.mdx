@@ -1,0 +1,91 @@
+---
+title: "Apicraft"
+description: "Генерация клиентов TypeScript, хуков и тестовых данных по спецификации OpenAPI."
+---
+
+Превратим `GET /users/{username}` в типизированную функцию `getUserByName`.
+
+## Установка [#install]
+
+```package-install
+npm install @siberiacancode/apicraft
+```
+
+## Генерация клиента [#generate-a-client]
+
+Создайте `apicraft.config.ts` рядом с вашим файлом OpenAPI. Используйте свой собственный `api.yaml` или скопируйте [пример спецификации](#example-specification) ниже.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  { input: './api.yaml', output: './generated/api', instance: 'axios' }
+]);
+```
+
+```bash
+npx apicraft generate
+```
+
+Apicraft записывает типы и запросы в `generated/api`. Если axios не установлен, [CLI](/ru/docs/apicraft/cli/#dependencies) предложит его установить.
+
+## Вызов эндпоинта [#call-an-endpoint]
+
+```ts
+import { getUserByName } from './generated/api';
+
+const response = await getUserByName({ path: { username: 'alice' } });
+
+if (response.status === 200) {
+  console.log(response.data.name); // Alice
+}
+```
+
+Этот код отправляет `GET /users/alice`. Для запуска примеров нужен работающий API, который возвращает `{ "name": "Alice" }`. Чтобы сменить хост, настройте [собственный экземпляр](/ru/docs/apicraft/client-instances/).
+
+## Настраиваем генерацию [#customize-generation]
+
+- [конфигурация](/ru/docs/apicraft/configuration/) задаёт источник, каталог вывода и префиксы URL.
+- [именование](/ru/docs/apicraft/naming/) и [файловая структура](/ru/docs/apicraft/structure/) определяют структуру сгенерированного API.
+- Сравните [axios, fetches и ofetch](/ru/docs/apicraft/clients/).
+- Для генерации хуков, фикстур и валидаторов подключите [плагины](/ru/docs/apicraft/plugins/).
+
+## Пример спецификации [#example-specification]
+
+Сохраните этот пример как `api.yaml` или используйте свой собственный документ OpenAPI.
+
+```yaml
+openapi: 3.0.3
+info: { title: Users, version: '1.0.0' }
+components:
+  schemas:
+    User:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+paths:
+  /users/{username}:
+    get:
+      operationId: getUserByName
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '404':
+          description: Unknown user
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message: { type: string }
+```

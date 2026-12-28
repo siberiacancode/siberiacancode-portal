@@ -4,22 +4,25 @@ import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import { transformerTwoslash } from 'fumadocs-twoslash';
 import z from 'zod';
 
-export const docs = defineDocs({
-  dir: 'content/docs',
-  docs: {
-    postprocess: {
-      includeProcessedMarkdown: {
-        headingIds: false,
-        filterElement(node) {
-          return node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement'
-            ? 'children-only'
-            : true;
+const documentation = (dir: string) =>
+  defineDocs({
+    dir,
+    docs: {
+      postprocess: {
+        includeProcessedMarkdown: {
+          headingIds: false,
+          filterElement(node) {
+            return node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement'
+              ? 'children-only'
+              : true;
+          }
         }
       }
     }
-  }
-});
+  });
 
+export const docs = documentation('content/docs');
+export const docsRu = documentation('content/ru/docs');
 export const blog = defineDocs({
   dir: 'content/blog',
   docs: {

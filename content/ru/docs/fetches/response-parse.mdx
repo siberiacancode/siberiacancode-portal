@@ -1,0 +1,34 @@
+---
+title: "Разбор ответа"
+description: "Настройте разбор тела ответа в Fetches и переопределите стандартный парсер."
+---
+
+## Выберите парсер [#choose-a-parser]
+
+По умолчанию Fetches выбирает парсер, используя заголовок `Content-Type`. Вы можете переопределить его с помощью `json`, `text`, `blob`, `arrayBuffer`, `formData` или `raw`.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.get('/users', { parse: 'json' });
+```
+
+## Пользовательские функции [#custom-parse-functions]
+
+Пользовательский парсер получает поток тела ответа. Оберните его в `Response`, чтобы использовать встроенные методы браузера.
+
+```typescript
+const response = await fetches.get('/users', {
+  parse: async (body) => {
+    if (body instanceof ReadableStream) return new Response(body).json();
+  }
+});
+```
+
+## Исходный ответ [#raw-response]
+
+Чтобы получить тело ответа без разбора, используйте режим `'raw'`. Это удобно для ручной обработки и двоичных данных.
+
+```typescript
+const response = await fetches.get('/binary-file', { parse: 'raw' });
+```

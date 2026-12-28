@@ -6,10 +6,12 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import { ExternalLink, MessageSquare } from 'lucide-react';
 
+import type { Locale } from '@/lib/locale';
 import type { source } from '@/lib/source';
 
 import { PACKAGES } from '@/lib/catalog';
-import { intl } from '@/lib/intl';
+import { getIntl } from '@/lib/intl';
+import { localized } from '@/lib/locale';
 import { pageMarkdown } from '@/lib/markdown';
 import { sectionFor, sectionTree } from '@/lib/navigation';
 
@@ -17,14 +19,15 @@ import { DocActions } from './DocActions';
 import { DocSelectors } from './DocControls';
 import { InstallTab } from './InstallTab';
 
-function PackageCards() {
+function PackageCards({ locale = 'en' }: { locale?: Locale }) {
+  const intl = getIntl(locale);
   return (
     <defaultMdxComponents.Cards>
       {PACKAGES.map((item) => (
         <defaultMdxComponents.Card
           key={item.id}
           external={item.href.startsWith('https:')}
-          href={item.href}
+          href={localized(item.href, locale)}
           title={item.name}
         >
           {intl.formatMessage({ id: item.summaryId })}
@@ -34,11 +37,16 @@ function PackageCards() {
   );
 }
 
+function RussianPackageCards() {
+  return <PackageCards locale='ru' />;
+}
 interface DocumentationProps {
+  locale?: Locale;
   page: ReturnType<typeof source.getPages>[number];
 }
 
-function PageLinks({ page }: DocumentationProps) {
+function PageLinks({ page, locale = 'en' }: DocumentationProps) {
+  const intl = getIntl(locale);
   const slug = page.slugs[0];
   const projects: Record<string, string> = {
     'google-recaptcha': 'google-recaptcha',
@@ -64,9 +72,9 @@ function PageLinks({ page }: DocumentationProps) {
   );
 }
 
-export async function Documentation({ page }: DocumentationProps) {
+export async function Documentation({ page, locale = 'en' }: DocumentationProps) {
   const MDX = page.data.body;
-  const section = sectionFor(page.slugs);
+  const section = sectionFor(page.slugs, locale);
   const tree = sectionTree(section);
   const { previous, next } = findNeighbour(tree, page.url);
   const markdown = await pageMarkdown(page);
@@ -77,7 +85,7 @@ export async function Documentation({ page }: DocumentationProps) {
         banner: <DocSelectors framework={section.framework} />
       }}
       containerProps={{ className: 'docs-layout' }}
-      nav={{ title: section.title, url: section.href }}
+      nav={{ title: section.title, url: localized(section.href, locale) }}
       searchToggle={{ enabled: false }}
       tabs={false}
       themeSwitch={{ enabled: false }}
@@ -86,7 +94,7 @@ export async function Documentation({ page }: DocumentationProps) {
       <DocsPage
         tableOfContent={{
           single: true,
-          footer: page.data.toc.length ? <PageLinks page={page} /> : undefined
+          footer: page.data.toc.length ? <PageLinks locale={locale} page={page} /> : undefined
         }}
         breadcrumb={{ enabled: false }}
         full={page.data.full}
@@ -117,7 +125,7 @@ export async function Documentation({ page }: DocumentationProps) {
               ...Twoslash,
               ...Tabs,
               CodeBlockTabsTrigger: InstallTab,
-              PackageCards
+              PackageCards: locale === 'ru' ? RussianPackageCards : PackageCards
             }}
           />
         </DocsBody>

@@ -1,0 +1,24 @@
+---
+title: "Проверка статуса"
+description: "Контролируйте, какие коды состояния HTTP считаются успешными ответами."
+---
+
+## Критерии успеха [#success-criteria]
+
+По умолчанию успешными считаются только HTTP-статусы 2xx. Задайте `validateStatus` при создании экземпляра или через `setValidateStatus`. Если функция вернёт `true`, ответ считается успешным и исключения не будет.
+
+```typescript
+import fetches from '@siberiacancode/fetches';
+
+// Treat 2xx and 3xx as success
+const api = fetches.create({
+  baseURL: '/api',
+  validateStatus: (status) => status >= 200 && status < 400
+});
+
+// Accept 404 as success when a missing item is a valid result
+const optionalApi = fetches.create({
+  baseURL: '/api',
+  validateStatus: (status) => (status >= 200 && status < 300) || status === 404
+});
+```
