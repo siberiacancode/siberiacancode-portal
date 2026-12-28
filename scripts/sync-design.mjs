@@ -11,7 +11,8 @@ const routes = [
   ['Design', '/design/'],
   ['Home', '/'],
   ['Documentation', '/docs/design/'],
-  ['Blog', '/blog/']
+  ['Blog', '/blog/'],
+  ['Apicraft', '/apicraft/']
 ];
 const components = {};
 const componentSets = {};
@@ -27,6 +28,7 @@ const pageIds = {
   Home: '1:257',
   Documentation: '1:1168',
   Blog: '1:1481',
+  Apicraft: '1:1936',
   'UI kit': '1:1934',
   Components: '1:1935'
 };
@@ -296,13 +298,13 @@ const textLayer = ({ characters, style, color, box, role }, offsetX, offsetY) =>
 async function ogFrame(page, path) {
   const box = { x: 0, y: -750, width: 1200, height: 630 };
   const name = `OG · ${path}`;
-  if (path === '/design/') {
+  if (path === '/design/' || path === '/apicraft/') {
     await page.setViewportSize({ width: box.width, height: box.height });
     await page.evaluate(async () => {
       document.documentElement.dataset.og = '';
       await document.fonts.ready;
     });
-    await page.screenshot({ path: 'public/design-preview.png' });
+    await page.screenshot({ path: `public${path.slice(0, -1)}-preview.png` });
     const data = await page.evaluate(measure);
     await page.addStyleTag({
       content: 'body *:not(svg *){-webkit-text-fill-color:transparent!important}'

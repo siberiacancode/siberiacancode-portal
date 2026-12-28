@@ -46,7 +46,7 @@ async function Packages() {
       </div>
       <div className='bento'>
         {PACKAGES.map((item) => (
-          <Link key={item.id} className='card' href={item.href}>
+          <Link key={item.id} className='card' href={'landing' in item ? item.landing : item.href}>
             <Logo name={item.logo} />
             {item.id === 'reactuse' && <Usage initial={stats} />}
             <div>

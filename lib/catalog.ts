@@ -29,6 +29,7 @@ export const PACKAGES = [
   },
   {
     id: 'apicraft',
+    landing: '/apicraft/',
     href: '/docs/apicraft/',
     name: 'Apicraft',
     logo: 'apicraft',

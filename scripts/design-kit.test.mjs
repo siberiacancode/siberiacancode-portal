@@ -10,7 +10,7 @@ function child(frame, name) {
 }
 
 for (const page of document.children.filter((page) =>
-  ['Blog', 'Design', 'Documentation', 'Home'].includes(page.name)
+  ['Apicraft', 'Blog', 'Design', 'Documentation', 'Home'].includes(page.name)
 )) {
   for (const screen of page.children.filter((layer) => !layer.name.startsWith('OG'))) {
     it(`groups ${page.name} · ${screen.name} by page region`, () => {
@@ -20,6 +20,12 @@ for (const page of document.children.filter((page) =>
       if (['Blog', 'Home'].includes(page.name)) child(screen, 'Footer');
       if (page.name === 'Documentation') child(main, 'Article');
       if (page.name === 'Design') child(child(main, 'Hero'), 'Content');
+      if (page.name === 'Apicraft') {
+        child(child(main, 'Hero'), 'Content');
+        const examples = child(main, 'Examples');
+        child(examples, 'OpenAPI');
+        child(examples, 'TypeScript');
+      }
       if (page.name === 'Home') child(child(main, 'Packages'), 'Package grid');
       if (page.name === 'Blog') {
         child(main, 'Featured');
