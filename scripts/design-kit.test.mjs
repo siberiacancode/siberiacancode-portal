@@ -20,8 +20,7 @@ for (const page of document.children.filter((page) =>
   });
   for (const screen of page.children.filter((layer) => !layer.name.startsWith('OG'))) {
     it(`groups ${page.name} · ${screen.name} by page region`, () => {
-      expect(screen.children.every((layer) => layer.type === 'FRAME')).toBe(true);
-      child(screen, 'Header');
+      expect(child(screen, 'Header').type).toBe('INSTANCE');
       const main = child(screen, page.name === 'Documentation' ? 'Documentation' : 'Main');
       if (['Blog', 'Home'].includes(page.name)) child(screen, 'Footer');
       if (page.name === 'Documentation') child(main, 'Article');

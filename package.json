@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "design": "core-design ui public/design-kit --fonts public/fonts",
-    "sync:design": "node scripts/sync-design.mjs",
     "validate:design": "core-design validate public/design-kit",
     "build": "pnpm generate && node scripts/videos.mjs && next build",
     "generate": "fumadocs-mdx",
