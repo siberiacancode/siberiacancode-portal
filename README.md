@@ -1,11 +1,31 @@
-# siberiacancode-portal
+# SiberiaCanCode portal
+
+This repository powers [siberiacancode.dev](https://siberiacancode.dev/), including the package catalog, documentation and blog in English and Russian.
+
+## Local development
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open [the portal](http://localhost:3000/) or [the Russian version](http://localhost:3000/ru/).
+Run `pnpm typecheck` to check types and `pnpm build` to generate the static site in `out/`.
+
+## Package documentation
+
+[Frost](https://siberiacancode.dev/docs/frost/) is a single-page guide with installation and CLI examples.
+Edit [the English guide](content/docs/frost/index.mdx) and [the Russian guide](content/ru/docs/frost/index.mdx) together.
+
+To add a package, register it in `lib/catalog.ts`, add both summaries in `lib/messages/` and include the package in both documentation trees' `meta.json` files.
+The catalog supplies the homepage cards, navigation and package selector.
 
 ## Design
 
 Open `/design/kit/` to inspect the portal layouts, Open Graph cards and UI kit.
 Run `pnpm design` to open the same project in the local Design viewer.
 
-The design in `public/design-kit/` is the source of truth. Edit the components and their
+The design in `public/design-kit/` is the source of truth. Edit the components, UI kit examples and their
 instances there first, run `pnpm validate:design`, then implement the changes in the portal.
 Keep the layouts in English and place the English and Russian Open Graph cards together
 on each page.

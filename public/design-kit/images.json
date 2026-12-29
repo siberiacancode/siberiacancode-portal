@@ -28,7 +28,9 @@
       "webcam-light": "./artwork/webcam-light.png",
       "webcam-dark": "./artwork/webcam-dark.png",
       "wave-dark": "./artwork/wave-dark.png",
-      "wave-light": "./artwork/wave-light.png"
+      "wave-light": "./artwork/wave-light.png",
+      "frost-light": "./artwork/frost-light.png",
+      "frost-dark": "./artwork/frost-dark.png"
     }
   }
 }

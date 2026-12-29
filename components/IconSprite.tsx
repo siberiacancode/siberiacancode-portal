@@ -198,6 +198,12 @@ export function IconSprite() {
         <symbol id='icon-fetches' viewBox='0 0 36 36'>
           <path d='M3 12h28l-8-8M33 24H5l8 8' strokeWidth='3' />
         </symbol>
+        <symbol id='icon-frost' viewBox='0 0 36 36'>
+          <path
+            d='M18 2v32M14 6l4 4 4-4M14 30l4-4 4 4M4.14 10l27.72 16M5.61 15.46 11.07 14 9.61 8.54M26.39 27.46 24.93 22l5.46-1.46M4.14 26l27.72-16M5.61 20.54 11.07 22l-1.46 5.46M26.39 8.54 24.93 14l5.46 1.46'
+            strokeWidth='2.6'
+          />
+        </symbol>
         <symbol id='icon-apicraft' viewBox='4 5 15 13'>
           <path
             d='M4 18 10 5H13.5L7.5 18ZM9.9 15.5 11.2 12.6H13.6L12.5 10.1 14.35 6.1 19 16.3 17.3 18H16L14.9 15.5Z'

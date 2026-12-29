@@ -1,0 +1,22 @@
+---
+title: Frost
+description: Check dependencies for updates and known vulnerabilities with Node.js 22 or later.
+---
+
+## Installation
+
+```package-install
+npm install @siberiacancode/frost
+```
+
+## Usage
+
+Run Frost in the directory containing your `package.json` and lockfile.
+
+```bash
+npx --no-install frost
+```
+
+Frost lists available updates for direct dependencies and checks both direct and transitive dependencies for known vulnerabilities. It leaves your project files unchanged.
+
+To save the report as JSON, run `npx --no-install frost --json > frost.json`.

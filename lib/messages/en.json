@@ -17,6 +17,7 @@
   "catalog.apicraft": "Generate types, requests and hooks from an OpenAPI schema.",
   "catalog.design": "A local Figma for your AI agent.",
   "catalog.fetches": "A lightweight HTTP client for typed API requests.",
+  "catalog.frost": "Find outdated packages and known vulnerabilities in your dependencies.",
   "catalog.googleRecaptcha": "Protect React and Vue forms from spam with Google reCAPTCHA.",
   "catalog.juniors": "Practice frontend development for free with tasks from real projects.",
   "catalog.mockConfig": "Mock REST, GraphQL and WebSocket APIs with one config.",

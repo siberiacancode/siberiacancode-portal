@@ -37,6 +37,13 @@ export const PACKAGES = [
     summaryId: 'catalog.fetches'
   },
   {
+    id: 'frost',
+    href: '/docs/frost/',
+    name: 'Frost',
+    logo: 'frost',
+    summaryId: 'catalog.frost'
+  },
+  {
     id: 'google-recaptcha',
     href: '/docs/google-recaptcha/',
     name: 'Google reCAPTCHA',

@@ -53,6 +53,7 @@ function PageLinks({ page, locale = 'en' }: DocumentationProps) {
     apicraft: 'core/tree/main/packages/apicraft',
     design: 'core/tree/main/packages/design',
     fetches: 'core/tree/main/packages/fetches',
+    frost: 'core/tree/main/packages/frost',
     webcam: 'webcam',
     skills: 'agent-skills'
   };
