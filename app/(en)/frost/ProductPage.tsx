@@ -80,12 +80,8 @@ export function ProductPage({ locale }: { locale: Locale }) {
   return (
     <div className='site'>
       <main className='frame' id='main'>
-        <section className='isolate flex min-h-[540px] flex-col items-center overflow-hidden px-4! pt-[72px] pb-[60px] text-center max-[761px]:min-h-[474px] max-[761px]:pt-[46px] max-[761px]:pb-[54px]'>
+        <section className='isolate flex min-h-[540px] flex-col items-center overflow-hidden px-4! pt-[92px] pb-[60px] text-center max-[761px]:min-h-[474px] max-[761px]:pt-[65px] max-[761px]:pb-[54px]'>
           <Contours />
-          <Icon
-            className='size-11! text-frost-accent [stroke-linecap:round] max-[761px]:size-[34px]!'
-            name='frost'
-          />
           <Typography
             as='h1'
             className='mt-1! mb-[22px]! text-[136px]! leading-[1.03]! tracking-[-0.079em]! max-[761px]:mt-0.5! max-[761px]:mb-[17px]! max-[761px]:text-[88px]!'
