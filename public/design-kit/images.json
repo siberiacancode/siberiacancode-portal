@@ -12,7 +12,23 @@
       "2:1025": "./images/star-light.jpg",
       "2:1035": "./images/aurora-light.jpg",
       "2:1244": "./images/mountains-mobile-light.jpg",
-      "2:1265": "./images/aurora-mobile-light.jpg"
+      "2:1265": "./images/aurora-mobile-light.jpg",
+      "design-dark": "./artwork/design-dark.png",
+      "design-light": "./artwork/design-light.png",
+      "reactuse-light": "./artwork/reactuse-light.png",
+      "reactuse-dark": "./artwork/reactuse-dark.png",
+      "mock-config-light": "./artwork/mock-config-light.png",
+      "mock-config-dark": "./artwork/mock-config-dark.png",
+      "apicraft-light": "./artwork/apicraft-light.png",
+      "apicraft-dark": "./artwork/apicraft-dark.png",
+      "fetches-light": "./artwork/fetches-light.png",
+      "fetches-dark": "./artwork/fetches-dark.png",
+      "google-recaptcha-light": "./artwork/google-recaptcha-light.png",
+      "google-recaptcha-dark": "./artwork/google-recaptcha-dark.png",
+      "webcam-light": "./artwork/webcam-light.png",
+      "webcam-dark": "./artwork/webcam-dark.png",
+      "wave-dark": "./artwork/wave-dark.png",
+      "wave-light": "./artwork/wave-light.png"
     }
   }
 }
