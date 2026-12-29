@@ -18,7 +18,7 @@ export async function pageMarkdown(page: ReturnType<typeof source.getPages>[numb
       (item) =>
         `- [${item.name}](${absoluteUrl(localized(item.href, locale))}) — ${intl.formatMessage({ id: item.summaryId })}`
     ).join('\n');
-    const heading = locale === 'ru' ? '## Навыки агентов' : '## Agent skills';
+    const heading = `## ${intl.formatMessage({ id: 'nav.agentSkills' })}`;
     body = body.replace(heading, `${packages}\n\n${heading}`);
   }
   if (path === '/docs/google-recaptcha') {

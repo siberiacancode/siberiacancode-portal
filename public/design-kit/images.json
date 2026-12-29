@@ -30,7 +30,11 @@
       "wave-dark": "./artwork/wave-dark.png",
       "wave-light": "./artwork/wave-light.png",
       "frost-light": "./artwork/frost-light.png",
-      "frost-dark": "./artwork/frost-dark.png"
+      "frost-dark": "./artwork/frost-dark.png",
+      "ribbon-dark": "./images/ribbon-dark.png",
+      "ribbon-mobile-dark": "./images/ribbon-mobile-dark.png",
+      "ribbon-light": "./images/ribbon-light.png",
+      "ribbon-mobile-light": "./images/ribbon-mobile-light.png"
     }
   }
 }

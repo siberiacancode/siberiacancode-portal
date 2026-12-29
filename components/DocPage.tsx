@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import type { Locale } from '@/lib/locale';
 
+import { getIntl } from '@/lib/intl';
 import { pageMetadata } from '@/lib/metadata';
 import { sectionFor } from '@/lib/navigation';
 import { SITE_NAME } from '@/lib/site';
@@ -18,10 +19,7 @@ function docMetadata(page: Page, locale: Locale = 'en') {
   return pageMetadata({
     title: page.slugs.length ? `${title} · ${SITE_NAME}` : page.data.title,
     description:
-      page.data.description ||
-      (locale === 'ru'
-        ? `Документация и примеры для ${title}.`
-        : `${title} documentation and examples.`),
+      page.data.description || getIntl(locale).formatMessage({ id: 'docs.description' }, { title }),
     locale,
     path: page.url.replace(/^\/ru\//, '/'),
     image: `/og${page.url.replace(/^\/ru\//, '/')}.png`

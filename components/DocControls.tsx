@@ -59,7 +59,8 @@ export function DocSelectors({ framework }: DocSelectorsProps) {
         <SidebarTabsDropdown
           options={frameworks.map((item) => ({
             ...item,
-            title: intl.locale === 'ru' && item.title === 'Overview' ? 'Обзор' : item.title,
+            title:
+              item.title === 'Overview' ? intl.formatMessage({ id: 'docs.overview' }) : item.title,
             url: localized(item.url, intl.locale)
           }))}
           aria-label={intl.formatMessage({ id: 'docs.chooseFramework' })}

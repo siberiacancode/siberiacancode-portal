@@ -49,7 +49,7 @@ export function BlogIndex({ locale = 'en' }: { locale?: Locale }) {
               {description}
             </Typography>
           </section>
-          <Blog archive />
+          <Blog archive locale={locale} />
         </main>
         <Footer locale={locale} />
       </div>

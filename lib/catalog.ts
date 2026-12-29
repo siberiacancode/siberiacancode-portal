@@ -38,6 +38,7 @@ export const PACKAGES = [
   },
   {
     id: 'frost',
+    landing: '/frost/',
     href: '/docs/frost/',
     name: 'Frost',
     logo: 'frost',

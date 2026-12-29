@@ -57,7 +57,7 @@ export function pageMetadata({
     alternates: { canonical: url, languages: { en, ru } },
     openGraph: {
       type:
-        path === '/' || path === '/blog/' || ['/apicraft/', '/design/'].includes(path)
+        path === '/' || path === '/blog/' || ['/apicraft/', '/design/', '/frost/'].includes(path)
           ? 'website'
           : 'article',
       url,
@@ -69,6 +69,16 @@ export function pageMetadata({
     },
     twitter: { card: 'summary_large_image', title, description, ...preview }
   };
+}
+
+export function productMetadata(product: 'apicraft' | 'design' | 'frost', locale: Locale) {
+  const intl = getIntl(locale);
+  return pageMetadata({
+    locale,
+    title: intl.formatMessage({ id: `${product}.title` }),
+    description: intl.formatMessage({ id: `${product}.description` }),
+    path: `/${product}/`
+  });
 }
 
 export function siteMetadata(locale: Locale = 'en'): Metadata {

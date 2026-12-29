@@ -4,7 +4,7 @@ import type { Locale } from '@/lib/locale';
 
 import { blog } from '@/.source/server';
 
-import { getIntl, intl } from './intl';
+import { getIntl } from './intl';
 
 export const blogSource = loader({ baseUrl: '/blog', source: blog.toFumadocsSource() });
 export const posts = blogSource
@@ -22,14 +22,14 @@ export function blogInfo(locale: Locale = 'en') {
   };
 }
 
-export function postInfo({ data, url }: (typeof posts)[number]) {
+export function postInfo({ data, url }: (typeof posts)[number], locale: Locale = 'en') {
   return {
     title: data.title,
     description: data.description,
     href: `${url}/`,
     logo: data.logo,
     date: data.date,
-    dateLabel: intl.formatDate(new Date(data.date), {
+    dateLabel: getIntl(locale).formatDate(new Date(data.date), {
       day: 'numeric',
       month: 'long',
       year: 'numeric',

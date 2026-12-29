@@ -64,7 +64,7 @@ function Installation() {
         </a>
       </div>
       <button
-        aria-label={intl.formatMessage({ id: 'skills.copy' })}
+        aria-label={intl.formatMessage({ id: 'action.copyCommand' })}
         className='copy'
         onClick={copy}
       >
@@ -75,7 +75,7 @@ function Installation() {
         {status === 'copied'
           ? intl.formatMessage({ id: 'action.copied' })
           : status === 'error'
-            ? intl.formatMessage({ id: 'skills.manualCopy' })
+            ? intl.formatMessage({ id: 'action.manualCopy' })
             : ''}
       </span>
     </div>

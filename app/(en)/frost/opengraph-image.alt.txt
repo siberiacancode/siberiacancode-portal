@@ -1,0 +1,1 @@
+Frost — Check your dependencies for outdated versions and known vulnerabilities.

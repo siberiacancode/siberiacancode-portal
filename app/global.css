@@ -48,3 +48,37 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
+
+@theme inline {
+  --font-code: var(--mono);
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-stroke: var(--stroke);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-subtle: var(--muted);
+  --color-hover: var(--hover);
+}
+
+@theme {
+  --spacing-control: 47px;
+  --color-frost-accent: light-dark(#00699d, #8ddaff);
+  --color-frost-advisory: light-dark(#ae3619, #ff977f);
+  --color-frost-update: light-dark(#885305, #f4ca80);
+  --color-frost-fixed: light-dark(#146b4a, #80d7ad);
+  --animate-frost-glow: frost-glow 9s ease-in-out infinite alternate;
+  --animate-terminal-line: terminal-line 400ms ease-out backwards;
+
+  @keyframes frost-glow {
+    to {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes terminal-line {
+    from {
+      opacity: 0.36;
+    }
+  }
+}

@@ -4,15 +4,13 @@ import { codeToTokens } from 'shiki';
 import type { Locale } from '@/lib/locale';
 
 import { Icon } from '@/components/Icon';
+import { InstallCommand } from '@/components/InstallCommand';
 import { Typography } from '@/components/Typography';
+import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 
-import { Demo, Install } from './Demo';
+import { Demo } from './Demo';
 import { Range } from './Range';
-
-import styles from './page.module.css';
-
-const description = 'Turn OpenAPI into TypeScript clients, hooks and test data.';
 
 const endpoint = `/users/{username}:
   get:
@@ -143,10 +141,11 @@ async function highlight(code: string, lang: 'ts' | 'yaml') {
   );
 }
 export async function ProductPage({ locale }: { locale: Locale }) {
+  const intl = getIntl(locale);
   const operations = await Promise.all(
     examples.map(async ({ label, schema, code, client, plugin }) => ({
       label,
-      group: client ? 'Clients' : 'Plugins',
+      group: client ? 'clients' : 'plugins',
       href: client ? `/docs/apicraft/clients/${client}/` : `/docs/apicraft/plugins/${plugin}/`,
       config: client
         ? `instance: '${client}'`
@@ -158,26 +157,35 @@ export async function ProductPage({ locale }: { locale: Locale }) {
   return (
     <div className='site'>
       <main className='frame' id='main'>
-        <section className={styles.banner}>
+        <section className='isolate flex min-h-[clamp(390px,34vw,470px)] items-center max-[801px]:block max-[801px]:overflow-hidden max-[801px]:pt-9 max-[801px]:pb-[clamp(230px,55vw,350px)]'>
           <Range />
           <div>
-            <Typography as='h1' variant='display'>
+            <Typography
+              as='h1'
+              className='mt-0! mb-4! text-[clamp(78px,8.5vw,120px)]! tracking-[-0.08em]! max-[801px]:text-[70px]!'
+              variant='display'
+            >
               Apicraft
             </Typography>
-            <Typography as='p' variant='lead'>
-              {locale === 'ru'
-                ? 'Создавайте клиенты TypeScript, хуки и тестовые данные по схеме OpenAPI.'
-                : description}
+            <Typography
+              as='p'
+              className='max-w-[365px] text-xl! leading-[1.4]! tracking-[-0.03em]! text-soft! max-[1101px]:max-w-[320px] max-[1101px]:text-[17px]!'
+              variant='lead'
+            >
+              {intl.formatMessage({ id: 'apicraft.description' })}
             </Typography>
-            <div className='actions'>
-              <Link className='btn primary' href={localized('/docs/apicraft/', locale)}>
-                {locale === 'ru' ? 'Начать' : 'Get started'} <Icon name='arrow' />
+            <div className='mt-[34px] flex items-center gap-3 max-[761px]:mt-5 max-[761px]:flex-col max-[761px]:items-start max-[761px]:gap-[7px]'>
+              <Link
+                className='btn primary h-control shrink-0 rounded-none whitespace-nowrap'
+                href={localized('/docs/apicraft/', locale)}
+              >
+                {intl.formatMessage({ id: 'action.getStarted' })} <Icon name='arrow' />
               </Link>
-              <Install />
+              <InstallCommand command='npm install @siberiacancode/apicraft' />
             </div>
           </div>
         </section>
-        <section className={styles.example}>
+        <section className='pt-9 pb-12'>
           <Demo operations={operations} />
         </section>
       </main>

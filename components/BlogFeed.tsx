@@ -188,7 +188,7 @@ export function BlogFeed({ articles, compact, archive }: FeedProps) {
       )}
       {archive ? (
         <>
-          <section aria-label='Featured' className='highlights'>
+          <section aria-label={intl.formatMessage({ id: 'blog.featured' })} className='highlights'>
             {items.slice(0, 2).map((item) => (
               <FeedCard featured key={item.href} item={item} />
             ))}

@@ -24,7 +24,8 @@ export function sectionFor(slugs: string[], locale: Locale = 'en') {
       (id === 'skills'
         ? intl.formatMessage({ id: 'nav.agentSkills' })
         : intl.formatMessage({ id: 'nav.documentation' })),
-    framework: locale === 'ru' && framework?.id === 'overview' ? 'Обзор' : framework?.name,
+    framework:
+      framework?.id === 'overview' ? intl.formatMessage({ id: 'docs.overview' }) : framework?.name,
     href: framework?.href ?? tool?.href ?? '/docs/'
   };
 }

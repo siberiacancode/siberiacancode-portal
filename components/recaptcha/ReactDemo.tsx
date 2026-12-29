@@ -13,7 +13,7 @@ interface DemoProps {
 const TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
 
 export function ReactDemo({ type }: DemoProps) {
-  const { locale } = useIntl();
+  const intl = useIntl();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const theme = useTheme().resolvedTheme === 'light' ? 'light' : 'dark';
@@ -25,19 +25,15 @@ export function ReactDemo({ type }: DemoProps) {
     <div className='recaptcha-demo not-prose'>
       {!loaded ? (
         <button onClick={() => setLoaded(true)}>
-          {locale === 'ru' ? 'Загрузить демо Google reCAPTCHA' : 'Load Google reCAPTCHA demo'}
+          {intl.formatMessage({ id: 'recaptcha.load' })}
         </button>
       ) : failed ? (
-        <p role='status'>
-          {locale === 'ru'
-            ? 'Не удалось загрузить Google reCAPTCHA. Проверьте подключение и обновите страницу.'
-            : 'Google reCAPTCHA could not load. Check your connection and reload the page.'}
-        </p>
+        <p role='status'>{intl.formatMessage({ id: 'recaptcha.failed' })}</p>
       ) : (
         <GoogleReCaptchaProvider
           key={theme}
           {...options}
-          language={locale}
+          language={intl.locale}
           siteKey={TEST_SITE_KEY}
           theme={theme}
           onError={async () => setFailed(true)}

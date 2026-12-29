@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/blog/') },
     { url: absoluteUrl('/design/') },
     { url: absoluteUrl('/apicraft/') },
+    { url: absoluteUrl('/frost/') },
     ...[...posts, ...source.getPages()].map((page) => ({
       url: absoluteUrl(directoryUrl(page.url))
     }))

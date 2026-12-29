@@ -14,7 +14,7 @@ Run `pnpm typecheck` to check types and `pnpm build` to generate the static site
 
 ## Package documentation
 
-[Frost](https://siberiacancode.dev/docs/frost/) is a single-page guide with installation and CLI examples.
+The [Frost landing page](https://siberiacancode.dev/frost/) shows a sample dependency report. The [Frost guide](https://siberiacancode.dev/docs/frost/) covers installation and CLI usage.
 Edit [the English guide](content/docs/frost/index.mdx) and [the Russian guide](content/ru/docs/frost/index.mdx) together.
 
 To add a package, register it in `lib/catalog.ts`, add both summaries in `lib/messages/` and include the package in both documentation trees' `meta.json` files.

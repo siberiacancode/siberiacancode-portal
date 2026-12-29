@@ -118,7 +118,7 @@ export function Landing({ locale = 'en' }: { locale?: Locale }) {
           <Skills />
           <Products locale={locale} />
           <section className='block' id='blog'>
-            <Blog />
+            <Blog locale={locale} />
           </section>
           <Sponsorship locale={locale} />
         </main>

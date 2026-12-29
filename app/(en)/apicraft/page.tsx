@@ -1,11 +1,8 @@
 import { ProductPage } from '@/app/(en)/apicraft/ProductPage';
-import { pageMetadata } from '@/lib/metadata';
+import { productMetadata } from '@/lib/metadata';
 
-export const metadata = pageMetadata({
-  title: 'Apicraft — OpenAPI to TypeScript',
-  description: 'Turn OpenAPI into TypeScript clients, hooks and test data.',
-  path: '/apicraft/'
-});
+export const metadata = productMetadata('apicraft', 'en');
+
 export default function Page() {
   return <ProductPage locale='en' />;
 }

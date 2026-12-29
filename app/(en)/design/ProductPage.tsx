@@ -6,6 +6,7 @@ import { LanguageSwitch, ThemeToggle } from '@/components/Header';
 import { Icon } from '@/components/Icon';
 import { Landscape } from '@/components/Landscape';
 import { Typography } from '@/components/Typography';
+import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 
 import styles from './design.module.css';
@@ -91,12 +92,13 @@ function Formats() {
 }
 
 export function ProductPage({ locale }: { locale: Locale }) {
-  const documentation = locale === 'ru' ? 'Документация' : 'Documentation';
+  const intl = getIntl(locale);
+  const documentation = intl.formatMessage({ id: 'nav.documentation' });
   return (
     <div className='site'>
       <header className={styles.header}>
         <a className='skip' href='#main'>
-          {locale === 'ru' ? 'К содержанию' : 'Skip to content'}
+          {intl.formatMessage({ id: 'nav.skip' })}
         </a>
         <Link aria-label='SiberiaCanCode' className={styles.brand} href={localized('/', locale)}>
           <Icon name='mount' /> <span>siberiacancode</span>
@@ -104,7 +106,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
         <div aria-label='Design' className={styles.links} role='navigation'>
           <Link
             aria-label={documentation}
-            className='btn primary'
+            className='btn primary rounded-none!'
             href={localized('/docs/design/', locale)}
           >
             <Icon name='book' />
@@ -114,7 +116,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
             <LanguageSwitch />
             <ThemeToggle />
             <a
-              aria-label={locale === 'ru' ? 'Design на GitHub' : 'Design on GitHub'}
+              aria-label={intl.formatMessage({ id: 'design.github' })}
               className='github'
               href='https://github.com/siberiacancode/core/tree/main/packages/design'
             >
@@ -130,24 +132,25 @@ export function ProductPage({ locale }: { locale: Locale }) {
             <div className={styles.title}>
               <div className={`${styles.logo} ${styles.selection}`}>
                 <Icon name='design' />
-                <Cursor name={locale === 'ru' ? 'Вы' : 'You'} />
+                <Cursor name={intl.formatMessage({ id: 'design.you' })} />
               </div>
               <Typography as='h1' className={styles.selection} variant='display'>
                 <span aria-hidden='true' className={styles.layer}>
                   T
                 </span>
                 Design
-                <Cursor name={locale === 'ru' ? 'Агент' : 'Agent'} />
+                <Cursor name={intl.formatMessage({ id: 'design.agent' })} />
               </Typography>
             </div>
             <Typography as='p' variant='lead'>
-              {locale === 'ru'
-                ? 'Локальная Figma для вашего ИИ-агента.'
-                : 'A local Figma for your AI agent.'}
+              {intl.formatMessage({ id: 'catalog.design' })}
             </Typography>
             <Formats />
-            <Link className='btn primary' href={localized('/docs/design/#installation', locale)}>
-              {locale === 'ru' ? 'Начать' : 'Get started'} <Icon name='arrow' />
+            <Link
+              className='btn primary rounded-none!'
+              href={localized('/docs/design/#installation', locale)}
+            >
+              {intl.formatMessage({ id: 'action.getStarted' })} <Icon name='arrow' />
             </Link>
           </div>
         </section>

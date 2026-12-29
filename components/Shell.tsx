@@ -22,24 +22,31 @@ export function Shell({ children, locale = 'en' }: { children: ReactNode; locale
           <RootProvider
             i18n={{
               locale,
-              translations:
-                locale === 'ru'
-                  ? {
-                      'Search(search dialog)': 'Поиск',
-                      'Close Search(search dialog)(aria-label)': 'Закрыть поиск',
-                      'No results found(search dialog)': 'Ничего не найдено',
-                      'Search failed(search dialog)': 'Ошибка поиска',
-                      'Search failed, showing results for {query}(search dialog)':
-                        'Ошибка поиска. Показаны результаты для {query}',
-                      'On this page(table of contents)': 'На этой странице',
-                      'No Headings(table of contents)': 'Нет заголовков',
-                      'Copy Text(code block)(aria-label)': 'Скопировать код',
-                      'Copied Text(code block)(aria-label)': 'Код скопирован',
-                      'Open Sidebar(sidebar)(aria-label)': 'Открыть боковую панель',
-                      'Close Sidebar(sidebar)(aria-label)': 'Закрыть боковую панель',
-                      'Collapse Sidebar(sidebar)(aria-label)': 'Свернуть боковую панель'
-                    }
-                  : undefined
+              translations: {
+                'Search(search dialog)': intl.formatMessage({ id: 'docs.search' }),
+                'Close Search(search dialog)(aria-label)': intl.formatMessage({
+                  id: 'docs.closeSearch'
+                }),
+                'No results found(search dialog)': intl.formatMessage({ id: 'docs.noResults' }),
+                'Search failed(search dialog)': intl.formatMessage({ id: 'docs.searchFailed' }),
+                'Search failed, showing results for {query}(search dialog)': intl.formatMessage(
+                  { id: 'docs.searchFallback' },
+                  { query: '{query}' }
+                ),
+                'On this page(table of contents)': intl.formatMessage({ id: 'blog.toc' }),
+                'No Headings(table of contents)': intl.formatMessage({ id: 'docs.noHeadings' }),
+                'Copy Text(code block)(aria-label)': intl.formatMessage({ id: 'docs.copyCode' }),
+                'Copied Text(code block)(aria-label)': intl.formatMessage({
+                  id: 'docs.copiedCode'
+                }),
+                'Open Sidebar(sidebar)(aria-label)': intl.formatMessage({ id: 'docs.openSidebar' }),
+                'Close Sidebar(sidebar)(aria-label)': intl.formatMessage({
+                  id: 'docs.closeSidebar'
+                }),
+                'Collapse Sidebar(sidebar)(aria-label)': intl.formatMessage({
+                  id: 'docs.collapseSidebar'
+                })
+              }
             }}
             search={{
               preload: false,
@@ -54,7 +61,7 @@ export function Shell({ children, locale = 'en' }: { children: ReactNode; locale
             }}
             theme={{ defaultTheme: 'dark', enableSystem: false, storageKey: 'scc-theme' }}
           >
-            <Header blog={<Blog compact />} />
+            <Header blog={<Blog compact locale={locale} />} />
             {children}
           </RootProvider>
         </IntlProvider>

@@ -1,5 +1,3 @@
-import styles from './page.module.css';
-
 // Each contour masks the lines behind it as the ridge folds towards the viewer.
 function contour(row: number) {
   const t = row / 76;
@@ -29,7 +27,7 @@ export function Range() {
   return (
     <svg
       aria-hidden='true'
-      className={styles.range}
+      className='absolute inset-0 -z-10 h-full! w-full! stroke-none! max-[801px]:top-auto max-[801px]:left-auto max-[801px]:aspect-[1280/470] max-[801px]:h-[clamp(230px,55vw,350px)]! max-[801px]:w-auto! max-[801px]:max-w-none'
       preserveAspectRatio='xMaxYMax slice'
       viewBox='0 0 1280 470'
     >

@@ -1,7 +1,9 @@
 import { Design } from '@siberiacancode/design/react';
 
+import { intl } from '@/lib/intl';
+
 export const metadata = {
-  title: 'SiberiaCanCode · UI kit',
+  title: intl.formatMessage({ id: 'design.kit' }),
   robots: { index: false }
 };
 

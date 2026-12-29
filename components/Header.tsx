@@ -76,22 +76,22 @@ interface HeaderProps {
   blog: ReactNode;
 }
 export function LanguageSwitch() {
-  const { locale } = useIntl();
+  const intl = useIntl();
   const path = usePathname();
-  const ru = locale === 'ru';
-  const href = ru ? path.slice(3) || '/' : `/ru${path}`;
+  const target = intl.locale === 'ru' ? 'en' : 'ru';
+  const href = target === 'en' ? path.slice(3) || '/' : `/ru${path}`;
   return (
     <a
-      aria-label={ru ? 'English' : 'Русский'}
+      aria-label={intl.formatMessage({ id: 'nav.switchLanguage' })}
       className='language-switch'
       href={href}
-      hrefLang={ru ? 'en' : 'ru'}
-      lang={ru ? 'en' : 'ru'}
+      hrefLang={target}
+      lang={target}
       onClick={(event) => {
         event.currentTarget.href = href + location.search + location.hash;
       }}
     >
-      {ru ? 'EN' : 'RU'}
+      {target.toUpperCase()}
     </a>
   );
 }

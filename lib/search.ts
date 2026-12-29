@@ -10,14 +10,14 @@ import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 import { source as englishSource, russianSource } from '@/lib/source';
 
-const russianSections: Record<string, string> = {
-  clients: 'Клиенты',
-  guides: 'Руководства',
-  integrations: 'Интеграции',
-  packages: 'Пакеты',
-  plugins: 'Плагины',
-  references: 'Справочник',
-  versions: 'Версии'
+const sectionLabels: Record<string, FormatjsIntl.Message['ids']> = {
+  clients: 'docs.clients',
+  guides: 'docs.guides',
+  integrations: 'docs.integrations',
+  packages: 'nav.packages',
+  plugins: 'docs.plugins',
+  references: 'docs.references',
+  versions: 'docs.versions'
 };
 
 export function searchIndex(locale: Locale) {
@@ -49,7 +49,7 @@ export function searchIndex(locale: Locale) {
         id: page.url,
         breadcrumbs: page.slugs.slice(0, -1).map((slug) => {
           if (slug === 'google-recaptcha') return 'Google reCAPTCHA';
-          if (locale === 'ru' && russianSections[slug]) return russianSections[slug];
+          if (sectionLabels[slug]) return intl.formatMessage({ id: sectionLabels[slug] });
           return slug.charAt(0).toUpperCase() + slug.slice(1);
         }),
         url: page.url,
