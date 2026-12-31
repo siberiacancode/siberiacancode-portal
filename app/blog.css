@@ -10,23 +10,6 @@
   font-size: clamp(16px, 1.35vw, 19px);
   letter-spacing: -0.03em;
 }
-.journal .feed-link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 8px 14px;
-  border: 1px solid var(--stroke);
-  border-radius: 7px;
-}
-.feed-link:hover {
-  background: var(--hover);
-}
-.journal .feed-link svg {
-  width: 15px;
-  height: 15px;
-}
 .journal .highlights {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

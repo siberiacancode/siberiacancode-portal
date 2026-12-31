@@ -24,10 +24,10 @@
   display: flex;
   align-items: center;
   height: 42px;
-  border-radius: 12px;
 }
 .brand,
 .links > div {
+  border-radius: 12px;
   padding-inline: 14px;
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: blur(16px);
@@ -354,6 +354,7 @@
 }
 @media (max-width: 760px) {
   .links > a {
+    border-radius: 12px;
     width: 42px;
     padding: 0;
   }

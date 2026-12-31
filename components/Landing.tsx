@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import type { Locale } from '@/lib/locale';
 
 import { PACKAGES, PRODUCTS } from '@/lib/catalog';
@@ -8,6 +6,7 @@ import { localized } from '@/lib/locale';
 import { getReactUseStats } from '@/lib/reactuse';
 
 import { Blog } from './Blog';
+import { Button } from './Button';
 import { CatalogCard } from './CatalogCard';
 import { Footer } from './Footer';
 import { Icon } from './Icon';
@@ -30,14 +29,14 @@ function Hero({ locale = 'en' }: { locale?: Locale }) {
           {intl.formatMessage({ id: 'home.description' })}
         </Typography>
         <div className='actions'>
-          <a className='btn primary' href='#packages'>
+          <Button href='#packages'>
             {intl.formatMessage({ id: 'home.browse' })}
             <Icon name='down' />
-          </a>
-          <Link className='btn' href={localized('/docs/', locale)}>
+          </Button>
+          <Button href={localized('/docs/', locale)} variant='outline'>
             <Icon name='book' />
             {intl.formatMessage({ id: 'nav.documentation' })}
-          </Link>
+          </Button>
         </div>
       </div>
       <Landscape />
@@ -93,11 +92,11 @@ function Sponsorship({ locale = 'en' }: { locale?: Locale }) {
         <Typography as='p' variant='lead'>
           {intl.formatMessage({ id: 'home.sponsorship' })}
         </Typography>
-        <a className='btn' href='https://boosty.to/siberiacancode'>
+        <Button href='https://boosty.to/siberiacancode' variant='outline'>
           <BoostyIcon />
           {intl.formatMessage({ id: 'home.boosty' })}
           <Icon name='arrow' />
-        </a>
+        </Button>
       </div>
       <div aria-hidden='true' className='aurora'>
         <img alt='' height='840' loading='lazy' src='/landscape/lights.webp' width='2000' />

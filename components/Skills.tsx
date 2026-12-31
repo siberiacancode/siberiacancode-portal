@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useIntl } from 'react-intl';
 
 import { AGENTS } from '@/lib/catalog';
@@ -9,6 +9,7 @@ import { animateStar } from '@/lib/star';
 
 import { Icon } from './Icon';
 import { PlusIcon } from './icons/PlusIcon';
+import { InstallCommand } from './InstallCommand';
 import { Typography } from './Typography';
 
 const SKILL_CATEGORIES = ['skills.workflow', 'skills.libraries', 'skills.practices'] as const;
@@ -31,20 +32,6 @@ function Star() {
 
 function Installation() {
   const intl = useIntl();
-  const [status, setStatus] = useState<'copied' | 'error' | 'idle'>('idle');
-  useEffect(() => {
-    if (status === 'idle') return;
-    const timer = setTimeout(setStatus, 2500, 'idle');
-    return () => clearTimeout(timer);
-  }, [status]);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(COMMAND);
-      setStatus('copied');
-    } catch {
-      setStatus('error');
-    }
-  }
   return (
     <div className='install'>
       <div className='row'>
@@ -63,21 +50,7 @@ function Installation() {
           <Icon name='arrow' />
         </a>
       </div>
-      <button
-        aria-label={intl.formatMessage({ id: 'action.copyCommand' })}
-        className='copy'
-        onClick={copy}
-      >
-        <code>{COMMAND}</code>
-        <Icon name={status === 'copied' ? 'check' : 'clone'} />
-      </button>
-      <span className={status === 'error' ? 'block p-3' : 'sr-only'} role='status'>
-        {status === 'copied'
-          ? intl.formatMessage({ id: 'action.copied' })
-          : status === 'error'
-            ? intl.formatMessage({ id: 'action.manualCopy' })
-            : ''}
-      </span>
+      <InstallCommand command={COMMAND} variant='skills' />
     </div>
   );
 }

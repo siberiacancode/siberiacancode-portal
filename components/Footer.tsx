@@ -6,6 +6,7 @@ import { PACKAGES } from '@/lib/catalog';
 import { getIntl } from '@/lib/intl';
 import { localized } from '@/lib/locale';
 
+import { Button } from './Button';
 import { Typography } from './Typography';
 
 const year = new Date().getFullYear();
@@ -19,12 +20,10 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           {intl.formatMessage({ id: 'footer.join' })}
         </Typography>
         <div className='actions'>
-          <a className='btn primary' href='https://t.me/siberiacancode'>
-            Telegram
-          </a>
-          <a className='btn' href='https://github.com/siberiacancode'>
+          <Button href='https://t.me/siberiacancode'>Telegram</Button>
+          <Button href='https://github.com/siberiacancode' variant='outline'>
             GitHub
-          </a>
+          </Button>
         </div>
       </div>
       <div className='footer-body'>

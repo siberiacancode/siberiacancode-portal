@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import type { Locale } from '@/lib/locale';
 
+import { Button } from '@/components/Button';
 import { LanguageSwitch, ThemeToggle } from '@/components/Header';
 import { Icon } from '@/components/Icon';
 import { Landscape } from '@/components/Landscape';
@@ -104,14 +105,10 @@ export function ProductPage({ locale }: { locale: Locale }) {
           <Icon name='mount' /> <span>siberiacancode</span>
         </Link>
         <div aria-label='Design' className={styles.links} role='navigation'>
-          <Link
-            aria-label={documentation}
-            className='btn primary rounded-none!'
-            href={localized('/docs/design/', locale)}
-          >
+          <Button aria-label={documentation} href={localized('/docs/design/', locale)} radius='lg'>
             <Icon name='book' />
             <span>{documentation}</span>
-          </Link>
+          </Button>
           <div>
             <LanguageSwitch />
             <ThemeToggle />
@@ -146,12 +143,9 @@ export function ProductPage({ locale }: { locale: Locale }) {
               {intl.formatMessage({ id: 'catalog.design' })}
             </Typography>
             <Formats />
-            <Link
-              className='btn primary rounded-none!'
-              href={localized('/docs/design/#installation', locale)}
-            >
+            <Button href={localized('/docs/design/#installation', locale)} radius='sm'>
               {intl.formatMessage({ id: 'action.getStarted' })} <Icon name='arrow' />
-            </Link>
+            </Button>
           </div>
         </section>
       </main>

@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { codeToTokens } from 'shiki';
 
 import type { Locale } from '@/lib/locale';
 
+import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { InstallCommand } from '@/components/InstallCommand';
 import { Typography } from '@/components/Typography';
@@ -175,12 +175,12 @@ export async function ProductPage({ locale }: { locale: Locale }) {
               {intl.formatMessage({ id: 'apicraft.description' })}
             </Typography>
             <div className='mt-[34px] flex items-center gap-3 max-[761px]:mt-5 max-[761px]:flex-col max-[761px]:items-start max-[761px]:gap-[7px]'>
-              <Link
-                className='btn primary h-control shrink-0 rounded-none whitespace-nowrap'
+              <Button
+                className='h-control shrink-0 whitespace-nowrap'
                 href={localized('/docs/apicraft/', locale)}
               >
                 {intl.formatMessage({ id: 'action.getStarted' })} <Icon name='arrow' />
-              </Link>
+              </Button>
               <InstallCommand command='npm install @siberiacancode/apicraft' />
             </div>
           </div>

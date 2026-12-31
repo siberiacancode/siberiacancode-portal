@@ -8,6 +8,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME } from '@/lib/site';
 
 import { Blog } from './Blog';
+import { Button } from './Button';
 import { Footer } from './Footer';
 import { Typography } from './Typography';
 
@@ -40,10 +41,16 @@ export function BlogIndex({ locale = 'en' }: { locale?: Locale }) {
               <Typography as='h1' variant='display'>
                 {title}
               </Typography>
-              <a className='feed-link' href={localized('/blog/rss.xml', locale)}>
+              <Button
+                href={localized('/blog/rss.xml', locale)}
+                radius='md'
+                size='md'
+                type='application/rss+xml'
+                variant='outline'
+              >
                 <Rss aria-hidden='true' />
                 RSS
-              </a>
+              </Button>
             </div>
             <Typography as='p' variant='lead'>
               {description}

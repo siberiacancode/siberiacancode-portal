@@ -1,7 +1,6 @@
-import Link from 'next/link';
-
 import type { Locale } from '@/lib/locale';
 
+import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { InstallCommand } from '@/components/InstallCommand';
 import { Typography } from '@/components/Typography';
@@ -102,12 +101,12 @@ export function ProductPage({ locale }: { locale: Locale }) {
             </span>
           </Typography>
           <div className='mt-[46px] flex w-full items-center justify-center gap-3 max-[761px]:mt-9 max-[761px]:flex-col max-[761px]:gap-[13px]'>
-            <Link
-              className='btn primary h-control shrink-0 rounded-none whitespace-nowrap'
+            <Button
+              className='h-control shrink-0 whitespace-nowrap'
               href={localized('/docs/frost/', locale)}
             >
               {intl.formatMessage({ id: 'action.getStarted' })} <Icon name='arrow' />
-            </Link>
+            </Button>
             <InstallCommand command='npm install @siberiacancode/frost' />
           </div>
         </section>

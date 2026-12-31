@@ -16,6 +16,7 @@ import { useIntl } from 'react-intl';
 
 import { absoluteUrl, directoryUrl } from '@/lib/site';
 
+import { IconButton } from './Button';
 import { ChatGPTIcon } from './icons/ChatGPTIcon';
 import { ClaudeIcon } from './icons/ClaudeIcon';
 import { SciraIcon } from './icons/SciraIcon';
@@ -113,17 +114,20 @@ export function DocActions({ title, path, markdown, previous, next }: DocActions
       {(previous || next) && (
         <div className='action-group'>
           {previous && (
-            <a
+            <IconButton
               aria-label={intl.formatMessage({ id: 'docs.previous' })}
               href={directoryUrl(previous)}
             >
               <ChevronLeft />
-            </a>
+            </IconButton>
           )}
           {next && (
-            <a aria-label={intl.formatMessage({ id: 'docs.next' })} href={directoryUrl(next)}>
+            <IconButton
+              aria-label={intl.formatMessage({ id: 'docs.next' })}
+              href={directoryUrl(next)}
+            >
               <ChevronRight />
-            </a>
+            </IconButton>
           )}
         </div>
       )}
