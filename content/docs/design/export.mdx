@@ -1,44 +1,40 @@
 ---
-title: Export
-description: Get source code, a raster image or the original JSON for a selected layer.
+title: Code export
+description: Export a selection as HTML, React, Vue, an image or JSON.
 ---
 
 ## Export from the viewer
 
-Select a frame and open **Code**. Choose a framework and styling option. Use **Preview** to check the output, copy a file or download the source archive. Keep the assets alongside the generated files and load the referenced font families in your application.
+Select a frame and open **Code**. Choose a framework and styles, check **Preview** and copy a file or download the archive. For a PNG or JPEG, use **Design → Export** and choose a scale.
 
-For a raster image, open **Design**, choose PNG or JPEG under **Export**, set the scale and export the selection.
+## Generate code
 
-## Generate a React component
+Find the layer ID with `npx core-design list design`. Try these commands with the [sample frame](/docs/design/quick-start/).
 
-Find the page and node IDs in your own project. Replace the sample IDs below.
+<Tabs items={['React', 'Vue', 'HTML']}>
+  <Tab value="React">
+    ```bash
+    npx core-design export design --node 1:6 --framework react --css modules --out ./react
+    ```
+  </Tab>
 
-```bash
-npx core-design validate design
-npx core-design list design --page 0:1
-npx core-design export design --node 1:6 --framework react --css modules --out ./output
-```
+  <Tab value="Vue">
+    ```bash
+    npx core-design export design --node 1:6 --framework vue --css tailwind --out ./vue
+    ```
+  </Tab>
 
-Open `output/Design.tsx` and `output/Design.module.css`. For Tailwind output, include the generated files in your app's Tailwind source scan.
+  <Tab value="HTML">
+    ```bash
+    npx core-design export design --node 1:6 --framework html --css plain --out ./html
+    ```
+  </Tab>
+</Tabs>
 
-| Framework | Default CSS | Other option |
-| --------- | ----------- | ------------ |
-| `html`    | `plain`     | `tailwind`   |
-| `react`   | `tailwind`  | `modules`    |
-| `vue`     | `tailwind`  | `modules`    |
+Keep assets alongside the generated files. Load the font families in your app. For Tailwind, include generated files in the source scan.
 
 ## Choose a layout
 
-The default `exact` layout preserves the layer bounds. Choose `adaptive` to generate flexbox for horizontal and vertical Auto Layout containers. Test the result at your target widths, especially when text wraps or children have fixed dimensions.
+`exact` keeps the original bounds. Pass `--layout adaptive` to use flexbox for horizontal and vertical Auto Layout containers. Test wrapping and fixed dimensions at your target widths.
 
-```bash
-npx core-design export design --node 1:6 --framework vue --layout adaptive --out ./vue
-```
-
-## Share a node with a coding agent
-
-```bash
-npx core-design export design --node 1:6 --format json --out ./selection
-```
-
-Give the agent `selection/node.json` with the target framework and any required assets. A node can reference components, image fills or variables elsewhere in the document. Include those dependencies when needed. Review the files before sharing them with an external service.
+For [AI agents](/docs/design/ai-agents/), use `--format json` to export the original node.

@@ -1,0 +1,36 @@
+---
+title: Импорт из Figma
+description: Подготовьте документ с векторными контурами, переменными и изображениями.
+---
+
+## Экспорт документа [#export-the-document]
+
+Используйте [REST API Figma](https://developers.figma.com/docs/rest-api/file-endpoints/) с доступом на чтение файла. Задайте `FIGMA_TOKEN` в окружении терминала. Значение `FILE_KEY` возьмите из адреса макета после `/design/`.
+
+```bash
+mkdir -p design
+curl -fsS -H "X-Figma-Token: $FIGMA_TOKEN" \
+  "https://api.figma.com/v1/files/$FILE_KEY?geometry=paths" \
+  -o design/document.json
+```
+
+Параметр `geometry=paths` добавляет контуры векторных слоёв. Для отдельного фрагмента можно сохранить ответ метода File nodes. Сохраните исходные ID и добавьте основные компоненты, на которые ссылаются экземпляры.
+
+## Дополнительные ресурсы [#optional-assets]
+
+```bash
+curl -fsS -H "X-Figma-Token: $FIGMA_TOKEN" \
+  "https://api.figma.com/v1/files/$FILE_KEY/images" -o fills.json
+npx core-design images fills.json --out design/images.json
+```
+
+Загрузите [изображения заливок](/ru/docs/design/assets/), пока ссылки действуют. Если вам доступны локальные переменные, сохраните ответ `GET /v1/files/{file_key}/variables/local` в `design/variables.json`. Храните токены и временные ответы вне публичных папок.
+
+## Проверка импорта [#verify-the-import]
+
+```bash
+npx core-design validate design
+npx core-design ui design --open
+```
+
+Проверьте предупреждения в `issues` и сравните фрейм с Figma. Если текст переносится иначе, проверьте [семейство и начертания шрифта](/ru/docs/design/assets/#fonts).

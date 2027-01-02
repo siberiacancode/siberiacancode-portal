@@ -1,40 +1,31 @@
 ---
 title: Viewer
-description: Navigate layers, inspect properties and review designs with local comments.
+description: Find a layer, inspect its properties and share a link to it.
 ---
 
-## Open a workspace
+## Inspect a frame
 
-```bash
-npx core-design ui designs --open
-```
+[Open the selected frame](/design/kit/?project=.&page=1%3A1&node-id=2%3A1). In **Design**, click a value to copy it. Use **Export** for an image or open **Code** to [generate source files](/docs/design/export/).
 
-Use the project menu to switch between folders. Open **Layers** to choose a page, search by layer name and expand nested frames. Select a layer to see its bounds on the canvas. Use **Zoom to selection** in its context menu to focus on it.
+![Selected desktop frame with dimensions and fill in the Design panel](/docs/design/inspector.png)
 
-| Key                 | Action                            |
-| ------------------- | --------------------------------- |
-| `V`                 | Select layers                     |
-| `H`                 | Pan with the hand tool            |
-| `I`                 | Inspect a nested layer            |
-| `C`                 | Add a comment in the local viewer |
-| `0`                 | Fit the page                      |
-| `Ctrl+F` or `Cmd+F` | Search layers                     |
-| `Ctrl+C` or `Cmd+C` | Copy the selection as JSON        |
+By default the camera focuses on the first visible frame with nonzero dimensions, including frames inside sections. If none qualifies, the whole page fits on screen. A link to a selection takes priority. Press `0` for an overview or right-click a layer and choose **Zoom to selection**.
 
-The viewer remembers your theme and panel visibility in browser storage.
+## Search
 
-## Inspect a selection
+Open **Layers** and press `Ctrl+F` or `Cmd+F`. Choose **This page** or **All pages**, then use `Enter` and `Shift+Enter` to move between matches. Press `Esc` to close search.
 
-Open **Design** for dimensions, typography, fills and export controls. Click a value to copy it. Open **Variables** to switch modes from a local collection. The **Code** tab generates a [preview and source files](/docs/design/export/) for one selection.
+## Shortcuts
 
-Right-click an instance and choose **Go to component** to jump to its main component, including one on another page. The command appears when the component is available in the document.
+- `V` selects layers. Hold `Shift` to add another layer or `Ctrl` / `Cmd` to select a nested one.
+- `H` or hold `Space` and drag to pan. `I` inspects nested layers.
+- `Enter` selects the first visible child. `Shift+Enter` selects the parent.
+- `Ctrl+C` / `Cmd+C` copies JSON. Add `Alt` to copy CSS.
 
 ## Share a layer
 
-Select a layer and choose **Copy link**. The address includes the project key, page ID and node ID. Opening the link restores that selection. Anyone following it needs access to the same viewer and project. A localhost URL only works where that server is reachable. For a team, publish a [static site](/docs/design/static-site/).
+**Copy link** keeps the project, page and layer in the URL. Share a [published link](/docs/design/static-site/) with teammates who cannot reach your local server.
 
 ## Review locally
 
-Press **C** and click the canvas or use **Add comment** on a layer. Open **Comments** to read threads, reply and export a copy. The local server saves each project's threads to `comments.json` next to the document. If another tab changes that file, reload before saving again.
-
-The local server watches the project files. Save a change on disk to refresh the viewer. To review a static build with comments, run `ui` against the original project directory.
+Run `npx core-design ui design --open`. Press `C` and click the canvas. Open **Comments** to reply or export threads. The server saves `comments.json` next to the document. Reload before replying if another tab changed the file.

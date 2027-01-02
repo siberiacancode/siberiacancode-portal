@@ -1,0 +1,24 @@
+---
+title: Troubleshooting
+description: Diagnose missing pages, broken assets and build errors.
+---
+
+## The viewer is blank
+
+Open `/design-data/projects/core-design.json` directly for the [React example](/docs/design/react/). If the response contains HTML, check your host’s fallback route. If it returns 404, verify the public base path and rebuild. Deploy the manifest and page files together.
+
+## Only one frame is visible
+
+Press `0` to fit the page. Check **Layers** for hidden elements and remove `node-id` from the URL to reset a shared selection.
+
+## The output directory already exists
+
+Use a fresh destination for `export`. For `build`, use a dedicated directory that is empty or contains the previous build. Keep the source in a separate folder.
+
+## Missing resources
+
+Run `npx core-design validate design` and inspect `issues` even when `valid` is true. Check [relative image paths and font weights](/docs/design/assets/). For missing instances, verify the [main component](/docs/design/components/) is in the export.
+
+## Changes are missing
+
+Run `npx core-design ui design --open` for live updates and comments. For React and static hosting, rebuild and refresh cached files together.

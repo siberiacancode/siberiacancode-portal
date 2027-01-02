@@ -1,0 +1,28 @@
+---
+title: AI agents
+description: Give a coding agent one frame, its dependencies and a clear target.
+---
+
+## Select a frame
+
+Use the page IDs returned by `validate` to narrow the search. These commands use the [sample project](/docs/design/quick-start/).
+
+```bash
+npx core-design validate design
+npx core-design list design --page 0:1
+npx core-design export design --node 1:6 --format json --out ./selection
+```
+
+Start with `selection/node.json`. Include any exported image map, fonts and assets. A selection can still reference external components and variables. Resolve those references before sharing it.
+
+## Repository instructions
+
+```md title="AGENTS.md"
+Use `npx core-design validate design` to find the page ID.
+Run `npx core-design list design --page <id>` to locate the requested frame.
+Read `npx core-design export design --node <id> --format json` from stdout.
+Reuse project components and tokens. Keep design sources unchanged.
+Compare the result with the selected frame at its original width.
+```
+
+Without `--out`, `files` contains text and `assets` maps export paths to local files. Check the exit code and review the data before sending it to an external service.

@@ -1,74 +1,81 @@
 ---
-title: "React"
-description: "Встройте полноценный просмотрщик макетов в страницу React с помощью одного компонента."
+title: React
+description: Добавьте полноэкранный просмотр макетов в Vite или Next.js.
 ---
 
-## Откройте папку проекта [#open-a-project-folder]
+import { Steps, Step } from 'fumadocs-ui/components/steps';
 
-Установите `@siberiacancode/design` в приложении с React и React DOM 18.2 или более поздней версии. Поместите `document.json` в `public/design/` и обслуживайте страницу из вашего приложения.
+<Steps>
+  <Step>
+    ## Установка [#installation]
+
+    Понадобятся React и React DOM версии 18.2 или новее.
+
+    ```package-install
+    npm install @siberiacancode/design
+    ```
+  </Step>
+
+  <Step>
+    ## Соберите проект [#build-the-project]
+
+    Поместите [исходники](/ru/docs/design/project-files/) в `design/`. Перед запуском приложения и при каждой публикации собирайте макет той же версией пакета, что и React-компонент.
+
+    ```bash
+    npx core-design build design --out public/design-data
+    ```
+  </Step>
+
+  <Step>
+    ## Добавьте страницу [#add-a-page]
+
+    <Tabs items={['Vite', 'Next.js']}>
+      <Tab value="Vite">
+        ```tsx title="src/App.tsx"
+        import { Design } from '@siberiacancode/design/react';
+
+        export default function App() {
+          return <Design src={`${import.meta.env.BASE_URL}design-data`} />;
+        }
+        ```
+      </Tab>
+
+      <Tab value="Next.js">
+        ```tsx title="app/design/page.tsx"
+        'use client';
+
+        import { Design } from '@siberiacancode/design/react';
+
+        export default function DesignPage() {
+          return <Design src="/design-data" />;
+        }
+        ```
+      </Tab>
+    </Tabs>
+
+    После гидратации компонент открывает макет в Shadow DOM. Оставьте параметры URL `project`, `page` и `node-id` для [ссылок на слои](/ru/docs/design/viewer/). Размещайте один просмотрщик на странице, чтобы горячие клавиши управляли одним макетом.
+  </Step>
+</Steps>
+
+## Свойства [#props]
 
 ```tsx
-'use client';
-
-import { Design } from '@siberiacancode/design/react';
-
-export default function DesignPage() {
-  return <Design src='/design' />;
-}
+<Design
+  src="/design-data/projects/core-design.json"
+  loading={<p>Loading…</p>}
+  onReady={() => performance.mark('design-ready')}
+  onError={(error) => console.error(error.message)}
+/>
 ```
 
-Просмотрщик занимает всю область окна. Элементы управления изолированы в Shadow DOM и сохраняют свои стили. Компонент включает стили и загружает данные проекта в браузере. При серверном рендеринге он появляется после гидратации.
+| `DesignProps` | Тип | Описание |
+| --- | --- | --- |
+| `src` | `string` | Обязательный URL папки сборки или манифеста |
+| `className` | `string` | Класс внешнего элемента |
+| `loading` | `ReactNode` | Содержимое во время загрузки |
+| `onReady` | `() => void` | Первый рендер выбранного проекта |
+| `onError` | `(error: Error) => void` | Ошибки загрузки и отображения |
 
-Можно передать URL документа, например `/design/home.json`. Рядом с ним просмотрщик ищет необязательные файлы `variables.json` и `images.json`. Для отсутствующих файлов возвращайте HTTP 404. Форматы описаны в разделе [Файлы проекта](/ru/docs/design/project-files/).
+## Переход на сборку [#migration]
 
-## Подавать коллекцию с шрифтами [#serve-a-collection-with-fonts]
-
-Браузер не может искать шрифты в каталоге сервера. Используйте [build](/ru/docs/design/static-site/), чтобы включить локальные шрифты в сборку или опубликовать несколько проектов по одному адресу.
-
-```bash
-npx core-design build designs --out public/gallery
-```
-
-```tsx
-<Design src='/gallery/projects/core-design.json' />
-```
-
-Сохраните структуру каталогов сборки. В манифесте перечислены проекты, а просмотрщик загружает выбранный проект и его ресурсы. Используйте доступный из браузера URL. При размещении на другом домене разрешите запросы от приложения.
-
-## Настройка загрузки [#customize-loading]
-
-Встроенный индикатор загрузки виден до отрисовки первого кадра. Чтобы заменить его, передайте React-элемент. При изменении `src` предыдущая загрузка отменяется.
-
-```tsx
-'use client';
-
-import { Design } from '@siberiacancode/design/react';
-
-export default function Gallery() {
-  return (
-    <Design
-      src='/design'
-      className='gallery'
-      loading={<span>Opening the design…</span>}
-      onReady={() => console.log('Canvas ready')}
-      onError={(error) => console.error(error.message)}
-    />
-  );
-}
-```
-
-| Проп        | Тип                     | поведение                                                           |
-| ----------- | ------------------------ | ------------------------------------------------------------------ |
-| `src`       | `string`                 | Необходимый каталог проекта, URL-адрес документа или генерируемый URL-адрес |
-| `className` | `string`                 | Класс на внешнем элементе                                         |
-| `loading`   | `ReactNode`              | Содержание экрана загрузки                                      |
-| `onReady`   | `() => void`             | Запускается после выбранного проекта первых рендеров                      |
-| `onError`   | `(error: Error) => void` | Отчеты о загрузке, валидации и ошибках страницы                        |
-
-Импорт `DesignProps` из той же точки входа для оберток TypeScript.
-
-## Маршрутизация и конфиденциальность [#routing-and-privacy]
-
-Зарезервируйте параметры `project`, `page` и `node-id` в строке запроса страницы для [ссылки на слои](/ru/docs/design/viewer/). Размещайте один просмотрщик на странице. Пока страница открыта, просмотрщик обрабатывает сочетания клавиш.
-
-Комментарии и автообновление отключены. Файлы в публичном каталоге приложения доступны по URL, включая любые вручную скопированные `comments.json`. Публикуйте только данные, которыми хотите поделиться.
+Перенесите исходную папку `public/design/` вместе с изображениями и шрифтами в `design/`. Замените `src="/design/document.json"` на `src="/design-data"` и выполните команду сборки выше. Повторяйте сборку после изменений. Для автообновления и комментариев используйте [локальный CLI](/ru/docs/design/cli/#ui).

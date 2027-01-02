@@ -1,34 +1,26 @@
 ---
-title: "Design"
-description: "Изучайте слои Figma локально, публикуйте интерактивные макеты и экспортируйте выделенные элементы в HTML, React или Vue."
+title: Core Design
+description: Открывайте макеты Figma локально, делитесь ими с командой и экспортируйте слои в код.
 ---
 
-Попробуйте [Design](/ru/design/) без установки. Откройте [макет главной страницы](/design/kit/?project=.&page=1%3A257) и выберите карточку, чтобы изучить её слои.
+import { GlobeIcon, TerminalIcon, BotIcon } from 'lucide-react';
+import { ReactIcon } from '@/components/recaptcha';
 
-## Установка [#installation]
+## Что такое Core Design? [#what-is-core-design]
 
-```package-install
-npm install @siberiacancode/design
-```
+Core Design открывает в браузере макет из JSON-экспорта Figma. Выберите слой, чтобы посмотреть размеры, скопировать цвет или проверить сгенерированный код. Попробуйте на [живом примере](/design/kit/?project=.&page=1%3A1&node-id=2%3A1).
 
-## Откройте свой первый дизайн [#open-your-first-design]
+## Начало работы [#getting-started]
 
-Сохраните [ответ API Figma](https://developers.figma.com/docs/rest-api/file-endpoints/) в файл `design/document.json`. Чтобы включить иконки и иллюстрации, добавьте к запросу `geometry=paths`.
+<Cards>
+  <Card title="Быстрый старт" href="/ru/docs/design/quick-start/" description="Откройте первый фрейм локально" icon={<TerminalIcon />} />
+  <Card title="React" href="/ru/docs/design/react/" description="Встройте просмотрщик в приложение" icon={<ReactIcon />} />
+  <Card title="Статический сайт" href="/ru/docs/design/static-site/" description="Поделитесь ссылкой на слой" icon={<GlobeIcon />} />
+  <Card title="ИИ-агенты" href="/ru/docs/design/ai-agents/" description="Передайте агенту выбранные слои и ресурсы" icon={<BotIcon />} />
+</Cards>
 
-```bash
-npx core-design ui design --open
-```
+## Поддерживаемые форматы [#supported-formats]
 
-Выберите фрейм на холсте. В **Design** проверьте размеры и цвета, в **Variables** переключите режим переменных, а в **Code** просмотрите и скачайте компонент.
-
-## Выберите рабочий процесс [#choose-a-workflow]
-
-| Цель                                   | Начните здесь                                   |
-| -------------------------------------- | -------------------------------------------- |
-| Загрузить изображения, переменные и локальные шрифты | [Файлы проекта](/ru/docs/design/project-files/) |
-| Просмотрите дизайн и оставьте комментарии     | [Просмотрщик](/ru/docs/design/viewer/)               |
-| Встроить просмотрщик в приложение   | [React](/ru/docs/design/react/)                 |
-| Опубликовать отдельный сайт              | [Статический сайт](/ru/docs/design/static-site/)     |
-| Превратите один слой в исходные файлы       | [экспорт](/ru/docs/design/export/)               |
-| Автоматизировать передачу макета ИИ-агенту   | [CLI](/ru/docs/design/cli/)                     |
-| Проверить документ в TypeScript       | [API](/ru/docs/design/api/)                     |
+- [Импортируйте](/ru/docs/design/figma/) файл Figma или отдельные узлы с переменными, шрифтами и изображениями.
+- [Экспортируйте](/ru/docs/design/export/) HTML, React, Vue или исходный JSON слоя.
+- [Автоматизируйте](/ru/docs/design/api/) проверку макетов и генерацию кода на TypeScript.

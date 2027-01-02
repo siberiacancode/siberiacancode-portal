@@ -1,0 +1,36 @@
+---
+title: Import from Figma
+description: Prepare a document with vector paths, variables and local images.
+---
+
+## Export the document
+
+Use the [Figma REST API](https://developers.figma.com/docs/rest-api/file-endpoints/) with read access to the file. Set `FIGMA_TOKEN` in your shell and copy `FILE_KEY` from the URL segment after `/design/`.
+
+```bash
+mkdir -p design
+curl -fsS -H "X-Figma-Token: $FIGMA_TOKEN" \
+  "https://api.figma.com/v1/files/$FILE_KEY?geometry=paths" \
+  -o design/document.json
+```
+
+`geometry=paths` includes vector geometry. For a smaller selection, save a file nodes response instead. Keep the original IDs and include any referenced main components.
+
+## Optional assets
+
+```bash
+curl -fsS -H "X-Figma-Token: $FIGMA_TOKEN" \
+  "https://api.figma.com/v1/files/$FILE_KEY/images" -o fills.json
+npx core-design images fills.json --out design/images.json
+```
+
+Download [image fills](/docs/design/assets/) before the URLs expire. If you have access to local variables, save `GET /v1/files/{file_key}/variables/local` as `design/variables.json`. Keep tokens and temporary responses outside public folders.
+
+## Verify the import
+
+```bash
+npx core-design validate design
+npx core-design ui design --open
+```
+
+Check `issues` for missing assets, then compare the frame with Figma. If text wraps differently, check the [font family and weights](/docs/design/assets/#fonts).

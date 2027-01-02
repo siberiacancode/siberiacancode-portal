@@ -1,0 +1,33 @@
+---
+title: Fonts and images
+description: Match font families and resolve image fills offline.
+---
+
+## Fonts
+
+Put `ttf`, `otf`, `woff` or `woff2` files in `design/fonts/`. The CLI scans subfolders and matches `fontFamily` to the family inside the font. For example, `JetBrainsMono.ttf` can match `JetBrains Mono`. Renaming a file leaves its internal name unchanged.
+
+Include each style, weight and language subset you use. To share fonts, pass the same directory to both commands.
+
+```bash
+npx core-design ui design --fonts "./shared fonts"
+npx core-design build design --fonts "./shared fonts" --out dist
+```
+
+The viewer uses these fonts for the canvas, preview and raster exports. The build bundles matching files. When integrating generated code, load the referenced families in your app.
+
+## Image fills
+
+Use `GET /v1/files/{file_key}/images` from the [import guide](/docs/design/figma/). The similar `GET /v1/images/{file_key}` endpoint renders entire nodes.
+
+```bash
+npx core-design images fills.json --out design/images.json
+```
+
+Use a trusted response and a new output path. The CLI downloads PNG and JPEG files to `design/images/`. If you already have the files, map their relative paths by `imageRef`.
+
+```json title="design/images.json"
+{ "meta": { "images": { "coverRef": "./images/cover.jpg" } } }
+```
+
+Entries here override embedded images with the same key. Run `npx core-design validate design` to check for missing references and remote URLs.

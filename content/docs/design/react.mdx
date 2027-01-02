@@ -1,74 +1,81 @@
 ---
 title: React
-description: Render a full design viewer on a React page with one component.
+description: Mount a full-screen design viewer in Vite or Next.js.
 ---
 
-## Open a project folder
+import { Steps, Step } from 'fumadocs-ui/components/steps';
 
-Install `@siberiacancode/design` in an application with React and React DOM 18.2 or later. Put `document.json` in `public/design/` and serve the page from your app.
+<Steps>
+  <Step>
+    ## Installation
+
+    Use React and React DOM 18.2 or later.
+
+    ```package-install
+    npm install @siberiacancode/design
+    ```
+  </Step>
+
+  <Step>
+    ## Build the project
+
+    Put your [project files](/docs/design/project-files/) in `design/`. Run the same CLI version as your React package before starting the app and on every deployment.
+
+    ```bash
+    npx core-design build design --out public/design-data
+    ```
+  </Step>
+
+  <Step>
+    ## Add a page
+
+    <Tabs items={['Vite', 'Next.js']}>
+      <Tab value="Vite">
+        ```tsx title="src/App.tsx"
+        import { Design } from '@siberiacancode/design/react';
+
+        export default function App() {
+          return <Design src={`${import.meta.env.BASE_URL}design-data`} />;
+        }
+        ```
+      </Tab>
+
+      <Tab value="Next.js">
+        ```tsx title="app/design/page.tsx"
+        'use client';
+
+        import { Design } from '@siberiacancode/design/react';
+
+        export default function DesignPage() {
+          return <Design src="/design-data" />;
+        }
+        ```
+      </Tab>
+    </Tabs>
+
+    The viewer mounts in a shadow root after hydration. Reserve `project`, `page` and `node-id` in the URL for [layer links](/docs/design/viewer/). Mount one viewer per page so keyboard shortcuts have a single target.
+  </Step>
+</Steps>
+
+## Props
 
 ```tsx
-'use client';
-
-import { Design } from '@siberiacancode/design/react';
-
-export default function DesignPage() {
-  return <Design src='/design' />;
-}
+<Design
+  src="/design-data/projects/core-design.json"
+  loading={<p>Loading…</p>}
+  onReady={() => performance.mark('design-ready')}
+  onError={(error) => console.error(error.message)}
+/>
 ```
 
-The viewer fills the viewport. It mounts in a shadow root so the controls keep their own styles. The component includes its styles and loads project data in the browser. In a server-rendered app the viewer appears after hydration.
+| `DesignProps` | Type | Description |
+| --- | --- | --- |
+| `src` | `string` | Required URL of the build directory or its manifest |
+| `className` | `string` | Class on the outer element |
+| `loading` | `ReactNode` | Content shown while loading |
+| `onReady` | `() => void` | First render of the selected project |
+| `onError` | `(error: Error) => void` | Loading and rendering errors |
 
-You can also pass a document URL such as `/design/home.json`. The viewer looks for optional `variables.json` and `images.json` next to it. Serve missing optional files with HTTP 404. See [Project files](/docs/design/project-files/) for the expected formats.
+## Migration
 
-## Serve a collection with fonts
-
-A browser cannot scan a server directory for fonts. Use [build](/docs/design/static-site/) to bundle local fonts or publish several projects at one URL.
-
-```bash
-npx core-design build designs --out public/gallery
-```
-
-```tsx
-<Design src='/gallery/projects/core-design.json' />
-```
-
-Keep the generated folder structure intact. The manifest lists projects and the viewer fetches the selected project and its assets. Use a URL your browser can reach. Cross-origin hosts must allow requests from your app.
-
-## Customize loading
-
-The built-in loader stays visible while the viewer reads the project and draws the first frame. Pass a React element to replace it. Changing `src` cancels the previous load.
-
-```tsx
-'use client';
-
-import { Design } from '@siberiacancode/design/react';
-
-export default function Gallery() {
-  return (
-    <Design
-      src='/design'
-      className='gallery'
-      loading={<span>Opening the design…</span>}
-      onReady={() => console.log('Canvas ready')}
-      onError={(error) => console.error(error.message)}
-    />
-  );
-}
-```
-
-| Prop        | Type                     | Behavior                                                           |
-| ----------- | ------------------------ | ------------------------------------------------------------------ |
-| `src`       | `string`                 | Required project directory, document URL or generated manifest URL |
-| `className` | `string`                 | Class on the outer element                                         |
-| `loading`   | `ReactNode`              | Content of the loading screen                                      |
-| `onReady`   | `() => void`             | Runs after the selected project first renders                      |
-| `onError`   | `(error: Error) => void` | Reports loading, validation and page errors                        |
-
-Import `DesignProps` from the same entry point for TypeScript wrappers.
-
-## Routing and privacy
-
-Reserve `project`, `page` and `node-id` in the page query string for [layer links](/docs/design/viewer/). Mount one viewer per page. The viewer listens for keyboard shortcuts while the page is open.
-
-Comments and live reload are disabled. Files in an app's public directory are accessible by URL, including any `comments.json` copied there manually. Publish only the files you intend to share.
+Move the original `public/design/` folder to `design/`, including images and fonts. Replace `src="/design/document.json"` with `src="/design-data"` and run the build above. Rebuild after edits. For live updates and comments use [the local CLI](/docs/design/cli/#ui).

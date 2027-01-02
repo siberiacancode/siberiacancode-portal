@@ -1,34 +1,26 @@
 ---
-title: Design
-description: Inspect Figma layers locally, publish an interactive viewer and generate HTML, React or Vue from a selection.
+title: Core Design
+description: Inspect Figma files, share a design with your team and export layers to code.
 ---
 
-Explore [Design](/design/) before installing it. Open the [Home page example](/design/kit/?project=.&page=1%3A257) and select a card to inspect its layers.
+import { GlobeIcon, TerminalIcon, BotIcon } from 'lucide-react';
+import { ReactIcon } from '@/components/recaptcha';
 
-## Installation
+## What is Core Design?
 
-```package-install
-npm install @siberiacancode/design
-```
+Core Design opens a Figma JSON export in your browser. Select a layer to check its size, copy a color or preview the generated code. Try it in the [live demo](/design/kit/?project=.&page=1%3A1&node-id=2%3A1).
 
-## Open your first design
+## Getting started
 
-Save a [Figma file response](https://developers.figma.com/docs/rest-api/file-endpoints/) as `design/document.json`. Request `geometry=paths` to include icons and illustrations.
+<Cards>
+  <Card title="Quick start" href="/docs/design/quick-start/" description="Open your first frame locally" icon={<TerminalIcon />} />
+  <Card title="React" href="/docs/design/react/" description="Add a viewer to your app" icon={<ReactIcon />} />
+  <Card title="Static site" href="/docs/design/static-site/" description="Share a link to a layer" icon={<GlobeIcon />} />
+  <Card title="AI agents" href="/docs/design/ai-agents/" description="Give an agent the selected layers and assets" icon={<BotIcon />} />
+</Cards>
 
-```bash
-npx core-design ui design --open
-```
+## Supported formats
 
-Select a frame on the canvas. Open **Design** to inspect its size and colors, **Variables** to try another mode, or **Code** to preview and download a component.
-
-## Choose a workflow
-
-| Goal                                   | Start here                                   |
-| -------------------------------------- | -------------------------------------------- |
-| Load images, variables and local fonts | [Project files](/docs/design/project-files/) |
-| Review a design and leave comments     | [Viewer](/docs/design/viewer/)               |
-| Add a full viewer to an existing app   | [React](/docs/design/react/)                 |
-| Publish a standalone site              | [Static site](/docs/design/static-site/)     |
-| Turn one layer into source files       | [Export](/docs/design/export/)               |
-| Automate a handoff to a coding agent   | [CLI](/docs/design/cli/)                     |
-| Inspect a document in TypeScript       | [API](/docs/design/api/)                     |
+- [Import](/docs/design/figma/) a Figma file or selected nodes with variables, fonts and images.
+- [Export](/docs/design/export/) HTML, React, Vue or the original layer JSON.
+- [Automate](/docs/design/api/) validation and code generation in TypeScript.

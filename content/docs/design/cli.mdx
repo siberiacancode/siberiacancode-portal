@@ -17,6 +17,8 @@ npx core-design ui design --open
 - `--open` opens the viewer in your browser.
 - `--port, -p` sets the local server port.
 
+The server prepares pages in memory and watches source files. Saving a comment writes `comments.json` next to the document.
+
 ## build
 
 Build a [static viewer](/docs/design/static-site/) from a directory or a JSON document. The input defaults to `designs` and the output defaults to `dist`. Use `--fonts` to supply a shared font directory and `--out` or `-o` to choose the destination.
@@ -27,7 +29,7 @@ npx core-design build design --out ./public/gallery
 
 ## images
 
-Download the PNG or JPEG fills in a trusted Figma image fills response. Pass a new file path to `--out` or `-o`. See [Project files](/docs/design/project-files/) for the response format.
+Download the PNG or JPEG fills in a trusted Figma image fills response. Pass a new file path to `--out` or `-o`. See [Fonts and images](/docs/design/assets/) for the response format.
 
 ```bash
 npx core-design images fills.json --out design/images.json
@@ -43,7 +45,7 @@ npx core-design validate design
 
 ## list
 
-List layer IDs, names, types and parent IDs. Omit `--page` to include all pages.
+List layer IDs, names, types and parent IDs. Опустите `--page` to include all pages.
 
 ```bash
 npx core-design list design --page 0:1
@@ -65,10 +67,10 @@ npx core-design export design --node 1:6 --format json --out ./node
 | `--framework`              | `html` (default), `react` or `vue`                                                                        |
 | `--css`                    | HTML supports `plain` (default) and `tailwind`. React and Vue support `tailwind` (default) and `modules`. |
 | `--layout`                 | `exact` (default) preserves layer bounds. `adaptive` uses flexbox for Auto Layout.                        |
-| `--format json`, `-f json` | Export the source node. Omit `--framework` and `--css`.                                                   |
-| `--out`, `-o`              | Write files to a new directory. Omit this option to print JSON to stdout.                                 |
+| `--format json`, `-f json` | Export the source node. Опустите `--framework` and `--css`.                                                   |
+| `--out`, `-o`              | Write files to a new directory. Опустите this option to print JSON to stdout.                                 |
 
-The `validate`, `list` and `export` commands accept `--page`, `--variables` and `--images` to select a page or override the default file paths. Errors return exit code 1.
+The `validate`, `list` and `export` commands accept `--page`, `--fonts`, `--variables` and `--images` to select a page or override the default file paths. Errors return exit code 1.
 
 ## Automation
 

@@ -1,0 +1,74 @@
+---
+title: Quick start
+description: Open a sample frame and export it to HTML without a Figma account.
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+Use Node.js 22.13 or later. If you have a Figma file, you can [import it](/docs/design/figma/) in step 2.
+
+<Steps>
+  <Step>
+    ## Installation
+
+    ```package-install
+    npm install @siberiacancode/design
+    ```
+  </Step>
+
+  <Step>
+    ## Create a project
+
+    Create a `design` folder and save this page with one blue frame.
+
+    ```json title="design/document.json"
+    {
+      "document": {
+        "id": "root",
+        "name": "Demo",
+        "type": "DOCUMENT",
+        "children": [
+          {
+            "id": "0:1",
+            "type": "CANVAS",
+            "name": "Home",
+            "children": [
+              {
+                "id": "1:6",
+                "name": "Card",
+                "type": "FRAME",
+                "absoluteBoundingBox": { "x": 0, "y": 0, "width": 320, "height": 180 },
+                "fills": [{ "type": "SOLID", "color": { "r": 0.1, "g": 0.35, "b": 0.95, "a": 1 } }]
+              }
+            ]
+          }
+        ]
+      }
+    }
+    ```
+  </Step>
+
+  <Step>
+    ## Open the viewer
+
+    ```bash
+    npx core-design validate design
+    npx core-design ui design --open
+    ```
+
+    Select **Card** on **Home**. In **Design**, check that its size is 320 × 180. Change `width` in the file and save to see the viewer refresh.
+  </Step>
+
+  <Step>
+    ## Export a frame
+
+    In another terminal, find **Card** and pass its ID to `export`.
+
+    ```bash
+    npx core-design list design --page 0:1
+    npx core-design export design --node 1:6 --out ./card
+    ```
+
+    Open `card/index.html` or try [React and Vue](/docs/design/export/).
+  </Step>
+</Steps>

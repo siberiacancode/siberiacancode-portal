@@ -1,0 +1,27 @@
+---
+title: Performance
+description: Understand what the browser downloads when you open a large file.
+---
+
+## Page loading
+
+```text
+document.json → ui (memory) / build (disk)
+              → projects/core-design.json
+              → 0.json + 0.page-0.json
+```
+
+The CLI reads the source project up front. `ui` prepares data in memory and watches for edits. `build` writes the same structure to disk. The browser requests the selected page and its component dependencies. Switching pages loads the next page on demand. **All pages** search fetches a separate index when you enter a query.
+
+The viewer can reuse scenes in memory. Zooming out changes the camera. The page JSON still includes offscreen layers. If most layers are on one page, split independent flows into separate Figma pages.
+
+## Example benchmark
+
+A four-page project contained 54,212 source nodes. The table shows uncompressed project JSON and median time to React `onReady` over three runs per case in fresh Chromium contexts at 1440 × 900 on localhost. These measurements predate the change to initial frame focus.
+
+| Page | Full JSON | Page + metadata | Full document | By page |
+| --- | --- | --- | --- | --- |
+| Pizzeria | 57.08 MB | 3.79 MB | 3.267 s | 0.707 s |
+| Game store | 57.08 MB | 34.26 MB | 4.300 s | 3.044 s |
+
+The store still rendered 29,385 layers. To measure your project, open the same page link with an empty cache, filter Network by `.json` and record [`onReady`](/docs/design/react/#props). Measure images and fonts separately.

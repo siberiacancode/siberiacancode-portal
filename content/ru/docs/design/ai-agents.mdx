@@ -1,0 +1,28 @@
+---
+title: ИИ-агенты
+description: Передайте агенту один фрейм, его зависимости и задачу.
+---
+
+## Выбор фрейма [#select-a-frame]
+
+Возьмите ID страницы из результата `validate`, чтобы сузить поиск. Команды используют [тестовый проект](/ru/docs/design/quick-start/).
+
+```bash
+npx core-design validate design
+npx core-design list design --page 0:1
+npx core-design export design --node 1:6 --format json --out ./selection
+```
+
+Начните с `selection/node.json`. Приложите карту изображений, шрифты и ресурсы, если они попали в экспорт. Выделение может ссылаться на внешние компоненты и переменные. Проверьте эти зависимости перед передачей файлов.
+
+## Инструкции для репозитория [#repository-instructions]
+
+```md title="AGENTS.md"
+Найди ID страницы через `npx core-design validate design`.
+Найди нужный фрейм через `npx core-design list design --page <id>`.
+Прочитай stdout команды `npx core-design export design --node <id> --format json`.
+Используй компоненты и токены проекта. Сохрани исходники макета без изменений.
+Сравни результат с выбранным фреймом на исходной ширине.
+```
+
+Без `--out` в `files` лежат тексты файлов, а в `assets` — соответствия путей экспорта локальным файлам. Проверьте код завершения и содержимое перед отправкой во внешний сервис.

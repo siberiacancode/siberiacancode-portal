@@ -1,0 +1,20 @@
+---
+title: Components and variables
+description: Trace instances across pages and compare variable modes.
+---
+
+## Components
+
+Select an instance and choose **Go to component** from the context menu. Design opens the main component even if it lives on another page. If the action is missing, check that the source includes the matching `componentId` target.
+
+For example, a store page can contain a button from the UI kit with a nested icon. The build includes the button and its icon with the store page. Opening the store does not require downloading the whole UI kit.
+
+## Variable modes
+
+Keep `meta.variables` and `meta.variableCollections` together in `variables.json`. A color can reference another variable, so include the entire alias chain. Open **Variables** to compare and copy values across modes.
+
+To render a specific mode in the [TypeScript API](/docs/design/api/), map collection IDs to mode IDs from your export.
+
+```ts
+const scene = project.pageScene('0:1', { [collectionId]: modeId });
+```

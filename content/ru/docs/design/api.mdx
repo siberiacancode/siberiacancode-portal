@@ -3,7 +3,7 @@ title: "API TypeScript"
 description: "Проверка данных Figma, просмотр страниц и генерация кода в скрипте."
 ---
 
-## Генерировать код из слоя [#generate-code-from-a-layer]
+## Генерация кода по слою [#generate-code-from-a-layer]
 
 Используйте те же файлы проекта для создания компонента React в Node.js.
 
@@ -33,14 +33,14 @@ for (const [name, content] of Object.entries(files)) {
 
 Замените ID из примера значениями из `project.pages` и `page.byId`. Запустите скрипт в новом каталоге или выберите свободные пути вывода. Если проект содержит изображения, сохраните полученные `assets` на диск или используйте [Экспорт CLI](/ru/docs/design/cli/).
 
-## Проверить проект [#inspect-a-project]
+## Проверка проекта [#inspect-a-project]
 
 | Функция                                        | Результат                                                            |
 | ----------------------------------------------- | ----------------------------------------------------------------- |
-| `validateDesign(document, variables?, images?)` | `valid` и `issues`, плюс `file` и `meta` на успех           |
-| `createDesignProject(file, meta)`               | Проект со страницами, индексом компонентов и конструктором страниц    |
-| `project.pageScene(pageId, modes?)`             | Разрешенная сцена с корнями, границами, предупреждениями и картой `byId`      |
-| `generateCode(layer, options)`                  | Обещание с исходными файлами, активами изображений, кодом и предварительным просмотром HTML |
+| `validateDesign(document, variables?, images?)` | `valid` и `issues`, при успешной проверке также `file` и `meta`           |
+| `createDesignProject(file, meta)`               | Проект со страницами, индексом компонентов и методом построения сцены    |
+| `project.pageScene(pageId, modes?)`             | Сцена с корневыми слоями, границами, предупреждениями и картой `byId`      |
+| `generateCode(layer, options)`                  | `Promise` с файлами, изображениями, кодом и HTML для предпросмотра |
 
 Чтобы переопределить режимы переменных, передайте соответствие ID коллекций и режимов вторым аргументом `pageScene`.
 
@@ -58,8 +58,19 @@ const options: CodeOptions = {
 };
 ```
 
-Для HTML `styles` принимает `css` или `tailwind`. Для React и Vue используйте `modules` или `tailwind`. Закладка по умолчанию до `exact`.
+Для HTML `styles` принимает `css` или `tailwind`. Для React и Vue используйте `modules` или `tailwind`. По умолчанию `layout` равен `exact`.
 
-## Интеграция Vite [#vite-integration]
+## Интеграция с Vite [#vite-integration]
 
-Точка входа `@siberiacancode/design/vite` экспортирует `design(directory?, filename?, fonts?)`. Плагин предоставляет локальный JSON-эндпоинт, отслеживание файлов и модуль `virtual:designs` для собственного просмотрщика. Используйте его только на доверенном локальном сервере разработки, поскольку эндпоинт позволяет записывать комментарии. Для добавления готового просмотрщика используйте [React](/ru/docs/design/react/).
+Для собственного локального инструмента подключите плагин в режиме разработки.
+
+```ts title="vite.config.ts"
+import { design } from '@siberiacancode/design/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig(({ command }) => ({
+  plugins: command === 'serve' ? [design('design')] : []
+}));
+```
+
+Плагин `design(directory?, filename?, fonts?)` следит за файлами и отдаёт манифест по адресу `/__design/projects/core-design.json`. Запускайте его только на доверенном локальном сервере. Обработчик `POST /__design` записывает комментарии. Для публикации используйте [сборку](/ru/docs/design/static-site/).

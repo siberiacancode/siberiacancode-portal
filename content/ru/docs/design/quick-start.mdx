@@ -1,0 +1,74 @@
+---
+title: Быстрый старт
+description: Откройте тестовый фрейм и экспортируйте его в HTML без аккаунта Figma.
+---
+
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+Понадобится Node.js 22.13 или новее. Если у вас уже есть макет, на втором шаге можно [импортировать его из Figma](/ru/docs/design/figma/).
+
+<Steps>
+  <Step>
+    ## Установка [#installation]
+
+    ```package-install
+    npm install @siberiacancode/design
+    ```
+  </Step>
+
+  <Step>
+    ## Создайте проект [#create-a-project]
+
+    Создайте папку `design` и сохраните в ней страницу с одним синим фреймом.
+
+    ```json title="design/document.json"
+    {
+      "document": {
+        "id": "root",
+        "name": "Demo",
+        "type": "DOCUMENT",
+        "children": [
+          {
+            "id": "0:1",
+            "type": "CANVAS",
+            "name": "Home",
+            "children": [
+              {
+                "id": "1:6",
+                "name": "Card",
+                "type": "FRAME",
+                "absoluteBoundingBox": { "x": 0, "y": 0, "width": 320, "height": 180 },
+                "fills": [{ "type": "SOLID", "color": { "r": 0.1, "g": 0.35, "b": 0.95, "a": 1 } }]
+              }
+            ]
+          }
+        ]
+      }
+    }
+    ```
+  </Step>
+
+  <Step>
+    ## Откройте макет [#open-the-viewer]
+
+    ```bash
+    npx core-design validate design
+    npx core-design ui design --open
+    ```
+
+    Выберите **Card** на странице **Home**. Во вкладке **Design** проверьте размер фрейма — 320 × 180. Измените `width` в файле и сохраните его. Макет обновится автоматически.
+  </Step>
+
+  <Step>
+    ## Экспортируйте фрейм [#export-a-frame]
+
+    В другом терминале найдите **Card** и передайте его ID в `export`.
+
+    ```bash
+    npx core-design list design --page 0:1
+    npx core-design export design --node 1:6 --out ./card
+    ```
+
+    Откройте `card/index.html` или попробуйте [экспорт в React и Vue](/ru/docs/design/export/).
+  </Step>
+</Steps>

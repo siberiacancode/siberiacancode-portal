@@ -62,4 +62,15 @@ For HTML, `styles` accepts `css` or `tailwind`. For React and Vue, use `modules`
 
 ## Vite integration
 
-The `@siberiacancode/design/vite` entry exports `design(directory?, filename?, fonts?)`. The plugin provides a local JSON endpoint, file watching and the `virtual:designs` module for a custom viewer. Use it only on a trusted local development server. The local endpoint accepts comment writes. To add the ready-made viewer to a page, use [React](/docs/design/react/).
+For a custom local tool, enable the plugin in development.
+
+```ts title="vite.config.ts"
+import { design } from '@siberiacancode/design/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig(({ command }) => ({
+  plugins: command === 'serve' ? [design('design')] : []
+}));
+```
+
+The `design(directory?, filename?, fonts?)` plugin watches files and serves `/__design/projects/core-design.json`. Use a trusted local server because `POST /__design` writes comments. For deployment use a [static build](/docs/design/static-site/).

@@ -1,44 +1,40 @@
 ---
-title: "Экспорт"
-description: "Получите исходный код, растровое изображение или исходный JSON выбранного слоя."
+title: Экспорт кода
+description: Сохраните выделение в виде HTML, React, Vue, изображения или JSON.
 ---
 
-## Экспорт от просмотрщикя [#export-from-the-viewer]
+## Экспорт из интерфейса [#export-from-the-viewer]
 
-Выберите фрейм и откройте **Code**. Укажите фреймворк и способ стилизации. В **Preview** проверьте результат, скопируйте файл или скачайте архив исходников. Храните ресурсы рядом с кодом и подключите используемые шрифты в приложении.
+Выберите фрейм и откройте **Code**. Укажите фреймворк и стили, проверьте результат в **Preview** и скопируйте файл или скачайте архив. Для PNG или JPEG выберите масштаб в **Design → Export**.
 
-Для экспорта изображения откройте **Design**, выберите PNG или JPEG в разделе **Export**, задайте масштаб и экспортируйте выделенную область.
+## Генерация кода [#generate-code]
 
-## Генерировать компонент React [#generate-a-react-component]
+Найдите ID слоя командой `npx core-design list design`. Попробуйте команды на [тестовом фрейме](/ru/docs/design/quick-start/).
 
-Найдите идентификаторы страницы и узла в вашем собственном проекте. Замените идентификаторы образца ниже.
+<Tabs items={['React', 'Vue', 'HTML']}>
+  <Tab value="React">
+    ```bash
+    npx core-design export design --node 1:6 --framework react --css modules --out ./react
+    ```
+  </Tab>
 
-```bash
-npx core-design validate design
-npx core-design list design --page 0:1
-npx core-design export design --node 1:6 --framework react --css modules --out ./output
-```
+  <Tab value="Vue">
+    ```bash
+    npx core-design export design --node 1:6 --framework vue --css tailwind --out ./vue
+    ```
+  </Tab>
 
-Откройте `output/Design.tsx` и `output/Design.module.css`. Если выбрали Tailwind, добавьте полученные файлы в список исходников для сканирования.
+  <Tab value="HTML">
+    ```bash
+    npx core-design export design --node 1:6 --framework html --css plain --out ./html
+    ```
+  </Tab>
+</Tabs>
 
-| Фреймворк | По умолчанию CSS | Другой вариант |
-| --------- | ----------- | ------------ |
-| `html`    | `plain`     | `tailwind`   |
-| `react`   | `tailwind`  | `modules`    |
-| `vue`     | `tailwind`  | `modules`    |
+Перенесите ресурсы вместе с кодом и подключите шрифты в приложении. Если используете Tailwind, включите сгенерированные файлы в область сканирования.
 
-## Выберите макет [#choose-a-layout]
+## Выбор раскладки [#choose-a-layout]
 
-Стандартный режим `exact` сохраняет границы слоёв. Выберите `adaptive` для генерации flexbox в горизонтальных и вертикальных контейнерах Auto Layout. Проверьте результат на нужных ширинах экрана, особенно при переносе текста и фиксированных размерах дочерних элементов.
+По умолчанию `exact` сохраняет границы слоёв. Передайте `--layout adaptive`, чтобы получить flexbox для горизонтальных и вертикальных контейнеров Auto Layout. Проверьте переносы текста и фиксированные размеры на нужных ширинах экрана.
 
-```bash
-npx core-design export design --node 1:6 --framework vue --layout adaptive --out ./vue
-```
-
-## Делитесь узлом с агентом кодирования [#share-a-node-with-a-coding-agent]
-
-```bash
-npx core-design export design --node 1:6 --format json --out ./selection
-```
-
-Передайте агенту `selection/node.json`, укажите фреймворк и приложите необходимые ресурсы. Узел может ссылаться на компоненты, изображения и переменные из других частей документа. При необходимости добавьте их. Проверьте файлы перед отправкой во внешний сервис.
+Для [ИИ-агентов](/ru/docs/design/ai-agents/) экспортируйте исходный узел через `--format json`.
