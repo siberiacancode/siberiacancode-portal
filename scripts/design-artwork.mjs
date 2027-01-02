@@ -4,7 +4,7 @@ import { basename } from 'node:path';
 import sharp from 'sharp';
 
 // The viewer reads PNG and JPEG files. Reuse the site's WebP artwork for both themes.
-const output = 'public/design-kit/artwork';
+const output = 'design/artwork';
 await mkdir(output, { recursive: true });
 
 // Match the card masks in app/site.css, including the space for React Use statistics.

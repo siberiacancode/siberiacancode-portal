@@ -17,7 +17,7 @@ pre-commit:
       glob: '**/*.{json,jsonc,md,yml,yaml,css,scss,html}'
       exclude:
         - pnpm-lock.yaml
-        - public/design-kit/**
+        - design/**
       run: pnpm exec oxfmt --write {staged_files}
       stage_fixed: true
     - name: unit-test

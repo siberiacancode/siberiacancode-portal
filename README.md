@@ -25,7 +25,11 @@ The catalog supplies the homepage cards, navigation and package selector.
 Open `/design/kit/` to inspect the portal layouts, Open Graph cards and UI kit.
 Run `pnpm design` to open the same project in the local Design viewer.
 
-The design in `public/design-kit/` is the source of truth. Edit the components, UI kit examples and their
+The design in `design/` is the source of truth. Edit the components, UI kit examples and their
 instances there first, run `pnpm validate:design`, then implement the changes in the portal.
 Keep the layouts in English and place the English and Russian Open Graph cards together
 on each page.
+
+Run `pnpm lint:design` to check the UI kit structure, component instances and token bindings in `design/document.json` with the Design ESLint preset.
+
+Run `pnpm build:design` to regenerate the demo. Both `pnpm dev` and `pnpm build` run it automatically. Only the generated viewer and its assets belong in `public/design-kit/`. Keep the CLI and the React viewer on the same package version.

@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Portal design
 
-When adding or changing UI, update the shared components, their UI kit examples and the affected layouts in `public/design-kit/` together. For package artwork and icons, check both themes in the Arts and Icons galleries. Run `node scripts/design-artwork.mjs` after artwork changes and `pnpm validate:design` before implementing the site.
+When adding or changing UI, update the shared components, their UI kit examples and the affected layouts in `design/` together. For package artwork and icons, check both themes in the Arts and Icons galleries. Run `node scripts/design-artwork.mjs` after artwork changes and `pnpm validate:design` before implementing the site.
